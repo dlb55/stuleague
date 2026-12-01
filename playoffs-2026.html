@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STU League - Playoff Scenarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Source Sans Pro',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f5f5f5 0%,#e8e8e8 100%);min-height:100vh;color:#222;line-height:1.45}
+.header{background:linear-gradient(135deg,#c41e3a 0%,#8b0000 100%);color:#fff;padding:1.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.3);border-bottom:4px solid #c41e3a}
+.header-content{display:flex;align-items:center;justify-content:center;gap:1rem}
+.header-logo{width:60px;height:60px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden;padding:5px;flex:none}
+.header-logo img{width:100%;height:100%;object-fit:contain}
+.header h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:2.5rem;letter-spacing:2px;font-weight:400;line-height:1}
+.header p{font-size:.9rem;opacity:.9;letter-spacing:3px;text-transform:uppercase}
+.main{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);overflow:hidden;margin-bottom:1.5rem}.card-header{break-after:avoid;page-break-after:avoid}
+.card-header{background:linear-gradient(135deg,#c41e3a 0%,#8b0000 100%);color:#fff;padding:.9rem 1.5rem;display:flex;align-items:center;gap:.75rem}
+.card-header h2{font-size:1.2rem;font-weight:700}
+.card-body{padding:1.25rem 1.5rem}
+.lead{font-size:1.05rem}
+.table-wrapper{overflow-x:auto;border-radius:12px;border:1px solid #e0e0e0}
+table{width:100%;border-collapse:collapse}
+th{background:linear-gradient(135deg,#2d2d2d 0%,#1a1a1a 100%);color:#fff;padding:.75rem .5rem;font-size:.75rem;letter-spacing:.5px;white-space:nowrap;text-align:right;text-transform:uppercase}
+th:first-child{text-align:left}
+td{padding:.7rem .5rem;border-bottom:1px solid #eee;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;font-weight:600;color:#222}
+tr:nth-child(even){background:#fafafa}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px}
+.clin{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}.alive{background:#fff8e1;color:#a66b00;border:1px solid #ffe082}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.wk{background:linear-gradient(135deg,#f8f8f8 0%,#eee 100%);border-radius:12px;padding:1rem 1.25rem;border:1px solid #ddd}
+.wk-title{font-size:1.4rem;font-weight:900;color:#c41e3a;border-bottom:2px solid #ffcdd2;padding-bottom:.4rem;margin-bottom:.5rem}
+.wk div{padding:.2rem 0;font-weight:600}.wk span{color:#999;font-weight:400}
+.notes-list{list-style:none}
+.notes-list li{padding:.75rem 1rem;background:#f8f8f8;border-radius:8px;margin-bottom:.5rem;display:flex;align-items:flex-start;gap:.75rem}
+.notes-list li::before{content:"•";color:#c41e3a;font-weight:bold;font-size:1.2rem;line-height:1.2}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+.team{border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.1rem;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.team-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:2px solid #ffcdd2;padding-bottom:.4rem;margin-bottom:.6rem}
+.team-name{font-size:1.15rem;font-weight:900}.team-rec{color:#666;font-weight:600;font-size:.9rem}.mgr{display:block;font-size:.78rem;color:#888;font-weight:400}
+.team-odds{font-family:'Bebas Neue',Impact,sans-serif;font-size:2rem;color:#c41e3a;line-height:1;letter-spacing:1px}
+.sc{display:grid;grid-template-columns:92px 1fr;gap:.45rem .7rem;align-items:start;margin-bottom:.6rem}
+.tag{font-size:.75rem;font-weight:700;padding:.3rem .4rem;border-radius:8px;text-align:center;border:2px solid;white-space:nowrap}
+.g{border-color:#c8e6c9;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%);color:#2e7d32}
+.y{border-color:#ffe082;background:linear-gradient(135deg,#fffde7 0%,#fff59d 100%);color:#8a6100}
+.r{border-color:#ffcdd2;background:linear-gradient(135deg,#ffebee 0%,#ffcdd2 100%);color:#c62828}
+.sc p{font-size:.92rem}
+.root{background:#f8f8f8;border-radius:8px;padding:.6rem .8rem;font-size:.88rem}.root b{color:#c41e3a}
+.note{font-size:.9rem;color:#555}.note p+p{margin-top:.6rem}
+.footer{background:#1a1a1a;color:#fff;padding:1.5rem;text-align:center;margin-top:1.5rem}.footer p{opacity:.7;font-size:.9rem}
+@media(max-width:768px){.header h1{font-size:1.9rem}th,td{padding:.55rem .4rem;font-size:.85rem}.hide-m{display:none}.card-body{padding:1rem}.teams{grid-template-columns:1fr}}
+@page{margin:12mm}@media print{th.hide-m,td.hide-m{display:table-cell}body{background:#fff;font-size:13px}.team{font-size:12px}.sc p{font-size:.85rem}.main{padding:1rem 0}.card{margin-bottom:1rem}.card,.header{box-shadow:none}.teams{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="header"><div class="header-content"><div class="header-logo"><img src="logo.png" alt="STU League logo"></div>
+<div><h1>STU LEAGUE</h1><p>2026 Playoff Scenarios</p></div></div></header>
+<nav style="background:#fff;border-bottom:4px solid #c41e3a;box-shadow:0 2px 10px rgba(0,0,0,.1)"><div style="max-width:900px;margin:0 auto;padding:.5rem 1rem"><a href="./" style="display:inline-block;padding:.6rem 1rem;border-radius:8px;text-decoration:none;color:#333;font-weight:600">← History &amp; Records</a></div></nav>
+<main class="main">
+
+<div class="card"><div class="card-header"><h2>🏈 Where Things Stand · Dec 1, 2026</h2></div><div class="card-body">
+<p class="lead"><b>No one is eliminated yet. Four teams have clinched a spot, and six teams are competing for seeds 5 and 6.</b> Any 5-7 team that loses both games is out, and any 4-8 team that doesn't win both is out. Six teams make the playoffs, and the top 2 get byes.</p>
+</div></div>
+
+<div class="card"><div class="card-header"><h2>📅 Remaining Schedule</h2></div><div class="card-body"><div class="sched">
+<div class="wk"><div class="wk-title">Week 13</div>
+<div>Fookin Micks <span>vs</span> Bork Daddies</div><div>Team Volgidor <span>vs</span> Stronger Things</div><div>Team DeJuilio <span>vs</span> BROB &amp; the Bortle's</div><div>Action Jackson <span>vs</span> Arnold &amp; the Apostles</div><div>Breeze &amp; the Blue Mangoes <span>vs</span> Captain Checkdown</div></div>
+<div class="wk"><div class="wk-title">Week 14</div>
+<div>Bork Daddies <span>vs</span> Stronger Things</div><div>BROB &amp; the Bortle's <span>vs</span> Fookin Micks</div><div>Arnold &amp; the Apostles <span>vs</span> Team Volgidor</div><div>Captain Checkdown <span>vs</span> Team DeJuilio</div><div>Breeze &amp; the Blue Mangoes <span>vs</span> Action Jackson</div></div>
+</div></div></div>
+
+<div class="card"><div class="card-header"><h2>📊 Playoff Odds</h2></div><div class="card-body"><div class="table-wrapper"><table>
+<tr><th>Team / Manager</th><th>Rec</th><th class="hide-m">PF</th><th class="hide-m">Status</th><th>Playoffs</th><th>Bye</th></tr>
+<tr><td>Captain Checkdown<span class="mgr">Dom</span></td><td>9-3</td><td class="hide-m">1714.6</td><td class="hide-m"><span class="pill clin">Clinched</span></td><td>100%</td><td>97%</td></tr>
+<tr><td>Team Volgidor<span class="mgr">Molidor &amp; Volgi</span></td><td>8-4</td><td class="hide-m">1676.2</td><td class="hide-m"><span class="pill clin">Clinched</span></td><td>100%</td><td>52%</td></tr>
+<tr><td>Stronger Things<span class="mgr">Kalen</span></td><td>8-4</td><td class="hide-m">1650.6</td><td class="hide-m"><span class="pill clin">Clinched</span></td><td>100%</td><td>50%</td></tr>
+<tr><td>Fookin Micks<span class="mgr">Brad</span></td><td>7-5</td><td class="hide-m">1502.8</td><td class="hide-m"><span class="pill clin">Clinched</span></td><td>100%</td><td>1%</td></tr>
+<tr><td>Team DeJuilio<span class="mgr">Max</span></td><td>5-7</td><td class="hide-m">1637.5</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>61%</td><td>–</td></tr>
+<tr><td>Breeze &amp; the Blue Mangoes<span class="mgr">Breeze</span></td><td>5-7</td><td class="hide-m">1471.2</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>47%</td><td>–</td></tr>
+<tr><td>Arnold &amp; the Apostles<span class="mgr">Aric</span></td><td>5-7</td><td class="hide-m">1392.4</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>44%</td><td>–</td></tr>
+<tr><td>BROB &amp; the Bortle's<span class="mgr">Bryan</span></td><td>5-7</td><td class="hide-m">1499.5</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>32%</td><td>–</td></tr>
+<tr><td>Action Jackson<span class="mgr">Jackson</span></td><td>4-8</td><td class="hide-m">1415.3</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>14%</td><td>–</td></tr>
+<tr><td>Bork Daddies<span class="mgr">Drew</span></td><td>4-8</td><td class="hide-m">1426.0</td><td class="hide-m"><span class="pill alive">Alive</span></td><td>2%</td><td>–</td></tr>
+</table></div></div></div>
+
+<div class="card"><div class="card-header"><h2>🏆 The Bye Race</h2></div><div class="card-body"><ul class="notes-list">
+<li><span><b>Week 13, Volgidor vs Stronger Things, is effectively a bye game.</b> The winner's bye odds go to 96–100%, and the loser's fall to about 5%.</span></li>
+<li><span><b>Captain Checkdown</b> is almost certain to get a bye. Losing both games still leaves them about a 77% chance.</span></li>
+<li><span><b>Fookin Micks</b> is very likely the 4 seed (about 80%).</span></li>
+</ul></div></div>
+
+<div class="card"><div class="card-header"><h2>🔥 Team-by-Team: Seeds 5 &amp; 6</h2></div><div class="card-body"><div class="teams">
+
+<div class="team"><div class="team-top"><div><div class="team-name">Team DeJuilio</div><div class="team-rec">5-7 · Max</div></div><div class="team-odds">61%</div></div>
+<div class="sc">
+<span class="tag g">2-0 · 98%</span><p>Wins both: in if any of these happen: Action Jackson wins either week, Checkdown beats Breeze, or Volgidor beats Arnold. The only way out is if Arnold and Breeze also finish 7-7, because DeJuilio loses that three-way head-to-head.</p>
+<span class="tag y">W / L · 75%</span><p>Beats BROB, loses to Checkdown: in if Checkdown beats Breeze (Wk 13) <i>and</i> Action Jackson beats Breeze (Wk 14).</p>
+<span class="tag y">L / W · 37%</span><p>Loses to BROB, beats Checkdown: needs Breeze to lose twice, plus more help.</p>
+<span class="tag r">0-2 · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> Action Jackson over Arnold (Wk 13), Checkdown over Breeze (Wk 13), Micks over BROB (Wk 14), Volgidor over Arnold (Wk 14), Action Jackson over Breeze (Wk 14).</div></div>
+
+<div class="team"><div class="team-top"><div><div class="team-name">Breeze &amp; the Blue Mangoes</div><div class="team-rec">5-7 · Breeze</div></div><div class="team-odds">47%</div></div>
+<div class="sc">
+<span class="tag g">2-0 · 99%</span><p>Wins both: guaranteed in if Micks wins either week or Action Jackson beats Arnold.</p>
+<span class="tag y">L / W · 65%</span><p>Loses to Checkdown, beats Action Jackson: the better split, because beating Action Jackson removes a team Breeze loses the tiebreaker to.</p>
+<span class="tag y">W / L · 38%</span><p>Beats Checkdown, loses to Action Jackson: out if Action Jackson beats Arnold and Arnold beats Volgidor.</p>
+<span class="tag r">0-2 · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> BROB over DeJuilio (Wk 13), Action Jackson over Arnold (Wk 13), Micks over BROB (Wk 14), Volgidor over Arnold (Wk 14), Checkdown over DeJuilio (Wk 14).</div></div>
+
+<div class="team"><div class="team-top"><div><div class="team-name">Arnold &amp; the Apostles</div><div class="team-rec">5-7 · Aric</div></div><div class="team-odds">44%</div></div>
+<div class="sc">
+<span class="tag g">2-0 · In</span><p>Wins both: guaranteed in.</p>
+<span class="tag y">W / L · 73%</span><p>Beats Action Jackson, loses to Volgidor: in with help from Micks, Checkdown and DeJuilio. Almost always out if Breeze wins twice.</p>
+<span class="tag y">L / W · 55%</span><p>Loses to Action Jackson, beats Volgidor: almost always out if Breeze wins twice.</p>
+<span class="tag r">0-2 · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> Checkdown over Breeze (Wk 13, the biggest swing), Micks over BROB (Wk 14), Checkdown over DeJuilio (Wk 14), Action Jackson over Breeze (Wk 14).</div></div>
+
+<div class="team"><div class="team-top"><div><div class="team-name">BROB &amp; the Bortle's</div><div class="team-rec">5-7 · Bryan</div></div><div class="team-odds">32%</div></div>
+<div class="sc">
+<span class="tag g">2-0 · 99%</span><p>Wins both: guaranteed in if Action Jackson wins either week, Checkdown beats Breeze, or Volgidor beats Arnold.</p>
+<span class="tag y">W / L · 50%</span><p>Beats DeJuilio, loses to Micks: largely depends on Action Jackson beating Arnold in Wk 13.</p>
+<span class="tag y">L / W · 19%</span><p>Loses to DeJuilio, beats Micks: out if Arnold wins either game.</p>
+<span class="tag r">0-2 · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> Action Jackson over Arnold (Wk 13), Checkdown over Breeze (Wk 13), Volgidor over Arnold (Wk 14), Checkdown over DeJuilio (Wk 14), Action Jackson over Breeze (Wk 14).</div></div>
+
+<div class="team"><div class="team-top"><div><div class="team-name">Action Jackson</div><div class="team-rec">4-8 · Jackson</div></div><div class="team-odds">14%</div></div>
+<div class="sc">
+<span class="tag y">2-0 · 57%</span><p>Must beat Arnold and Breeze. Even then, needs help: Micks over BROB (Wk 14) and Checkdown over DeJuilio (Wk 14) are the big ones.</p>
+<span class="tag r">Any loss · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> Micks over BROB (Wk 14), Checkdown over DeJuilio (Wk 14), Breeze over Checkdown (Wk 13).</div></div>
+
+<div class="team"><div class="team-top"><div><div class="team-name">Bork Daddies</div><div class="team-rec">4-8 · Drew</div></div><div class="team-odds">2%</div></div>
+<div class="sc">
+<span class="tag y">2-0 · 17%</span><p>Must beat Micks and Stronger Things, then needs a lot of help. Bork wins the tiebreaker against Arnold and DeJuilio but loses it against Action Jackson, BROB and Breeze. If all four "root for" results happen too, the odds rise to about 69%. Out if Breeze, Action Jackson or Arnold wins twice.</p>
+<span class="tag r">Any loss · Out</span><p></p></div>
+<div class="root"><b>Root for:</b> Arnold over Action Jackson (Wk 13), Checkdown over Breeze (Wk 13), Micks over BROB (Wk 14), Volgidor over Arnold (Wk 14).</div></div>
+
+</div></div></div>
+
+<div class="card"><div class="card-header"><h2>⚙️ How This Was Calculated</h2></div><div class="card-body note">
+<p><b>Tiebreakers (league rules):</b> 1) head-to-head record, 2) total points scored, 3) total points allowed. When three or more teams are tied, they're ranked by win percentage in the games they played against each other.</p>
+<p><b>Method:</b> Every one of the 1,024 possible win/loss combinations for the last 10 games was checked. Each team's chance of winning a game is based on its average weekly score and how much that score varies this season. Where a tie would come down to points scored, final scores were simulated, which is why some odds aren't 0% or 100%. These are estimates, not guarantees, and they'll change once Week 13 is final.</p>
+</div></div>
+</main>
+<footer class="footer"><p>🏈 STU League • Est. 2013 • Fantasy Football 🏆</p><p>Scenarios as of December 1, 2026</p></footer>
+</body></html>

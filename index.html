@@ -31,8 +31,6 @@
         .nav-dropdown-menu.show { display: block; }
         .nav-dropdown-menu a { display: block; padding: 0.75rem 1rem; color: #333; text-decoration: none; transition: all 0.2s; }
         .nav-dropdown-menu a:hover { background: #fff0f0; color: #c41e3a; }
-        .admin-btn { background: #333; color: white; }
-        .admin-btn:hover { background: #555; color: white; }
         .mobile-menu-btn { display: none; padding: 0.5rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
         
         /* Main Content */
@@ -52,6 +50,9 @@
         th:hover { background: linear-gradient(135deg, #444 0%, #333 100%); }
         td { padding: 0.75rem 0.5rem; border-bottom: 1px solid #eee; text-align: right; font-size: 0.9rem; }
         td:first-child { text-align: left; font-weight: 600; color: #222; }
+        .season-table th:nth-child(2) { text-align: left; }
+        .season-table td:nth-child(2) { text-align: left; font-weight: 600; color: #222; }
+        .season-table td:first-child { font-weight: 400; color: #666; }
         tr:hover { background: #fff8f8; }
         tr:nth-child(even) { background: #fafafa; }
         tr:nth-child(even):hover { background: #fff8f8; }
@@ -109,44 +110,6 @@
         .notes-list li { padding: 0.75rem 1rem; background: #f8f8f8; border-radius: 8px; margin-bottom: 0.5rem; display: flex; align-items: flex-start; gap: 0.75rem; }
         .notes-list li::before { content: "•"; color: #c41e3a; font-weight: bold; font-size: 1.2rem; }
         
-        /* Admin */
-        .admin-login { max-width: 400px; margin: 2rem auto; text-align: center; }
-        .admin-login input { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 12px; font-size: 1rem; margin-bottom: 1rem; }
-        .admin-login input:focus { outline: none; border-color: #c41e3a; }
-        .admin-login button { width: 100%; padding: 1rem; background: #c41e3a; color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-        .admin-login button:hover { background: #a01830; }
-        .error-msg { color: #c41e3a; margin-bottom: 1rem; }
-        
-        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .admin-header h2 { font-size: 1.5rem; font-weight: 700; }
-        .btn { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; font-size: 0.9rem; }
-        .btn-primary { background: #c41e3a; color: white; }
-        .btn-primary:hover { background: #a01830; }
-        .btn-secondary { background: #eee; color: #333; }
-        .btn-secondary:hover { background: #ddd; }
-        .btn-success { background: #4caf50; color: white; }
-        .btn-success:hover { background: #388e3c; }
-        .btn-danger { background: #f44336; color: white; }
-        .btn-danger:hover { background: #d32f2f; }
-        
-        .season-list { display: flex; flex-direction: column; gap: 0.75rem; }
-        .season-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: #f8f8f8; border-radius: 12px; }
-        .season-item:hover { background: #f0f0f0; }
-        .season-name { font-weight: 700; font-size: 1.1rem; }
-        .season-actions { display: flex; gap: 0.5rem; }
-        
-        .edit-form input, .edit-form select { padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; }
-        .edit-form input:focus { outline: none; border-color: #c41e3a; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
-        .form-section { margin-bottom: 1.5rem; }
-        .form-section h4 { margin-bottom: 0.75rem; font-weight: 700; color: #333; }
-        .form-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center; }
-        .form-row label { min-width: 80px; font-size: 0.85rem; color: #666; }
-        .form-row input { flex: 1; }
-        
-        .message { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
-        .message.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
-        
         /* Footer */
         .footer { background: #1a1a1a; color: white; padding: 2rem; text-align: center; margin-top: 3rem; }
         .footer p { opacity: 0.7; }
@@ -157,6 +120,7 @@
         /* Mobile */
         @media (max-width: 768px) {
             .header h1 { font-size: 1.75rem; }
+            .header-content .header-logo:last-child { display: none; }
             .nav-links { display: none; }
             .nav-links.show { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 1rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
             .mobile-menu-btn { display: block; }
@@ -184,12 +148,12 @@
                 <button class="nav-link active" data-page="home">🏠 Home</button>
                 <button class="nav-link" data-page="records">🏅 Records</button>
                 <button class="nav-link" data-page="finishes">📊 Yearly Finishes</button>
+                <a class="nav-link" href="playoffs-2026.html" style="color:#c41e3a">🔥 2026 Playoff Race</a>
                 <div class="nav-dropdown">
                     <button class="nav-link" onclick="toggleDropdown(event)">📅 Seasons ▼</button>
                     <div class="nav-dropdown-menu" id="seasonsDropdown"></div>
                 </div>
             </div>
-            <button class="nav-link admin-btn" data-page="admin">⚙️ Admin</button>
         </div>
     </nav>
 
@@ -199,14 +163,13 @@
 
     <footer class="footer">
         <p>🏈 STU League • Est. 2013 • Fantasy Football 🏆</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Last updated: January 2026</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;" id="lastUpdated"></p>
     </footer>
 
     <script>
 // ============================================
 // DATA
 // ============================================
-const ADMIN_PASSWORD = "casablanca";
 
 const DEFAULT_DATA = {
     overallStats: [
@@ -255,19 +218,19 @@ const DEFAULT_DATA = {
     seasons: {
         "2025": {
             standings: [
-                { rank: 1, name: "Drew", w: 12, l: 2, pf: 1998.50, pa: 1676.84, playoffWins: 0, playoffLosses: 0 },
-                { rank: 2, name: "Bryan", w: 10, l: 4, pf: 1877.80, pa: 1618.62, playoffWins: 0, playoffLosses: 0 },
-                { rank: 3, name: "Kalen", w: 8, l: 6, pf: 1831.68, pa: 1743.20, playoffWins: 0, playoffLosses: 0 },
-                { rank: 4, name: "Brad", w: 8, l: 6, pf: 1864.44, pa: 1727.94, playoffWins: 0, playoffLosses: 0 },
-                { rank: 5, name: "Dom", w: 7, l: 7, pf: 1571.99, pa: 1593.88, playoffWins: 0, playoffLosses: 0 },
-                { rank: 6, name: "Jackson", w: 6, l: 8, pf: 1744.00, pa: 1865.70, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Drew", w: 12, l: 2, pf: 1998.50, pa: 1676.84, playoffWins: 1, playoffLosses: 2 },
+                { rank: 2, name: "Bryan", w: 10, l: 4, pf: 1877.80, pa: 1618.62, playoffWins: 2, playoffLosses: 1 },
+                { rank: 3, name: "Kalen", w: 8, l: 6, pf: 1831.68, pa: 1743.20, playoffWins: 2, playoffLosses: 1 },
+                { rank: 4, name: "Brad", w: 8, l: 6, pf: 1864.44, pa: 1727.94, playoffWins: 3, playoffLosses: 0 },
+                { rank: 5, name: "Dom", w: 7, l: 7, pf: 1571.99, pa: 1593.88, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Jackson", w: 6, l: 8, pf: 1744.00, pa: 1865.70, playoffWins: 0, playoffLosses: 1 },
                 { rank: 7, name: "Breeze", w: 6, l: 8, pf: 1514.62, pa: 1695.46, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Molidor & Volgi", w: 5, l: 9, pf: 1634.20, pa: 1779.06, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Max", w: 4, l: 10, pf: 1624.92, pa: 1884.10, playoffWins: 0, playoffLosses: 0 },
                 { rank: 10, name: "Aric", w: 4, l: 10, pf: 1544.84, pa: 1622.10, playoffWins: 0, playoffLosses: 0 },
             ],
-            playoffs: { first: "", second: "", third: "", tpf: "Drew" },
-            highLow: { highTeam: "", highScore: 0, highWeek: 0, lowTeam: "", lowScore: 0, lowWeek: 0 }
+            playoffs: { first: "Brad", second: "Bryan", third: "Kalen", tpf: "Drew" },
+            highLow: { highTeam: "Drew", highScore: 204.70, highWeek: 10, lowTeam: "Jackson", lowScore: 71.34, lowWeek: 13 }
         },
         "2024": {
             standings: [
@@ -464,16 +427,15 @@ const DEFAULT_DATA = {
     }
 };
 
-// Load data from localStorage or use default
-let data = JSON.parse(localStorage.getItem('stuLeagueData')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+// League data comes only from DEFAULT_DATA above. To update the site, edit that
+// object in this file and commit it to GitHub.
+const data = JSON.parse(JSON.stringify(DEFAULT_DATA));
 let currentPage = 'home';
-let isAdminLoggedIn = false;
 let currentSort = { col: null, dir: 'desc' };
 
-// Save data to localStorage
-function saveData() {
-    localStorage.setItem('stuLeagueData', JSON.stringify(data));
-}
+// Clear copies saved by the old in-browser Admin editor so every visitor sees the
+// same, current data.
+try { localStorage.removeItem('stuLeagueData'); } catch (e) {}
 
 // Get years sorted descending
 function getYears() {
@@ -487,7 +449,7 @@ function initNav() {
     // Build seasons dropdown
     const dropdown = document.getElementById('seasonsDropdown');
     dropdown.innerHTML = getYears().map(year => 
-        `<a href="#" data-page="year-${year}">${year} Season</a>`
+        `<a href="#${year}" data-page="year-${year}">${year} Season</a>`
     ).join('');
     
     // Add click handlers
@@ -501,19 +463,45 @@ function initNav() {
     });
 }
 
+const PAGES = ['home', 'records', 'finishes'];
+
+// Each page has its own link (e.g. #records, #2024), so pages can be shared directly.
+function pageFromHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (PAGES.includes(h)) return h;
+    if (data.seasons[h]) return 'year-' + h;
+    return 'home';
+}
+
+function hashForPage(page) {
+    return page.startsWith('year-') ? page.replace('year-', '') : page;
+}
+
 function navigateTo(page) {
+    const hash = '#' + hashForPage(page);
+    if (location.hash !== hash) {
+        location.hash = hash; // fires hashchange, which shows the page
+    } else {
+        showPage(page);
+    }
+}
+
+function showPage(page) {
     currentPage = page;
     currentSort = { col: null, dir: 'desc' };
-    
+
     // Update active nav
     document.querySelectorAll('.nav-link').forEach(el => {
         el.classList.remove('active');
         if (el.dataset.page === page) el.classList.add('active');
         if (page.startsWith('year-') && el.textContent.includes('Seasons')) el.classList.add('active');
     });
-    
+
     render();
+    window.scrollTo(0, 0);
 }
+
+window.addEventListener('hashchange', () => showPage(pageFromHash()));
 
 function toggleDropdown(e) {
     e.stopPropagation();
@@ -541,8 +529,6 @@ function render() {
         content.innerHTML = renderRecords();
     } else if (currentPage === 'finishes') {
         content.innerHTML = renderFinishes();
-    } else if (currentPage === 'admin') {
-        content.innerHTML = renderAdmin();
     } else if (currentPage.startsWith('year-')) {
         const year = currentPage.replace('year-', '');
         content.innerHTML = renderSeason(year);
@@ -764,7 +750,7 @@ function renderSeason(year) {
 function renderSeasonTable(standings) {
     const sorted = sortData([...standings], currentSort);
     return `
-        <table>
+        <table class="season-table">
             <thead>
                 <tr>
                     <th data-col="rank"># ${sortArrow('rank')}</th>
@@ -793,219 +779,6 @@ function renderSeasonTable(standings) {
             </tbody>
         </table>
     `;
-}
-
-// ============================================
-// ADMIN
-// ============================================
-function renderAdmin() {
-    if (!isAdminLoggedIn) {
-        return `
-            <div class="card">
-                <div class="card-header"><span>🔒</span><h2>Admin Login</h2></div>
-                <div class="card-body">
-                    <div class="admin-login">
-                        <p style="color: #666; margin-bottom: 1rem;">Enter the admin password to manage league data.</p>
-                        <input type="password" id="adminPassword" placeholder="Password" onkeypress="if(event.key==='Enter')adminLogin()">
-                        <div id="loginError" class="error-msg" style="display:none;"></div>
-                        <button onclick="adminLogin()">🔓 Login</button>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-    
-    return `
-        <div class="admin-header">
-            <h2>Admin Dashboard</h2>
-            <button class="btn btn-secondary" onclick="adminLogout()">🚪 Logout</button>
-        </div>
-        
-        <div id="adminMessage"></div>
-        
-        <div class="card">
-            <div class="card-header"><span>📅</span><h2>Manage Seasons</h2></div>
-            <div class="card-body" id="adminContent">
-                <button class="btn btn-success" onclick="addSeason()" style="margin-bottom: 1rem;">➕ Add New Season</button>
-                <div class="season-list">
-                    ${getYears().map(year => `
-                        <div class="season-item">
-                            <span class="season-name">${year} Season</span>
-                            <div class="season-actions">
-                                <button class="btn btn-primary" onclick="editSeason('${year}')">✏️ Edit</button>
-                                <button class="btn btn-danger" onclick="deleteSeason('${year}')">🗑️ Delete</button>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-function adminLogin() {
-    const password = document.getElementById('adminPassword').value;
-    if (password === ADMIN_PASSWORD) {
-        isAdminLoggedIn = true;
-        render();
-    } else {
-        document.getElementById('loginError').textContent = 'Incorrect password';
-        document.getElementById('loginError').style.display = 'block';
-    }
-}
-
-function adminLogout() {
-    isAdminLoggedIn = false;
-    render();
-}
-
-function showAdminMessage(msg) {
-    const el = document.getElementById('adminMessage');
-    if (el) {
-        el.innerHTML = `<div class="message success">${msg}</div>`;
-        setTimeout(() => el.innerHTML = '', 3000);
-    }
-}
-
-function addSeason() {
-    const year = prompt('Enter the year for the new season (e.g., 2026):');
-    if (year && /^\d{4}$/.test(year)) {
-        if (data.seasons[year]) {
-            alert('Season already exists!');
-            return;
-        }
-        data.seasons[year] = {
-            standings: Array(10).fill(null).map((_, i) => ({
-                rank: i + 1, name: '', w: 0, l: 0, pf: 0, pa: 0, playoffWins: 0, playoffLosses: 0
-            })),
-            playoffs: { first: '', second: '', third: '', tpf: '' },
-            highLow: { highTeam: '', highScore: 0, highWeek: 0, lowTeam: '', lowScore: 0, lowWeek: 0 }
-        };
-        saveData();
-        initNav();
-        editSeason(year);
-    }
-}
-
-function deleteSeason(year) {
-    if (confirm(`Are you sure you want to delete the ${year} season?`)) {
-        delete data.seasons[year];
-        saveData();
-        initNav();
-        render();
-        showAdminMessage(`${year} season deleted.`);
-    }
-}
-
-function editSeason(year) {
-    const s = data.seasons[year];
-    const content = document.getElementById('adminContent');
-    
-    content.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #eee; padding-bottom: 1rem;">
-            <h3 style="font-size: 1.25rem;">Editing ${year} Season</h3>
-            <div style="display: flex; gap: 0.5rem;">
-                <button class="btn btn-secondary" onclick="render()">Cancel</button>
-                <button class="btn btn-success" onclick="saveSeason('${year}')">💾 Save</button>
-            </div>
-        </div>
-        
-        <div class="form-section">
-            <h4>Standings</h4>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>NAME</th>
-                            <th>W</th>
-                            <th>L</th>
-                            <th>POINTS FOR</th>
-                            <th>POINTS AGAINST</th>
-                            <th>PLAYOFF WINS</th>
-                            <th>PLAYOFF LOSSES</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${s.standings.map((row, i) => `
-                            <tr>
-                                <td>${i + 1}</td>
-                                <td><input type="text" id="name_${i}" value="${row.name}" style="width: 100px;"></td>
-                                <td><input type="number" id="w_${i}" value="${row.w}" style="width: 50px;"></td>
-                                <td><input type="number" id="l_${i}" value="${row.l}" style="width: 50px;"></td>
-                                <td><input type="number" id="pf_${i}" value="${row.pf}" step="0.01" style="width: 80px;"></td>
-                                <td><input type="number" id="pa_${i}" value="${row.pa}" step="0.01" style="width: 80px;"></td>
-                                <td><input type="number" id="pw_${i}" value="${row.playoffWins}" style="width: 50px;"></td>
-                                <td><input type="number" id="pl_${i}" value="${row.playoffLosses}" style="width: 50px;"></td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        
-        <div class="form-section">
-            <h4>Playoff Results</h4>
-            <div class="form-grid" style="grid-template-columns: repeat(4, 1fr);">
-                <div><label>1st Place</label><input type="text" id="playoff_first" value="${s.playoffs.first}" style="width: 100%;"></div>
-                <div><label>2nd Place</label><input type="text" id="playoff_second" value="${s.playoffs.second}" style="width: 100%;"></div>
-                <div><label>3rd Place</label><input type="text" id="playoff_third" value="${s.playoffs.third}" style="width: 100%;"></div>
-                <div><label>TPF Winner</label><input type="text" id="playoff_tpf" value="${s.playoffs.tpf}" style="width: 100%;"></div>
-            </div>
-        </div>
-        
-        <div class="form-section">
-            <h4>High/Low Scores</h4>
-            <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
-                <div><label>High Team</label><input type="text" id="high_team" value="${s.highLow.highTeam}" style="width: 100%;"></div>
-                <div><label>High Score</label><input type="number" id="high_score" value="${s.highLow.highScore}" step="0.01" style="width: 100%;"></div>
-                <div><label>High Week</label><input type="number" id="high_week" value="${s.highLow.highWeek}" style="width: 100%;"></div>
-                <div><label>Low Team</label><input type="text" id="low_team" value="${s.highLow.lowTeam}" style="width: 100%;"></div>
-                <div><label>Low Score</label><input type="number" id="low_score" value="${s.highLow.lowScore}" step="0.01" style="width: 100%;"></div>
-                <div><label>Low Week</label><input type="number" id="low_week" value="${s.highLow.lowWeek}" style="width: 100%;"></div>
-            </div>
-        </div>
-    `;
-}
-
-function saveSeason(year) {
-    const s = data.seasons[year];
-    
-    // Save standings
-    for (let i = 0; i < 10; i++) {
-        s.standings[i] = {
-            rank: i + 1,
-            name: document.getElementById(`name_${i}`).value,
-            w: parseInt(document.getElementById(`w_${i}`).value) || 0,
-            l: parseInt(document.getElementById(`l_${i}`).value) || 0,
-            pf: parseFloat(document.getElementById(`pf_${i}`).value) || 0,
-            pa: parseFloat(document.getElementById(`pa_${i}`).value) || 0,
-            playoffWins: parseInt(document.getElementById(`pw_${i}`).value) || 0,
-            playoffLosses: parseInt(document.getElementById(`pl_${i}`).value) || 0
-        };
-    }
-    
-    // Save playoffs
-    s.playoffs = {
-        first: document.getElementById('playoff_first').value,
-        second: document.getElementById('playoff_second').value,
-        third: document.getElementById('playoff_third').value,
-        tpf: document.getElementById('playoff_tpf').value
-    };
-    
-    // Save high/low
-    s.highLow = {
-        highTeam: document.getElementById('high_team').value,
-        highScore: parseFloat(document.getElementById('high_score').value) || 0,
-        highWeek: parseInt(document.getElementById('high_week').value) || 0,
-        lowTeam: document.getElementById('low_team').value,
-        lowScore: parseFloat(document.getElementById('low_score').value) || 0,
-        lowWeek: parseInt(document.getElementById('low_week').value) || 0
-    };
-    
-    saveData();
-    render();
-    showAdminMessage(`${year} season saved!`);
 }
 
 // ============================================
@@ -1044,7 +817,16 @@ function sortTable(col, table) {
 // INIT
 // ============================================
 initNav();
-render();
+showPage(pageFromHash());
+
+// Footer date comes from when this file was last published to GitHub Pages.
+(function () {
+    const d = new Date(document.lastModified);
+    const el = document.getElementById('lastUpdated');
+    if (el && !isNaN(d)) {
+        el.textContent = 'Last updated: ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+})();
     </script>
 </body>
 </html>
