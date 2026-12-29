@@ -148,7 +148,6 @@
                 <button class="nav-link active" data-page="home">🏠 Home</button>
                 <button class="nav-link" data-page="records">🏅 Records</button>
                 <button class="nav-link" data-page="finishes">📊 Yearly Finishes</button>
-                <a class="nav-link" href="playoffs-2026.html" style="color:#c41e3a">🔥 2026 Playoff Race</a>
                 <div class="nav-dropdown">
                     <button class="nav-link" onclick="toggleDropdown(event)">📅 Seasons ▼</button>
                     <div class="nav-dropdown-menu" id="seasonsDropdown"></div>
@@ -173,61 +172,78 @@
 
 const DEFAULT_DATA = {
     overallStats: [
-        { name: "Max", w: 91, l: 83, percent: 0.523, tpf: 22505.26, tpa: 22989.86, tpfSeason: 1731.17, tpaSeason: 1768.45, playoffWins: 13, playoffLosses: 8, playoffAppearances: 8, playoffWinPct: 0.619 },
-        { name: "Jackson", w: 90, l: 84, percent: 0.517, tpf: 22238.74, tpa: 22374.22, tpfSeason: 1710.67, tpaSeason: 1721.09, playoffWins: 13, playoffLosses: 7, playoffAppearances: 9, playoffWinPct: 0.650 },
-        { name: "Brad", w: 85, l: 89, percent: 0.489, tpf: 22515.74, tpa: 22129.04, tpfSeason: 1731.98, tpaSeason: 1702.23, playoffWins: 8, playoffLosses: 6, playoffAppearances: 9, playoffWinPct: 0.571 },
-        { name: "Breeze", w: 94, l: 80, percent: 0.540, tpf: 22539.22, tpa: 22182.98, tpfSeason: 1733.79, tpaSeason: 1706.38, playoffWins: 13, playoffLosses: 4, playoffAppearances: 8, playoffWinPct: 0.765 },
-        { name: "Bryan", w: 77, l: 97, percent: 0.443, tpf: 20935.46, tpa: 21693.12, tpfSeason: 1610.42, tpaSeason: 1668.70, playoffWins: 3, playoffLosses: 6, playoffAppearances: 9, playoffWinPct: 0.333 },
-        { name: "Kalen", w: 80, l: 94, percent: 0.460, tpf: 22092.24, tpa: 22330.24, tpfSeason: 1699.40, tpaSeason: 1717.71, playoffWins: 11, playoffLosses: 6, playoffAppearances: 9, playoffWinPct: 0.647 },
-        { name: "Dom", w: 83, l: 91, percent: 0.477, tpf: 21499.38, tpa: 21498.76, tpfSeason: 1653.80, tpaSeason: 1653.75, playoffWins: 6, playoffLosses: 8, playoffAppearances: 9, playoffWinPct: 0.429 },
-        { name: "Aric", w: 82, l: 92, percent: 0.471, tpf: 21699.66, tpa: 21582.24, tpfSeason: 1669.20, tpaSeason: 1660.17, playoffWins: 7, playoffLosses: 7, playoffAppearances: 8, playoffWinPct: 0.500 },
-        { name: "Drew", w: 89, l: 85, percent: 0.511, tpf: 21922.28, tpa: 22287.94, tpfSeason: 1686.33, tpaSeason: 1714.46, playoffWins: 8, playoffLosses: 9, playoffAppearances: 9, playoffWinPct: 0.471 },
-        { name: "Wilson", w: 94, l: 66, percent: 0.588, tpf: 21341.72, tpa: 20075.44, tpfSeason: 1778.48, tpaSeason: 1672.95, playoffWins: 12, playoffLosses: 7, playoffAppearances: 8, playoffWinPct: 0.632 },
-        { name: "Molidor & Volgi", w: 5, l: 9, percent: 0.357, tpf: 1634.20, tpa: 1779.06, tpfSeason: 1634.20, tpaSeason: 1779.06, playoffWins: 0, playoffLosses: 0, playoffAppearances: 0, playoffWinPct: 0 },
+        { name: "Max", w: 97, l: 91, percent: 0.516, tpf: 24304.24, tpa: 24507.30, tpfSeason: 1736.02, tpaSeason: 1750.52, playoffWins: 14, playoffLosses: 7, playoffAppearances: 9, playoffWinPct: 0.667 },
+        { name: "Jackson", w: 96, l: 92, percent: 0.511, tpf: 24051.88, tpa: 24109.36, tpfSeason: 1717.99, tpaSeason: 1722.10, playoffWins: 13, playoffLosses: 7, playoffAppearances: 9, playoffWinPct: 0.650 },
+        { name: "Brad", w: 93, l: 95, percent: 0.495, tpf: 24171.36, tpa: 23884.38, tpfSeason: 1726.53, tpaSeason: 1706.03, playoffWins: 10, playoffLosses: 6, playoffAppearances: 8, playoffWinPct: 0.625 },
+        { name: "Breeze", w: 99, l: 89, percent: 0.527, tpf: 24230.42, tpa: 23873.16, tpfSeason: 1730.74, tpaSeason: 1705.23, playoffWins: 11, playoffLosses: 5, playoffAppearances: 8, playoffWinPct: 0.688 },
+        { name: "Bryan", w: 83, l: 105, percent: 0.441, tpf: 22685.38, tpa: 23505.06, tpfSeason: 1620.38, tpaSeason: 1678.93, playoffWins: 3, playoffLosses: 6, playoffAppearances: 6, playoffWinPct: 0.333 },
+        { name: "Kalen", w: 88, l: 100, percent: 0.468, tpf: 23957.48, tpa: 24097.44, tpfSeason: 1711.25, tpaSeason: 1721.25, playoffWins: 10, playoffLosses: 6, playoffAppearances: 7, playoffWinPct: 0.625 },
+        { name: "Dom", w: 94, l: 94, percent: 0.500, tpf: 23551.54, tpa: 23490.22, tpfSeason: 1682.25, tpaSeason: 1677.87, playoffWins: 5, playoffLosses: 8, playoffAppearances: 8, playoffWinPct: 0.385 },
+        { name: "Aric", w: 87, l: 101, percent: 0.463, tpf: 23343.00, tpa: 23458.68, tpfSeason: 1667.36, tpaSeason: 1675.62, playoffWins: 7, playoffLosses: 7, playoffAppearances: 7, playoffWinPct: 0.500 },
+        { name: "Drew", w: 94, l: 94, percent: 0.500, tpf: 23550.96, tpa: 24106.44, tpfSeason: 1682.21, tpaSeason: 1721.89, playoffWins: 6, playoffLosses: 8, playoffAppearances: 9, playoffWinPct: 0.429 },
+        { name: "Wilson", w: 94, l: 66, percent: 0.588, tpf: 21234.90, tpa: 20082.74, tpfSeason: 1769.58, tpaSeason: 1673.56, playoffWins: 12, playoffLosses: 7, playoffAppearances: 9, playoffWinPct: 0.632 },
+        { name: "Molidor & Volgi", w: 15, l: 13, percent: 0.536, tpf: 3577.50, tpa: 3543.88, tpfSeason: 1788.75, tpaSeason: 1771.94, playoffWins: 0, playoffLosses: 0, playoffAppearances: 0, playoffWinPct: 0.000 }
     ],
     overallFinishes: [
-        { name: "Max", first: 2, second: 2, third: 1, tpf: 0, winnings: 1700 },
-        { name: "Wilson", first: 2, second: 1, third: 1, tpf: 2, winnings: 1700 },
+        { name: "Max", first: 2, second: 2, third: 2, tpf: 0, winnings: 1800 },
+        { name: "Wilson", first: 2, second: 1, third: 0, tpf: 2, winnings: 1600 },
         { name: "Jackson", first: 2, second: 3, third: 1, tpf: 0, winnings: 1900 },
         { name: "Brad", first: 2, second: 1, third: 1, tpf: 1, winnings: 1600 },
         { name: "Breeze", first: 3, second: 0, third: 1, tpf: 3, winnings: 2200 },
         { name: "Bryan", first: 0, second: 1, third: 1, tpf: 0, winnings: 300 },
         { name: "Kalen", first: 1, second: 1, third: 3, tpf: 2, winnings: 1300 },
-        { name: "Dom", first: 0, second: 1, third: 3, tpf: 1, winnings: 600 },
+        { name: "Dom", first: 0, second: 1, third: 3, tpf: 2, winnings: 700 },
         { name: "Aric", first: 0, second: 2, third: 1, tpf: 3, winnings: 800 },
         { name: "Drew", first: 1, second: 1, third: 0, tpf: 1, winnings: 900 },
-        { name: "Molidor & Volgi", first: 0, second: 0, third: 0, tpf: 0, winnings: 0 },
+        { name: "Molidor & Volgi", first: 0, second: 0, third: 0, tpf: 0, winnings: 0 }
     ],
     records: [
         { record: "Most W's", team: "Kalen/Drew", yearWeek: "2015/2025", result: 12 },
-        { record: "Most L's", team: "Bryan/Kalen", yearWeek: "2015/2013", result: 11 },
-        { record: "Highest TPF", team: "Wilson", yearWeek: "2018", result: 2037.6 },
-        { record: "Lowest TPF", team: "Bryan", yearWeek: "2015", result: 1420.4 },
-        { record: "Weekly High", team: "Aric", yearWeek: "2014 Wk 8", result: 222.8 },
+        { record: "Most L's", team: "Bryan/Kalen", yearWeek: "2015/2023", result: 11 },
+        { record: "Highest TPF", team: "Wilson", yearWeek: "2018", result: 2037.64 },
+        { record: "Lowest TPF", team: "Bryan", yearWeek: "2015", result: 1420.38 },
+        { record: "Weekly High", team: "Aric", yearWeek: "2014 Wk 8", result: 222.76 },
         { record: "Weekly Low", team: "Bryan", yearWeek: "2015 Wk 10", result: 52 },
-        { record: "Playoff High", team: "Aric", yearWeek: "2022 R2", result: 220.6 },
-        { record: "Playoff Low", team: "Bryan", yearWeek: "2019 R1", result: 72.26 },
+        { record: "Playoff High", team: "Aric", yearWeek: "2022 R2", result: 220.60 },
+        { record: "Playoff Low", team: "Bryan", yearWeek: "2019 R1", result: 72.26 }
     ],
     notes: [
         "2014 - Playoff teams reduced from 8 to 6",
         "2022 - Playoff W's column updated to include playoff BYE's as a Playoff W",
         "2022 - Added Playoff Win %age column",
         "2022 - Added Playoff High & Low records",
-        "2025 - Wilson Dropped, Volgidor Added"
+        "2025 - Wilson Dropped, Volgidor Added",
+        "2026 - Regular season complete; playoff results pending"
     ],
     seasons: {
+        "2026": {
+            standings: [
+                { rank: 1, name: "Dom", w: 11, l: 3, pf: 1971.38, pa: 1803.46, playoffWins: 0, playoffLosses: 0 },
+                { rank: 2, name: "Molidor & Volgi", w: 10, l: 4, pf: 1943.30, pa: 1764.82, playoffWins: 0, playoffLosses: 0 },
+                { rank: 3, name: "Kalen", w: 8, l: 6, pf: 1865.08, pa: 1766.86, playoffWins: 0, playoffLosses: 0 },
+                { rank: 4, name: "Brad", w: 8, l: 6, pf: 1696.64, pa: 1626.92, playoffWins: 0, playoffLosses: 0 },
+                { rank: 5, name: "Max", w: 6, l: 8, pf: 1914.00, pa: 1916.82, playoffWins: 0, playoffLosses: 0 },
+                { rank: 6, name: "Bryan", w: 6, l: 8, pf: 1750.06, pa: 1812.00, playoffWins: 0, playoffLosses: 0 },
+                { rank: 7, name: "Jackson", w: 6, l: 8, pf: 1671.22, pa: 1782.96, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Breeze", w: 5, l: 9, pf: 1669.98, pa: 1655.04, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Drew", w: 5, l: 9, pf: 1644.24, pa: 1817.26, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Aric", w: 5, l: 9, pf: 1609.04, pa: 1788.80, playoffWins: 0, playoffLosses: 0 }
+            ],
+            playoffs: { tpf: "Dom" },
+            highLow: { highTeam: "Dom", highScore: 222.66, highWeek: 5, lowTeam: "Drew", lowScore: 60.24, lowWeek: 13 }
+        },
         "2025": {
             standings: [
-                { rank: 1, name: "Drew", w: 12, l: 2, pf: 1998.50, pa: 1676.84, playoffWins: 1, playoffLosses: 2 },
+                { rank: 1, name: "Drew", w: 12, l: 2, pf: 1998.50, pa: 1676.84, playoffWins: 1, playoffLosses: 1 },
                 { rank: 2, name: "Bryan", w: 10, l: 4, pf: 1877.80, pa: 1618.62, playoffWins: 2, playoffLosses: 1 },
-                { rank: 3, name: "Kalen", w: 8, l: 6, pf: 1831.68, pa: 1743.20, playoffWins: 2, playoffLosses: 1 },
+                { rank: 3, name: "Kalen", w: 8, l: 6, pf: 1831.68, pa: 1743.20, playoffWins: 1, playoffLosses: 1 },
                 { rank: 4, name: "Brad", w: 8, l: 6, pf: 1864.44, pa: 1727.94, playoffWins: 3, playoffLosses: 0 },
                 { rank: 5, name: "Dom", w: 7, l: 7, pf: 1571.90, pa: 1593.88, playoffWins: 0, playoffLosses: 1 },
                 { rank: 6, name: "Jackson", w: 6, l: 8, pf: 1744.00, pa: 1865.70, playoffWins: 0, playoffLosses: 1 },
                 { rank: 7, name: "Breeze", w: 6, l: 8, pf: 1514.62, pa: 1695.46, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Molidor & Volgi", w: 5, l: 9, pf: 1634.20, pa: 1779.06, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Max", w: 4, l: 10, pf: 1624.92, pa: 1884.10, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Aric", w: 4, l: 10, pf: 1544.84, pa: 1622.10, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Aric", w: 4, l: 10, pf: 1544.84, pa: 1622.10, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Brad", second: "Bryan", third: "Kalen", tpf: "Drew" },
             highLow: { highTeam: "Drew", highScore: 204.70, highWeek: 10, lowTeam: "Jackson", lowScore: 71.34, lowWeek: 13 }
@@ -243,23 +259,23 @@ const DEFAULT_DATA = {
                 { rank: 7, name: "Jackson", w: 6, l: 8, pf: 1744.28, pa: 1783.44, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Brad", w: 5, l: 9, pf: 1701.42, pa: 1816.56, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Aric", w: 5, l: 9, pf: 1571.46, pa: 1670.48, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Bryan", w: 4, l: 10, pf: 1629.34, pa: 1812.74, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Bryan", w: 4, l: 10, pf: 1629.34, pa: 1812.74, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Drew", second: "Kalen", third: "Dom", tpf: "Dom" },
             highLow: { highTeam: "Max", highScore: 188.96, highWeek: 14, lowTeam: "Aric", lowScore: 77.50, lowWeek: 3 }
         },
         "2023": {
             standings: [
-                { rank: 1, name: "Jackson", w: 10, l: 4, pf: 1930, pa: 1703, playoffWins: 2, playoffLosses: 1 },
-                { rank: 2, name: "Max", w: 9, l: 5, pf: 1805, pa: 1784, playoffWins: 1, playoffLosses: 1 },
-                { rank: 3, name: "Breeze", w: 9, l: 5, pf: 2027, pa: 1677, playoffWins: 3, playoffLosses: 0 },
-                { rank: 4, name: "Brad", w: 9, l: 5, pf: 1866, pa: 1802, playoffWins: 0, playoffLosses: 1 },
-                { rank: 5, name: "Wilson", w: 7, l: 7, pf: 1741, pa: 1786, playoffWins: 1, playoffLosses: 1 },
-                { rank: 6, name: "Aric", w: 7, l: 7, pf: 1661, pa: 1695, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Dom", w: 7, l: 7, pf: 1593, pa: 1587, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Bryan", w: 5, l: 9, pf: 1715, pa: 1771, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Drew", w: 4, l: 10, pf: 1650, pa: 1956, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Kalen", w: 3, l: 11, pf: 1630, pa: 1856, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Jackson", w: 10, l: 4, pf: 1929.64, pa: 1703.26, playoffWins: 2, playoffLosses: 1 },
+                { rank: 2, name: "Max", w: 9, l: 5, pf: 1805.18, pa: 1784.28, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Breeze", w: 9, l: 5, pf: 2026.50, pa: 1676.90, playoffWins: 3, playoffLosses: 0 },
+                { rank: 4, name: "Brad", w: 9, l: 5, pf: 1865.76, pa: 1802.02, playoffWins: 0, playoffLosses: 1 },
+                { rank: 5, name: "Wilson", w: 7, l: 7, pf: 1741.14, pa: 1785.96, playoffWins: 1, playoffLosses: 1 },
+                { rank: 6, name: "Aric", w: 7, l: 7, pf: 1661.18, pa: 1695.30, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Dom", w: 7, l: 7, pf: 1593.42, pa: 1586.92, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Bryan", w: 5, l: 9, pf: 1714.90, pa: 1770.84, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Drew", w: 4, l: 10, pf: 1649.90, pa: 1956.12, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Kalen", w: 3, l: 11, pf: 1630.22, pa: 1856.24, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Breeze", second: "Jackson", third: "Max", tpf: "Breeze" },
             highLow: { highTeam: "Bryan", highScore: 212.38, highWeek: 5, lowTeam: "Kalen", lowScore: 74.50, lowWeek: 4 }
@@ -268,161 +284,161 @@ const DEFAULT_DATA = {
             standings: [
                 { rank: 1, name: "Wilson", w: 11, l: 3, pf: 1979.94, pa: 1641.78, playoffWins: 1, playoffLosses: 1 },
                 { rank: 2, name: "Jackson", w: 11, l: 3, pf: 1959.22, pa: 1726.18, playoffWins: 3, playoffLosses: 0 },
-                { rank: 3, name: "Drew", w: 8, l: 6, pf: 1800.70, pa: 1680.90, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Drew", w: 8, l: 6, pf: 1800.70, pa: 1680.90, playoffWins: 0, playoffLosses: 1 },
                 { rank: 4, name: "Aric", w: 7, l: 7, pf: 1848.12, pa: 1680.20, playoffWins: 2, playoffLosses: 1 },
-                { rank: 5, name: "Dom", w: 6, l: 8, pf: 1488.34, pa: 1715.66, playoffWins: 1, playoffLosses: 1 },
+                { rank: 5, name: "Dom", w: 6, l: 8, pf: 1488.34, pa: 1715.66, playoffWins: 0, playoffLosses: 1 },
                 { rank: 6, name: "Max", w: 6, l: 8, pf: 1855.14, pa: 1781.90, playoffWins: 1, playoffLosses: 1 },
                 { rank: 7, name: "Kalen", w: 6, l: 8, pf: 1795.90, pa: 1909.66, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Breeze", w: 5, l: 9, pf: 1669.88, pa: 1875.32, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Brad", w: 5, l: 9, pf: 1595.40, pa: 1771.28, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Bryan", w: 5, l: 9, pf: 1545.96, pa: 1755.72, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Bryan", w: 5, l: 9, pf: 1545.96, pa: 1755.72, playoffWins: 0, playoffLosses: 0 }
             ],
-            playoffs: { first: "Jackson", second: "Aric", third: "Wilson", tpf: "Wilson" },
-            highLow: { highTeam: "Wilson", highScore: 182.92, highWeek: 8, lowTeam: "Dom", lowScore: 68.80, lowWeek: 4 }
+            playoffs: { first: "Jackson", second: "Aric", third: "Max", tpf: "Wilson" },
+            highLow: { highTeam: "Wilson", highScore: 189.28, highWeek: 2, lowTeam: "Brad", lowScore: 62.96, lowWeek: 14 }
         },
         "2021": {
             standings: [
                 { rank: 1, name: "Wilson", w: 10, l: 4, pf: 1904.80, pa: 1652.82, playoffWins: 3, playoffLosses: 0 },
-                { rank: 2, name: "Max", w: 9, l: 5, pf: 1908.68, pa: 1830.84, playoffWins: 1, playoffLosses: 1 },
-                { rank: 3, name: "Dom", w: 8, l: 6, pf: 1828.28, pa: 1642.70, playoffWins: 2, playoffLosses: 1 },
-                { rank: 4, name: "Jackson", w: 7, l: 7, pf: 1686.06, pa: 1690.78, playoffWins: 1, playoffLosses: 1 },
-                { rank: 5, name: "Aric", w: 7, l: 7, pf: 1744.10, pa: 1756.12, playoffWins: 0, playoffLosses: 1 },
-                { rank: 6, name: "Breeze", w: 7, l: 7, pf: 1778.32, pa: 1843.48, playoffWins: 0, playoffLosses: 1 },
+                { rank: 2, name: "Max", w: 9, l: 5, pf: 1686.06, pa: 1690.78, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Dom", w: 8, l: 6, pf: 1908.68, pa: 1830.84, playoffWins: 2, playoffLosses: 1 },
+                { rank: 4, name: "Jackson", w: 7, l: 7, pf: 1828.28, pa: 1642.70, playoffWins: 1, playoffLosses: 1 },
+                { rank: 5, name: "Aric", w: 7, l: 7, pf: 1778.32, pa: 1843.48, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Breeze", w: 7, l: 7, pf: 1744.10, pa: 1756.12, playoffWins: 0, playoffLosses: 1 },
                 { rank: 7, name: "Brad", w: 6, l: 8, pf: 1950.02, pa: 1952.64, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Drew", w: 6, l: 8, pf: 1770.70, pa: 1825.32, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Bryan", w: 6, l: 8, pf: 1650.54, pa: 1817.26, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Kalen", w: 4, l: 10, pf: 1777.90, pa: 1987.44, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Kalen", w: 4, l: 10, pf: 1777.90, pa: 1987.44, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Wilson", second: "Dom", third: "Jackson", tpf: "Brad" },
             highLow: { highTeam: "Aric", highScore: 188.10, highWeek: 13, lowTeam: "Kalen", lowScore: 56.72, lowWeek: 1 }
         },
         "2020": {
             standings: [
-                { rank: 1, name: "Breeze", w: 11, l: 2, pf: 1786.90, pa: 1511.50, playoffWins: 3, playoffLosses: 0 },
-                { rank: 2, name: "Max", w: 9, l: 4, pf: 1679.48, pa: 1771.10, playoffWins: 2, playoffLosses: 1 },
-                { rank: 3, name: "Wilson", w: 8, l: 5, pf: 1842.78, pa: 1634.14, playoffWins: 1, playoffLosses: 1 },
-                { rank: 4, name: "Drew", w: 7, l: 6, pf: 1735.66, pa: 1641.58, playoffWins: 1, playoffLosses: 1 },
-                { rank: 5, name: "Brad", w: 6, l: 7, pf: 1720.26, pa: 1642.82, playoffWins: 0, playoffLosses: 1 },
+                { rank: 1, name: "Breeze", w: 11, l: 2, pf: 1842.78, pa: 1634.14, playoffWins: 1, playoffLosses: 1 },
+                { rank: 2, name: "Max", w: 9, l: 4, pf: 1786.90, pa: 1511.50, playoffWins: 3, playoffLosses: 0 },
+                { rank: 3, name: "Wilson", w: 8, l: 5, pf: 1735.66, pa: 1641.58, playoffWins: 1, playoffLosses: 1 },
+                { rank: 4, name: "Drew", w: 7, l: 6, pf: 1720.26, pa: 1642.82, playoffWins: 0, playoffLosses: 1 },
+                { rank: 5, name: "Brad", w: 6, l: 7, pf: 1679.48, pa: 1771.10, playoffWins: 2, playoffLosses: 1 },
                 { rank: 6, name: "Bryan", w: 6, l: 7, pf: 1659.32, pa: 1677.88, playoffWins: 0, playoffLosses: 1 },
                 { rank: 7, name: "Aric", w: 5, l: 8, pf: 1532.24, pa: 1658.74, playoffWins: 0, playoffLosses: 0 },
                 { rank: 8, name: "Dom", w: 5, l: 8, pf: 1617.28, pa: 1673.12, playoffWins: 0, playoffLosses: 0 },
                 { rank: 9, name: "Jackson", w: 4, l: 9, pf: 1656.48, pa: 1879.82, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Kalen", w: 4, l: 9, pf: 1622.40, pa: 1762.10, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Kalen", w: 4, l: 9, pf: 1622.40, pa: 1762.10, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Max", second: "Brad", third: "Breeze", tpf: "Breeze" },
-            highLow: { highTeam: "Bryan", highScore: 196.70, highWeek: 12, lowTeam: "Bryan", lowScore: 80.84, lowWeek: 6 }
+            highLow: { highTeam: "Bryan", highScore: 196.70, highWeek: 12, lowTeam: "Aric", lowScore: 68.22, lowWeek: 1 }
         },
         "2019": {
             standings: [
-                { rank: 1, name: "Breeze", w: 10, l: 3, pf: 1880.3, pa: 1597.9, playoffWins: 3, playoffLosses: 0 },
-                { rank: 2, name: "Aric", w: 9, l: 4, pf: 1925.0, pa: 1622.7, playoffWins: 1, playoffLosses: 1 },
-                { rank: 3, name: "Max", w: 9, l: 4, pf: 1749.5, pa: 1625.6, playoffWins: 2, playoffLosses: 1 },
-                { rank: 4, name: "Bryan", w: 8, l: 5, pf: 1608.6, pa: 1558.5, playoffWins: 0, playoffLosses: 1 },
-                { rank: 5, name: "Brad", w: 6, l: 7, pf: 1642.4, pa: 1772.2, playoffWins: 1, playoffLosses: 1 },
-                { rank: 6, name: "Drew", w: 6, l: 7, pf: 1581.5, pa: 1699.1, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Jackson", w: 5, l: 8, pf: 1545.4, pa: 1721.2, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Wilson", w: 5, l: 8, pf: 1594.2, pa: 1716.7, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Dom", w: 4, l: 9, pf: 1665.0, pa: 1679.2, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Kalen", w: 3, l: 10, pf: 1530.1, pa: 1729.0, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Breeze", w: 10, l: 3, pf: 1880.34, pa: 1597.86, playoffWins: 3, playoffLosses: 0 },
+                { rank: 2, name: "Aric", w: 9, l: 4, pf: 1925.02, pa: 1622.66, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Max", w: 9, l: 4, pf: 1749.50, pa: 1625.56, playoffWins: 2, playoffLosses: 1 },
+                { rank: 4, name: "Bryan", w: 8, l: 5, pf: 1608.58, pa: 1558.52, playoffWins: 0, playoffLosses: 1 },
+                { rank: 5, name: "Brad", w: 6, l: 7, pf: 1642.42, pa: 1772.22, playoffWins: 1, playoffLosses: 1 },
+                { rank: 6, name: "Drew", w: 6, l: 7, pf: 1581.46, pa: 1699.10, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Jackson", w: 5, l: 8, pf: 1545.44, pa: 1721.24, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Wilson", w: 5, l: 8, pf: 1594.22, pa: 1716.68, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Dom", w: 4, l: 9, pf: 1664.98, pa: 1679.16, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Kalen", w: 3, l: 10, pf: 1530.08, pa: 1729.04, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Breeze", second: "Max", third: "Brad", tpf: "Aric" },
-            highLow: { highTeam: "Breeze", highScore: 194.3, highWeek: 5, lowTeam: "Brad", lowScore: 72.3, lowWeek: 11 }
+            highLow: { highTeam: "Breeze", highScore: 194.26, highWeek: 5, lowTeam: "Brad", lowScore: 72.26, lowWeek: 11 }
         },
         "2018": {
             standings: [
-                { rank: 1, name: "Wilson", w: 10, l: 3, pf: 2037.6, pa: 1685.0, playoffWins: 2, playoffLosses: 1 },
-                { rank: 2, name: "Jackson", w: 9, l: 4, pf: 1949.1, pa: 1790.3, playoffWins: 3, playoffLosses: 0 },
-                { rank: 3, name: "Dom", w: 8, l: 5, pf: 1865.5, pa: 1790.5, playoffWins: 1, playoffLosses: 1 },
-                { rank: 4, name: "Kalen", w: 7, l: 6, pf: 1801.3, pa: 1748.5, playoffWins: 1, playoffLosses: 1 },
-                { rank: 5, name: "Brad", w: 7, l: 6, pf: 1757.0, pa: 1777.9, playoffWins: 0, playoffLosses: 1 },
-                { rank: 6, name: "Drew", w: 6, l: 7, pf: 1804.1, pa: 1767.3, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Max", w: 5, l: 8, pf: 1719.2, pa: 1953.2, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Bryan", w: 5, l: 8, pf: 1461.3, pa: 1583.3, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Breeze", w: 5, l: 8, pf: 1536.6, pa: 1698.5, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Aric", w: 3, l: 10, pf: 1649.2, pa: 1786.3, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Wilson", w: 10, l: 3, pf: 2037.64, pa: 1684.98, playoffWins: 2, playoffLosses: 1 },
+                { rank: 2, name: "Jackson", w: 9, l: 4, pf: 1949.12, pa: 1790.32, playoffWins: 3, playoffLosses: 0 },
+                { rank: 3, name: "Dom", w: 8, l: 5, pf: 1865.46, pa: 1790.52, playoffWins: 1, playoffLosses: 1 },
+                { rank: 4, name: "Kalen", w: 7, l: 6, pf: 1801.30, pa: 1748.52, playoffWins: 1, playoffLosses: 1 },
+                { rank: 5, name: "Brad", w: 7, l: 6, pf: 1756.96, pa: 1777.94, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Drew", w: 6, l: 7, pf: 1804.12, pa: 1767.26, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Max", w: 5, l: 8, pf: 1719.22, pa: 1953.20, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Bryan", w: 5, l: 8, pf: 1461.26, pa: 1583.32, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Breeze", w: 5, l: 8, pf: 1536.60, pa: 1698.48, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Aric", w: 3, l: 10, pf: 1649.18, pa: 1786.32, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Jackson", second: "Wilson", third: "Dom", tpf: "Wilson" },
-            highLow: { highTeam: "Wilson", highScore: 207.4, highWeek: 7, lowTeam: "Aric", lowScore: 76.2, lowWeek: 12 }
+            highLow: { highTeam: "Wilson", highScore: 221.30, highWeek: 6, lowTeam: "Aric", lowScore: 76.18, lowWeek: 12 }
         },
         "2017": {
             standings: [
-                { rank: 1, name: "Brad", w: 10, l: 3, pf: 1645.1, pa: 1393.3, playoffWins: 1, playoffLosses: 1 },
-                { rank: 2, name: "Bryan", w: 8, l: 5, pf: 1664.1, pa: 1526.0, playoffWins: 1, playoffLosses: 1 },
-                { rank: 3, name: "Kalen", w: 8, l: 5, pf: 1680.1, pa: 1579.7, playoffWins: 3, playoffLosses: 0 },
-                { rank: 4, name: "Jackson", w: 7, l: 6, pf: 1650.6, pa: 1592.3, playoffWins: 2, playoffLosses: 1 },
-                { rank: 5, name: "Drew", w: 7, l: 6, pf: 1446.7, pa: 1546.4, playoffWins: 0, playoffLosses: 1 },
-                { rank: 6, name: "Breeze", w: 7, l: 6, pf: 1618.5, pa: 1503.8, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Dom", w: 5, l: 8, pf: 1557.1, pa: 1619.5, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Max", w: 5, l: 8, pf: 1517.0, pa: 1604.9, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Aric", w: 4, l: 9, pf: 1476.5, pa: 1767.8, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Wilson", w: 4, l: 9, pf: 1479.7, pa: 1601.4, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Brad", w: 10, l: 3, pf: 1645.08, pa: 1393.34, playoffWins: 1, playoffLosses: 1 },
+                { rank: 2, name: "Bryan", w: 8, l: 5, pf: 1664.08, pa: 1526.04, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Kalen", w: 8, l: 5, pf: 1680.08, pa: 1579.74, playoffWins: 3, playoffLosses: 0 },
+                { rank: 4, name: "Jackson", w: 7, l: 6, pf: 1650.56, pa: 1592.32, playoffWins: 2, playoffLosses: 1 },
+                { rank: 5, name: "Drew", w: 7, l: 6, pf: 1446.68, pa: 1546.36, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Breeze", w: 7, l: 6, pf: 1618.50, pa: 1503.82, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Dom", w: 5, l: 8, pf: 1557.06, pa: 1619.48, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Max", w: 5, l: 8, pf: 1517.04, pa: 1604.94, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Aric", w: 4, l: 9, pf: 1476.46, pa: 1767.84, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Wilson", w: 4, l: 9, pf: 1479.72, pa: 1601.38, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Kalen", second: "Jackson", third: "Bryan", tpf: "Kalen" },
-            highLow: { highTeam: "Brad", highScore: 168.9, highWeek: 7, lowTeam: "Max", lowScore: 67.0, lowWeek: 13 }
+            highLow: { highTeam: "Brad", highScore: 168.86, highWeek: 7, lowTeam: "Max", lowScore: 66.90, lowWeek: 5 }
         },
         "2016": {
             standings: [
-                { rank: 1, name: "Aric", w: 10, l: 3, pf: 1818.6, pa: 1564.1, playoffWins: 2, playoffLosses: 1 },
-                { rank: 2, name: "Wilson", w: 10, l: 3, pf: 1716.0, pa: 1540.4, playoffWins: 3, playoffLosses: 0 },
-                { rank: 3, name: "Breeze", w: 9, l: 4, pf: 1789.8, pa: 1686.6, playoffWins: 1, playoffLosses: 1 },
-                { rank: 4, name: "Kalen", w: 7, l: 6, pf: 1638.9, pa: 1573.7, playoffWins: 1, playoffLosses: 1 },
-                { rank: 5, name: "Jackson", w: 6, l: 7, pf: 1688.5, pa: 1672.7, playoffWins: 0, playoffLosses: 1 },
-                { rank: 6, name: "Dom", w: 6, l: 7, pf: 1568.8, pa: 1501.9, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Drew", w: 5, l: 8, pf: 1611.9, pa: 1786.8, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Bryan", w: 5, l: 8, pf: 1454.2, pa: 1722.6, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Max", w: 4, l: 9, pf: 1648.9, pa: 1762.5, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Brad", w: 3, l: 10, pf: 1579.3, pa: 1703.7, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Aric", w: 10, l: 3, pf: 1818.58, pa: 1564.08, playoffWins: 2, playoffLosses: 1 },
+                { rank: 2, name: "Wilson", w: 10, l: 3, pf: 1716.02, pa: 1540.40, playoffWins: 3, playoffLosses: 0 },
+                { rank: 3, name: "Breeze", w: 9, l: 4, pf: 1789.80, pa: 1686.64, playoffWins: 1, playoffLosses: 1 },
+                { rank: 4, name: "Kalen", w: 7, l: 6, pf: 1638.94, pa: 1573.66, playoffWins: 1, playoffLosses: 1 },
+                { rank: 5, name: "Jackson", w: 6, l: 7, pf: 1688.54, pa: 1672.66, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Dom", w: 6, l: 7, pf: 1568.82, pa: 1501.88, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Drew", w: 5, l: 8, pf: 1611.92, pa: 1786.82, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Bryan", w: 5, l: 8, pf: 1454.22, pa: 1722.64, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Max", w: 4, l: 9, pf: 1648.86, pa: 1762.52, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Brad", w: 3, l: 10, pf: 1579.32, pa: 1703.72, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Wilson", second: "Aric", third: "Kalen", tpf: "Aric" },
-            highLow: { highTeam: "Aric", highScore: 189.7, highWeek: 10, lowTeam: "Kalen", lowScore: 78.9, lowWeek: 6 }
+            highLow: { highTeam: "Aric", highScore: 189.70, highWeek: 10, lowTeam: "Dom", lowScore: 78.82, lowWeek: 4 }
         },
         "2015": {
             standings: [
-                { rank: 1, name: "Kalen", w: 12, l: 1, pf: 1840.4, pa: 1460.4, playoffWins: 1, playoffLosses: 1 },
-                { rank: 2, name: "Aric", w: 9, l: 4, pf: 1579.3, pa: 1452.0, playoffWins: 1, playoffLosses: 1 },
-                { rank: 3, name: "Drew", w: 8, l: 5, pf: 1646.4, pa: 1619.5, playoffWins: 0, playoffLosses: 1 },
-                { rank: 4, name: "Dom", w: 7, l: 6, pf: 1521.5, pa: 1611.6, playoffWins: 0, playoffLosses: 1 },
-                { rank: 5, name: "Brad", w: 7, l: 6, pf: 1801.3, pa: 1515.4, playoffWins: 3, playoffLosses: 0 },
-                { rank: 6, name: "Max", w: 6, l: 7, pf: 1650.4, pa: 1757.1, playoffWins: 2, playoffLosses: 1 },
-                { rank: 7, name: "Wilson", w: 6, l: 7, pf: 1748.0, pa: 1738.4, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Jackson", w: 4, l: 9, pf: 1429.3, pa: 1599.6, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Breeze", w: 4, l: 9, pf: 1643.3, pa: 1825.0, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Bryan", w: 2, l: 11, pf: 1420.4, pa: 1701.4, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Kalen", w: 12, l: 1, pf: 1840.40, pa: 1460.42, playoffWins: 1, playoffLosses: 1 },
+                { rank: 2, name: "Aric", w: 9, l: 4, pf: 1579.28, pa: 1452.00, playoffWins: 1, playoffLosses: 1 },
+                { rank: 3, name: "Drew", w: 8, l: 5, pf: 1646.36, pa: 1619.46, playoffWins: 0, playoffLosses: 1 },
+                { rank: 4, name: "Dom", w: 7, l: 6, pf: 1521.54, pa: 1611.58, playoffWins: 0, playoffLosses: 1 },
+                { rank: 5, name: "Brad", w: 7, l: 6, pf: 1801.32, pa: 1515.38, playoffWins: 3, playoffLosses: 0 },
+                { rank: 6, name: "Max", w: 6, l: 7, pf: 1650.40, pa: 1757.14, playoffWins: 2, playoffLosses: 1 },
+                { rank: 7, name: "Wilson", w: 6, l: 7, pf: 1748.04, pa: 1738.38, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Jackson", w: 4, l: 9, pf: 1429.30, pa: 1599.60, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Breeze", w: 4, l: 9, pf: 1643.32, pa: 1825.02, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Bryan", w: 2, l: 11, pf: 1420.38, pa: 1701.36, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Brad", second: "Max", third: "Kalen", tpf: "Kalen" },
-            highLow: { highTeam: "Brad", highScore: 189.2, highWeek: 9, lowTeam: "Bryan", lowScore: 52.0, lowWeek: 10 }
+            highLow: { highTeam: "Brad", highScore: 189.18, highWeek: 9, lowTeam: "Bryan", lowScore: 52.00, lowWeek: 10 }
         },
         "2014": {
             standings: [
-                { rank: 1, name: "Drew", w: 8, l: 5, pf: 1571.8, pa: 1617.7, playoffWins: 2, playoffLosses: 1 },
-                { rank: 2, name: "Max", w: 8, l: 5, pf: 1676.8, pa: 1766.8, playoffWins: 3, playoffLosses: 0 },
-                { rank: 3, name: "Aric", w: 7, l: 6, pf: 1736.8, pa: 1629.8, playoffWins: 1, playoffLosses: 1 },
-                { rank: 4, name: "Wilson", w: 7, l: 6, pf: 1728.7, pa: 1604.7, playoffWins: 1, playoffLosses: 1 },
-                { rank: 5, name: "Jackson", w: 7, l: 6, pf: 1579.1, pa: 1581.7, playoffWins: 0, playoffLosses: 1 },
-                { rank: 6, name: "Bryan", w: 7, l: 6, pf: 1625.6, pa: 1547.6, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Brad", w: 6, l: 7, pf: 1669.3, pa: 1629.6, playoffWins: 0, playoffLosses: 0 },
-                { rank: 8, name: "Breeze", w: 6, l: 7, pf: 1705.1, pa: 1726.5, playoffWins: 0, playoffLosses: 0 },
-                { rank: 9, name: "Dom", w: 5, l: 8, pf: 1667.7, pa: 1718.9, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Kalen", w: 4, l: 9, pf: 1573.0, pa: 1710.7, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Drew", w: 8, l: 5, pf: 1571.80, pa: 1617.70, playoffWins: 2, playoffLosses: 1 },
+                { rank: 2, name: "Max", w: 8, l: 5, pf: 1676.82, pa: 1766.76, playoffWins: 3, playoffLosses: 0 },
+                { rank: 3, name: "Aric", w: 7, l: 6, pf: 1736.76, pa: 1629.80, playoffWins: 1, playoffLosses: 1 },
+                { rank: 4, name: "Wilson", w: 7, l: 6, pf: 1728.68, pa: 1604.70, playoffWins: 1, playoffLosses: 1 },
+                { rank: 5, name: "Jackson", w: 7, l: 6, pf: 1579.08, pa: 1581.68, playoffWins: 0, playoffLosses: 1 },
+                { rank: 6, name: "Bryan", w: 7, l: 6, pf: 1625.60, pa: 1547.60, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Brad", w: 6, l: 7, pf: 1669.34, pa: 1629.62, playoffWins: 0, playoffLosses: 0 },
+                { rank: 8, name: "Breeze", w: 6, l: 7, pf: 1705.10, pa: 1726.46, playoffWins: 0, playoffLosses: 0 },
+                { rank: 9, name: "Dom", w: 5, l: 8, pf: 1667.74, pa: 1718.88, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Kalen", w: 4, l: 9, pf: 1572.96, pa: 1710.68, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Max", second: "Drew", third: "Aric", tpf: "Aric" },
-            highLow: { highTeam: "Aric", highScore: 222.8, highWeek: 8, lowTeam: "Kalen", lowScore: 78.4, lowWeek: 3 }
+            highLow: { highTeam: "Aric", highScore: 222.76, highWeek: 8, lowTeam: "Kalen", lowScore: 78.40, lowWeek: 3 }
         },
         "2013": {
             standings: [
-                { rank: 1, name: "Max", w: 8, l: 5, pf: 1760.8, pa: 1691.5, playoffWins: 0, playoffLosses: 1 },
-                { rank: 2, name: "Wilson", w: 8, l: 5, pf: 1748.5, pa: 1679.0, playoffWins: 0, playoffLosses: 1 },
-                { rank: 3, name: "Jackson", w: 8, l: 5, pf: 1676.7, pa: 1767.5, playoffWins: 2, playoffLosses: 1 },
-                { rank: 4, name: "Brad", w: 7, l: 6, pf: 1723.8, pa: 1623.7, playoffWins: 0, playoffLosses: 1 },
-                { rank: 5, name: "Breeze", w: 7, l: 6, pf: 1787.9, pa: 1717.5, playoffWins: 3, playoffLosses: 0 },
-                { rank: 6, name: "Bryan", w: 6, l: 7, pf: 1623.3, pa: 1600.5, playoffWins: 0, playoffLosses: 1 },
-                { rank: 7, name: "Kalen", w: 6, l: 7, pf: 1620.6, pa: 1590.7, playoffWins: 1, playoffLosses: 1 },
-                { rank: 8, name: "Dom", w: 6, l: 7, pf: 1593.8, pa: 1604.7, playoffWins: 1, playoffLosses: 1 },
-                { rank: 9, name: "Aric", w: 5, l: 8, pf: 1612.5, pa: 1676.9, playoffWins: 0, playoffLosses: 0 },
-                { rank: 10, name: "Drew", w: 4, l: 9, pf: 1499.5, pa: 1695.4, playoffWins: 0, playoffLosses: 0 },
+                { rank: 1, name: "Max", w: 8, l: 5, pf: 1760.76, pa: 1691.48, playoffWins: 0, playoffLosses: 1 },
+                { rank: 2, name: "Wilson", w: 8, l: 5, pf: 1748.54, pa: 1678.98, playoffWins: 0, playoffLosses: 1 },
+                { rank: 3, name: "Jackson", w: 8, l: 5, pf: 1676.72, pa: 1767.48, playoffWins: 2, playoffLosses: 1 },
+                { rank: 4, name: "Brad", w: 7, l: 6, pf: 1723.76, pa: 1623.70, playoffWins: 0, playoffLosses: 1 },
+                { rank: 5, name: "Breeze", w: 7, l: 6, pf: 1787.90, pa: 1717.48, playoffWins: 3, playoffLosses: 0 },
+                { rank: 6, name: "Bryan", w: 6, l: 7, pf: 1623.34, pa: 1600.52, playoffWins: 0, playoffLosses: 1 },
+                { rank: 7, name: "Kalen", w: 6, l: 7, pf: 1620.58, pa: 1590.74, playoffWins: 1, playoffLosses: 1 },
+                { rank: 8, name: "Dom", w: 6, l: 7, pf: 1593.76, pa: 1604.74, playoffWins: 1, playoffLosses: 1 },
+                { rank: 9, name: "Aric", w: 5, l: 8, pf: 1612.52, pa: 1676.88, playoffWins: 0, playoffLosses: 0 },
+                { rank: 10, name: "Drew", w: 4, l: 9, pf: 1499.50, pa: 1695.38, playoffWins: 0, playoffLosses: 0 }
             ],
             playoffs: { first: "Breeze", second: "Jackson", third: "Dom", tpf: "Breeze" },
-            highLow: { highTeam: "Bryan", highScore: 196.0, highWeek: 1, lowTeam: "Dom", lowScore: 75.3, lowWeek: 3 }
+            highLow: { highTeam: "Bryan", highScore: 196.00, highWeek: 1, lowTeam: "Dom", lowScore: 75.30, lowWeek: 3 }
         }
     }
 };
@@ -433,11 +449,16 @@ const data = JSON.parse(JSON.stringify(DEFAULT_DATA));
 
 // TPF/SZN and TPA/SZN are each manager's totals divided by the number of seasons
 // they appear in the season standings, so they stay correct as seasons are added.
+// Playoff appearances are counted from seasons with a playoff win or loss.
 (function () {
     const seasonsPlayed = {};
+    const playoffAppearances = {};
     Object.values(data.seasons).forEach(season => {
         season.standings.forEach(row => {
             seasonsPlayed[row.name] = (seasonsPlayed[row.name] || 0) + 1;
+            if ((row.playoffWins || 0) + (row.playoffLosses || 0) > 0) {
+                playoffAppearances[row.name] = (playoffAppearances[row.name] || 0) + 1;
+            }
         });
     });
     data.overallStats.forEach(row => {
@@ -446,6 +467,7 @@ const data = JSON.parse(JSON.stringify(DEFAULT_DATA));
             row.tpfSeason = row.tpf / n;
             row.tpaSeason = row.tpa / n;
         }
+        row.playoffAppearances = playoffAppearances[row.name] || 0;
     });
 })();
 let currentPage = 'home';
@@ -713,7 +735,7 @@ function renderSeason(year) {
     
     let html = `
         <div class="card">
-            <div class="card-header"><span>📋</span><h2>${year} Final Standings</h2></div>
+            <div class="card-header"><span>📋</span><h2>${year} ${s.playoffs && s.playoffs.first ? 'Final' : 'Regular Season'} Standings</h2></div>
             <div class="card-body">
                 <div class="table-wrapper">
                     ${renderSeasonTable(s.standings)}
@@ -722,10 +744,11 @@ function renderSeason(year) {
         </div>
     `;
     
-    if (s.playoffs && (s.playoffs.first || s.playoffs.second || s.playoffs.third)) {
+    if (s.playoffs && (s.playoffs.first || s.playoffs.second || s.playoffs.third || s.playoffs.tpf)) {
+        const playoffsComplete = Boolean(s.playoffs.first || s.playoffs.second || s.playoffs.third);
         html += `
             <div class="card">
-                <div class="card-header"><span>🏆</span><h2>Playoff Results</h2></div>
+                <div class="card-header"><span>🏆</span><h2>${playoffsComplete ? 'Playoff Results' : 'Regular Season Awards'}</h2></div>
                 <div class="card-body">
                     <div class="playoff-grid">
                         ${s.playoffs.first ? `<div class="playoff-card gold"><div class="playoff-emoji">🥇</div><div class="playoff-label">Champion</div><div class="playoff-name">${s.playoffs.first}</div></div>` : ''}
