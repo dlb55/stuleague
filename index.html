@@ -79,6 +79,9 @@
         .h2h-series { font-size: 2rem; font-weight: 900; color: #c41e3a; }
         .h2h-series-label { color: #666; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
         .h2h-career { margin-top: 0.55rem; color: #222; font-size: 1.05rem; font-weight: 700; }
+        .h2h-finishes { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.35rem 0.7rem; margin-bottom: 0.2rem; }
+        .h2h-finish { display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
+        .h2h-finish-emoji { font-size: 1.1rem; line-height: 1; }
         .h2h-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
         .h2h-split-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 1rem; background: #fafafa; }
         .h2h-split-card h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
@@ -1927,8 +1930,22 @@ function careerFor(name) {
         w: stats.w || 0,
         l: stats.l || 0,
         tpf: stats.tpf || 0,
-        titles: finishes.first || 0
+        first: finishes.first || 0,
+        second: finishes.second || 0,
+        third: finishes.third || 0,
+        tpfFinishes: finishes.tpf || 0
     };
+}
+
+function renderCareerFinishes(career) {
+    return `
+        <div class="h2h-finishes">
+            <span class="h2h-finish" title="1st place finishes"><span class="h2h-finish-emoji">🥇</span>${career.first}</span>
+            <span class="h2h-finish" title="2nd place finishes"><span class="h2h-finish-emoji">🥈</span>${career.second}</span>
+            <span class="h2h-finish" title="3rd place finishes"><span class="h2h-finish-emoji">🥉</span>${career.third}</span>
+            <span class="h2h-finish" title="TPF finishes"><span class="h2h-finish-emoji">📊</span>${career.tpfFinishes}</span>
+        </div>
+    `;
 }
 
 function gamesBetween(a, b) {
@@ -2084,7 +2101,7 @@ function renderH2H() {
                         <div class="h2h-crown">${leader === a ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(a)}</div>
                         <div class="h2h-series">${overall.aWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${careerA.titles} title${careerA.titles === 1 ? '' : 's'} · ${careerA.w}-${careerA.l} · ${formatScore(careerA.tpf)} TPF</div>
+                        <div class="h2h-career">${renderCareerFinishes(careerA)}${careerA.w}-${careerA.l} · ${formatScore(careerA.tpf)} TPF</div>
                     </div>
                     <div>
                         <div class="h2h-series-label">Series</div>
@@ -2094,7 +2111,7 @@ function renderH2H() {
                         <div class="h2h-crown">${leader === b ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(b)}</div>
                         <div class="h2h-series">${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${careerB.titles} title${careerB.titles === 1 ? '' : 's'} · ${careerB.w}-${careerB.l} · ${formatScore(careerB.tpf)} TPF</div>
+                        <div class="h2h-career">${renderCareerFinishes(careerB)}${careerB.w}-${careerB.l} · ${formatScore(careerB.tpf)} TPF</div>
                     </div>
                 </div>
                 <div class="h2h-split" style="margin-top: 1.5rem;">
