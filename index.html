@@ -74,10 +74,11 @@
         .h2h-note { margin-top: 1rem; color: #666; font-size: 0.9rem; }
         .h2h-empty { padding: 1.5rem; text-align: center; color: #666; }
         .h2h-scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; text-align: center; }
+        .h2h-crown { min-height: 1.4rem; font-size: 1.25rem; line-height: 1.4rem; }
         .h2h-manager-name { font-size: 1.6rem; font-weight: 900; }
         .h2h-series { font-size: 2rem; font-weight: 900; color: #c41e3a; }
         .h2h-series-label { color: #666; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-        .h2h-career { margin-top: 0.4rem; color: #666; font-size: 0.9rem; }
+        .h2h-career { margin-top: 0.55rem; color: #222; font-size: 1.05rem; font-weight: 700; }
         .h2h-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
         .h2h-split-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 1rem; background: #fafafa; }
         .h2h-split-card h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
@@ -1729,8 +1730,8 @@ function renderStatsTable(stats) {
                         <td>${row.w}</td>
                         <td>${row.l}</td>
                         <td>${(row.percent * 100).toFixed(1)}%</td>
-                        <td>${row.tpf.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
-                        <td>${row.tpfSeason.toFixed(2)}</td>
+                        <td>${formatScore(row.tpf)}</td>
+                        <td>${formatScore(row.tpfSeason)}</td>
                         <td>${row.playoffWins}</td>
                         <td>${row.playoffLosses}</td>
                         <td>${row.playoffAppearances}</td>
@@ -1786,7 +1787,7 @@ function renderRecords() {
                                 <div class="record-team">${r.team}</div>
                                 <div class="record-details">
                                     <span class="record-year">${r.yearWeek}</span>
-                                    <span class="record-value">${typeof r.result === 'number' ? r.result.toLocaleString() : r.result}</span>
+                                    <span class="record-value">${formatRecordValue(r.result)}</span>
                                 </div>
                             </div>
                         `;
@@ -1862,13 +1863,13 @@ function renderSeason(year) {
                     <div class="highlows">
                         <div class="highlow-card high">
                             <div class="highlow-label">📈 Season High</div>
-                            <div class="highlow-score">${s.highLow.highScore}</div>
+                            <div class="highlow-score">${formatScore(s.highLow.highScore)}</div>
                             <div class="highlow-team">${s.highLow.highTeam}</div>
                             <div class="highlow-week">Week ${s.highLow.highWeek}</div>
                         </div>
                         <div class="highlow-card low">
                             <div class="highlow-label">📉 Season Low</div>
-                            <div class="highlow-score">${s.highLow.lowScore}</div>
+                            <div class="highlow-score">${formatScore(s.highLow.lowScore)}</div>
                             <div class="highlow-team">${s.highLow.lowTeam}</div>
                             <div class="highlow-week">Week ${s.highLow.lowWeek}</div>
                         </div>
@@ -1904,8 +1905,8 @@ function renderSeasonTable(standings) {
                         <td>${row.name}</td>
                         <td>${row.w}</td>
                         <td>${row.l}</td>
-                        <td>${row.pf?.toFixed(2) || 0}</td>
-                        <td>${row.pa?.toFixed(2) || 0}</td>
+                        <td>${formatScore(row.pf || 0)}</td>
+                        <td>${formatScore(row.pa || 0)}</td>
                         <td>${row.playoffWins}</td>
                         <td>${row.playoffLosses}</td>
                     </tr>
@@ -2001,7 +2002,24 @@ function extremeGame(games, mode) {
 }
 
 function formatScore(value) {
-    return Number(value).toFixed(2);
+    return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatRecordValue(value) {
+    if (typeof value !== 'number') return value;
+    return Number.isInteger(value)
+        ? value.toLocaleString()
+        : formatScore(value);
+}
+
+function seriesLeader(stats, a, b) {
+    if (stats.aWins > stats.bWins) return a;
+    if (stats.bWins > stats.aWins) return b;
+    return '';
+}
+
+function gameDiff(game) {
+    return Math.abs(game.homeScore - game.awayScore);
 }
 
 function gameWinner(game) {
@@ -2058,22 +2076,25 @@ function renderH2H() {
             const blowout = extremeGame(games, 'blowout');
             const careerA = careerFor(a);
             const careerB = careerFor(b);
+            const leader = seriesLeader(overall, a, b);
             const newestFirst = [...games].reverse();
             body = `
                 <div class="h2h-scoreboard">
                     <div>
+                        <div class="h2h-crown">${leader === a ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(a)}</div>
                         <div class="h2h-series">${overall.aWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${careerA.titles} title${careerA.titles === 1 ? '' : 's'} · ${careerA.w}-${careerA.l} · ${careerA.tpf.toLocaleString(undefined, { minimumFractionDigits: 2 })} TPF</div>
+                        <div class="h2h-career">${careerA.titles} title${careerA.titles === 1 ? '' : 's'} · ${careerA.w}-${careerA.l} · ${formatScore(careerA.tpf)} TPF</div>
                     </div>
                     <div>
                         <div class="h2h-series-label">Series</div>
                         <div class="h2h-series">${overall.aWins}-${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
                     </div>
                     <div>
+                        <div class="h2h-crown">${leader === b ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(b)}</div>
                         <div class="h2h-series">${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${careerB.titles} title${careerB.titles === 1 ? '' : 's'} · ${careerB.w}-${careerB.l} · ${careerB.tpf.toLocaleString(undefined, { minimumFractionDigits: 2 })} TPF</div>
+                        <div class="h2h-career">${careerB.titles} title${careerB.titles === 1 ? '' : 's'} · ${careerB.w}-${careerB.l} · ${formatScore(careerB.tpf)} TPF</div>
                     </div>
                 </div>
                 <div class="h2h-split" style="margin-top: 1.5rem;">
@@ -2090,12 +2111,12 @@ function renderH2H() {
                     <div class="h2h-highlight">
                         <div class="h2h-highlight-label">Closest Game</div>
                         <div class="h2h-highlight-value">${formatScore(close.homeScore)} - ${formatScore(close.awayScore)}</div>
-                        <div class="h2h-highlight-detail">${close.year} Week ${close.week} · ${close.home} vs ${close.away} · ${close.type === 'po' ? 'Playoffs' : 'Regular Season'}</div>
+                        <div class="h2h-highlight-detail">${close.year} Week ${close.week} · ${close.home} vs ${close.away} · ${close.type === 'po' ? 'Playoffs' : 'Regular Season'} · Diff ${formatScore(gameDiff(close))}</div>
                     </div>
                     <div class="h2h-highlight">
                         <div class="h2h-highlight-label">Biggest Blowout</div>
                         <div class="h2h-highlight-value">${formatScore(Math.max(blowout.homeScore, blowout.awayScore))} - ${formatScore(Math.min(blowout.homeScore, blowout.awayScore))}</div>
-                        <div class="h2h-highlight-detail">${blowout.year} Week ${blowout.week} · ${gameWinner(blowout)} won · ${blowout.type === 'po' ? 'Playoffs' : 'Regular Season'}</div>
+                        <div class="h2h-highlight-detail">${blowout.year} Week ${blowout.week} · ${gameWinner(blowout)} won · ${blowout.type === 'po' ? 'Playoffs' : 'Regular Season'} · Diff ${formatScore(gameDiff(blowout))}</div>
                     </div>
                 </div>
             `;
