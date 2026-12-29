@@ -1,0 +1,19 @@
+---
+description: Use GitHub CLI login for pushes on this project
+alwaysApply: true
+---
+
+# GitHub pushes
+
+This machine often cannot complete an interactive `git push`. Use the GitHub CLI login instead.
+
+1. Check login with `gh auth status`.
+2. If it reports no credential, run `gh auth login` and have the person finish the browser or device flow. Do not ask them to paste a token.
+3. If `gh` is logged in, push with the CLI credential helper and do not change git config:
+
+```bash
+git -c credential.helper= -c "credential.helper=!gh auth git-credential" push -u origin HEAD
+```
+
+4. Never put a token in a remote URL, commit, or chat.
+5. If `gh auth status` is not logged in and the person has not asked to sign in, stop and ask them to run `gh auth login`.
