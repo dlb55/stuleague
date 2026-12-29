@@ -2003,7 +2003,8 @@ function careerFor(name) {
         first: finishes.first || 0,
         second: finishes.second || 0,
         third: finishes.third || 0,
-        tpfFinishes: finishes.tpf || 0
+        tpfFinishes: finishes.tpf || 0,
+        winnings: finishes.winnings || 0
     };
 }
 
@@ -2171,7 +2172,7 @@ function renderH2H() {
                         <div class="h2h-crown">${leader === a ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(a)}</div>
                         <div class="h2h-series">${overall.aWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${renderCareerFinishes(careerA)}${careerA.w}-${careerA.l} · ${formatScore(careerA.tpf)} TPF</div>
+                        <div class="h2h-career">${renderCareerFinishes(careerA)}${careerA.w}-${careerA.l} · ${formatScore(careerA.tpf)} TPF · $${careerA.winnings.toLocaleString()}</div>
                     </div>
                     <div>
                         <div class="h2h-series-label">Series</div>
@@ -2181,7 +2182,7 @@ function renderH2H() {
                         <div class="h2h-crown">${leader === b ? '👑' : ''}</div>
                         <div class="h2h-manager-name">${formatManagerName(b)}</div>
                         <div class="h2h-series">${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
-                        <div class="h2h-career">${renderCareerFinishes(careerB)}${careerB.w}-${careerB.l} · ${formatScore(careerB.tpf)} TPF</div>
+                        <div class="h2h-career">${renderCareerFinishes(careerB)}${careerB.w}-${careerB.l} · ${formatScore(careerB.tpf)} TPF · $${careerB.winnings.toLocaleString()}</div>
                     </div>
                 </div>
                 <div class="h2h-split" style="margin-top: 1.5rem;">
