@@ -1569,9 +1569,14 @@ function pageFromHash() {
 function hashForPage(page) {
     if (page === 'h2h') {
         const pair = h2hFromHash();
-        return pair.a && pair.b ? `h2h/${encodeURIComponent(pair.a)}/${encodeURIComponent(pair.b)}` : 'h2h';
+        return h2hHashPath(pair.a, pair.b);
     }
     return page.startsWith('year-') ? page.replace('year-', '') : page;
+}
+
+function h2hHashPath(a, b) {
+    if (!a && !b) return 'h2h';
+    return `h2h/${encodeURIComponent(a || '')}/${encodeURIComponent(b || '')}`;
 }
 
 function h2hFromHash() {
@@ -1582,8 +1587,8 @@ function h2hFromHash() {
 }
 
 function setH2HPair(a, b) {
-    const hash = a && b ? `#h2h/${encodeURIComponent(a)}/${encodeURIComponent(b)}` : '#h2h';
-    if (location.hash !== hash) location.hash = hash;
+    const hash = '#' + h2hHashPath(a, b);
+    if (decodeURIComponent(location.hash) !== decodeURIComponent(hash)) location.hash = hash;
     else showPage('h2h');
 }
 
