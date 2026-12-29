@@ -64,6 +64,36 @@
         tr.former-manager td:first-child { color: #7a7266; }
         .former-name { text-decoration: line-through; text-decoration-color: rgba(90, 82, 70, 0.62); text-decoration-thickness: 1.5px; }
         .sort-arrow { margin-left: 4px; opacity: 0.7; }
+
+        /* Head to Head */
+        .h2h-pickers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: end; }
+        .h2h-field label { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #666; margin-bottom: 0.4rem; }
+        .h2h-field select { width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #ddd; border-radius: 8px; font: inherit; background: white; }
+        .h2h-swap { padding: 0.7rem 0.9rem; border: 1px solid #ddd; border-radius: 8px; background: #f8f8f8; cursor: pointer; font-weight: 700; }
+        .h2h-swap:hover { background: #fff0f0; color: #c41e3a; }
+        .h2h-note { margin-top: 1rem; color: #666; font-size: 0.9rem; }
+        .h2h-empty { padding: 1.5rem; text-align: center; color: #666; }
+        .h2h-scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; text-align: center; }
+        .h2h-manager-name { font-size: 1.6rem; font-weight: 900; }
+        .h2h-series { font-size: 2rem; font-weight: 900; color: #c41e3a; }
+        .h2h-series-label { color: #666; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .h2h-career { margin-top: 0.4rem; color: #666; font-size: 0.9rem; }
+        .h2h-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .h2h-split-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 1rem; background: #fafafa; }
+        .h2h-split-card h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
+        .h2h-stat-row { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.25rem 0; font-size: 0.9rem; }
+        .h2h-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .h2h-highlight { border-radius: 12px; padding: 1rem; border: 2px solid #e0e0e0; }
+        .h2h-highlight-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666; }
+        .h2h-highlight-value { font-size: 1.15rem; font-weight: 800; margin: 0.35rem 0; }
+        .h2h-highlight-detail { color: #666; font-size: 0.9rem; }
+        .h2h-type { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .h2h-type.rs { background: #e3f2fd; color: #1565c0; }
+        .h2h-type.po { background: #fff3e0; color: #e65100; }
+        .h2h-table td:nth-child(2),
+        .h2h-table th:nth-child(2),
+        .h2h-table td:nth-child(3),
+        .h2h-table th:nth-child(3) { text-align: left; }
         
         /* Record Cards */
         .records-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
@@ -133,6 +163,8 @@
             .mobile-menu-btn { display: block; }
             .nav-dropdown-menu { position: static; box-shadow: none; background: #f8f8f8; margin-top: 0.5rem; border-radius: 8px; }
             th, td { padding: 0.5rem 0.35rem; font-size: 0.75rem; }
+            .h2h-pickers, .h2h-scoreboard { grid-template-columns: 1fr; }
+            .h2h-swap { width: 100%; }
         }
     </style>
 </head>
@@ -155,6 +187,7 @@
                 <button class="nav-link active" data-page="home">🏠 Home</button>
                 <button class="nav-link" data-page="records">🏅 Records</button>
                 <button class="nav-link" data-page="finishes">📊 Yearly Finishes</button>
+                <button class="nav-link" data-page="h2h">⚔️ Head 2 Head</button>
                 <div class="nav-dropdown">
                     <button class="nav-link" onclick="toggleDropdown(event)">📅 Seasons ▼</button>
                     <div class="nav-dropdown-menu" id="seasonsDropdown"></div>
@@ -447,7 +480,1020 @@ const DEFAULT_DATA = {
             playoffs: { first: "Breeze", second: "Jackson", third: "Dom", tpf: "Breeze" },
             highLow: { highTeam: "Bryan", highScore: 196.00, highWeek: 1, lowTeam: "Dom", lowScore: 75.30, lowWeek: 3 }
         }
-    }
+    },
+    matchups: [
+        { year: 2013, week: 1, home: "Drew", homeScore: 126.98, away: "Bryan", awayScore: 196.00, type: "rs" },
+        { year: 2013, week: 1, home: "Brad", homeScore: 144.96, away: "Max", awayScore: 93.42, type: "rs" },
+        { year: 2013, week: 1, home: "Wilson", homeScore: 106.58, away: "Aric", awayScore: 179.28, type: "rs" },
+        { year: 2013, week: 1, home: "Kalen", homeScore: 131.00, away: "Jackson", awayScore: 142.12, type: "rs" },
+        { year: 2013, week: 1, home: "Dom", homeScore: 145.38, away: "Breeze", awayScore: 166.72, type: "rs" },
+        { year: 2013, week: 2, home: "Max", homeScore: 156.50, away: "Aric", awayScore: 135.78, type: "rs" },
+        { year: 2013, week: 2, home: "Jackson", homeScore: 125.42, away: "Drew", awayScore: 113.58, type: "rs" },
+        { year: 2013, week: 2, home: "Breeze", homeScore: 98.54, away: "Bryan", awayScore: 132.38, type: "rs" },
+        { year: 2013, week: 2, home: "Kalen", homeScore: 119.08, away: "Brad", awayScore: 158.96, type: "rs" },
+        { year: 2013, week: 2, home: "Dom", homeScore: 134.18, away: "Wilson", awayScore: 144.22, type: "rs" },
+        { year: 2013, week: 3, home: "Jackson", homeScore: 82.22, away: "Breeze", awayScore: 137.16, type: "rs" },
+        { year: 2013, week: 3, home: "Max", homeScore: 125.96, away: "Kalen", awayScore: 100.50, type: "rs" },
+        { year: 2013, week: 3, home: "Aric", homeScore: 112.16, away: "Dom", awayScore: 75.30, type: "rs" },
+        { year: 2013, week: 3, home: "Drew", homeScore: 146.72, away: "Brad", awayScore: 142.84, type: "rs" },
+        { year: 2013, week: 3, home: "Bryan", homeScore: 86.66, away: "Wilson", awayScore: 141.30, type: "rs" },
+        { year: 2013, week: 4, home: "Kalen", homeScore: 147.04, away: "Dom", awayScore: 111.08, type: "rs" },
+        { year: 2013, week: 4, home: "Brad", homeScore: 151.64, away: "Jackson", awayScore: 184.14, type: "rs" },
+        { year: 2013, week: 4, home: "Wilson", homeScore: 149.18, away: "Breeze", awayScore: 146.28, type: "rs" },
+        { year: 2013, week: 4, home: "Drew", homeScore: 142.12, away: "Max", awayScore: 149.04, type: "rs" },
+        { year: 2013, week: 4, home: "Bryan", homeScore: 178.58, away: "Aric", awayScore: 157.78, type: "rs" },
+        { year: 2013, week: 5, home: "Brad", homeScore: 150.96, away: "Wilson", awayScore: 125.20, type: "rs" },
+        { year: 2013, week: 5, home: "Kalen", homeScore: 108.52, away: "Drew", awayScore: 142.42, type: "rs" },
+        { year: 2013, week: 5, home: "Dom", homeScore: 112.24, away: "Bryan", awayScore: 112.36, type: "rs" },
+        { year: 2013, week: 5, home: "Jackson", homeScore: 160.24, away: "Max", awayScore: 136.56, type: "rs" },
+        { year: 2013, week: 5, home: "Breeze", homeScore: 152.96, away: "Aric", awayScore: 139.16, type: "rs" },
+        { year: 2013, week: 6, home: "Bryan", homeScore: 135.94, away: "Max", awayScore: 154.00, type: "rs" },
+        { year: 2013, week: 6, home: "Aric", homeScore: 99.40, away: "Jackson", awayScore: 110.90, type: "rs" },
+        { year: 2013, week: 6, home: "Breeze", homeScore: 121.68, away: "Kalen", awayScore: 117.76, type: "rs" },
+        { year: 2013, week: 6, home: "Dom", homeScore: 114.38, away: "Brad", awayScore: 98.78, type: "rs" },
+        { year: 2013, week: 6, home: "Wilson", homeScore: 87.48, away: "Drew", awayScore: 101.94, type: "rs" },
+        { year: 2013, week: 7, home: "Jackson", homeScore: 97.08, away: "Bryan", awayScore: 122.70, type: "rs" },
+        { year: 2013, week: 7, home: "Kalen", homeScore: 138.20, away: "Aric", awayScore: 111.84, type: "rs" },
+        { year: 2013, week: 7, home: "Brad", homeScore: 158.32, away: "Breeze", awayScore: 151.62, type: "rs" },
+        { year: 2013, week: 7, home: "Drew", homeScore: 95.40, away: "Dom", awayScore: 121.90, type: "rs" },
+        { year: 2013, week: 7, home: "Max", homeScore: 139.70, away: "Wilson", awayScore: 109.42, type: "rs" },
+        { year: 2013, week: 8, home: "Bryan", homeScore: 93.28, away: "Kalen", awayScore: 119.16, type: "rs" },
+        { year: 2013, week: 8, home: "Aric", homeScore: 139.46, away: "Brad", awayScore: 122.84, type: "rs" },
+        { year: 2013, week: 8, home: "Breeze", homeScore: 100.78, away: "Drew", awayScore: 138.48, type: "rs" },
+        { year: 2013, week: 8, home: "Dom", homeScore: 147.26, away: "Max", awayScore: 131.80, type: "rs" },
+        { year: 2013, week: 8, home: "Wilson", homeScore: 186.12, away: "Jackson", awayScore: 113.54, type: "rs" },
+        { year: 2013, week: 9, home: "Brad", homeScore: 113.06, away: "Bryan", awayScore: 86.04, type: "rs" },
+        { year: 2013, week: 9, home: "Drew", homeScore: 112.68, away: "Kalen", awayScore: 156.76, type: "rs" },
+        { year: 2013, week: 9, home: "Aric", homeScore: 103.12, away: "Wilson", awayScore: 153.10, type: "rs" },
+        { year: 2013, week: 9, home: "Max", homeScore: 115.38, away: "Jackson", awayScore: 150.88, type: "rs" },
+        { year: 2013, week: 9, home: "Breeze", homeScore: 128.24, away: "Dom", awayScore: 109.74, type: "rs" },
+        { year: 2013, week: 10, home: "Drew", homeScore: 111.08, away: "Aric", awayScore: 115.40, type: "rs" },
+        { year: 2013, week: 10, home: "Max", homeScore: 157.42, away: "Brad", awayScore: 102.06, type: "rs" },
+        { year: 2013, week: 10, home: "Bryan", homeScore: 128.74, away: "Breeze", awayScore: 102.82, type: "rs" },
+        { year: 2013, week: 10, home: "Jackson", homeScore: 139.82, away: "Kalen", awayScore: 128.28, type: "rs" },
+        { year: 2013, week: 10, home: "Wilson", homeScore: 119.36, away: "Dom", awayScore: 90.12, type: "rs" },
+        { year: 2013, week: 11, home: "Max", homeScore: 162.12, away: "Breeze", awayScore: 153.08, type: "rs" },
+        { year: 2013, week: 11, home: "Drew", homeScore: 84.80, away: "Jackson", awayScore: 137.30, type: "rs" },
+        { year: 2013, week: 11, home: "Dom", homeScore: 119.12, away: "Aric", awayScore: 99.72, type: "rs" },
+        { year: 2013, week: 11, home: "Brad", homeScore: 88.20, away: "Kalen", awayScore: 107.30, type: "rs" },
+        { year: 2013, week: 11, home: "Wilson", homeScore: 160.58, away: "Bryan", awayScore: 139.46, type: "rs" },
+        { year: 2013, week: 12, home: "Jackson", homeScore: 125.66, away: "Dom", awayScore: 186.48, type: "rs" },
+        { year: 2013, week: 12, home: "Kalen", homeScore: 117.46, away: "Max", awayScore: 101.68, type: "rs" },
+        { year: 2013, week: 12, home: "Breeze", homeScore: 164.22, away: "Wilson", awayScore: 124.98, type: "rs" },
+        { year: 2013, week: 12, home: "Brad", homeScore: 116.76, away: "Drew", awayScore: 91.52, type: "rs" },
+        { year: 2013, week: 12, home: "Aric", homeScore: 90.40, away: "Bryan", awayScore: 87.92, type: "rs" },
+        { year: 2013, week: 13, home: "Kalen", homeScore: 129.52, away: "Wilson", awayScore: 141.02, type: "rs" },
+        { year: 2013, week: 13, home: "Jackson", homeScore: 107.40, away: "Brad", awayScore: 174.38, type: "rs" },
+        { year: 2013, week: 13, home: "Bryan", homeScore: 123.28, away: "Dom", awayScore: 126.58, type: "rs" },
+        { year: 2013, week: 13, home: "Max", homeScore: 137.18, away: "Drew", awayScore: 91.78, type: "rs" },
+        { year: 2013, week: 13, home: "Aric", homeScore: 129.02, away: "Breeze", awayScore: 163.80, type: "rs" },
+        { year: 2013, week: 14, home: "Max", homeScore: 92.96, away: "Dom", awayScore: 114.76, type: "po" },
+        { year: 2013, week: 14, home: "Brad", homeScore: 156.76, away: "Breeze", awayScore: 167.76, type: "po" },
+        { year: 2013, week: 14, home: "Jackson", homeScore: 151.96, away: "Bryan", awayScore: 106.06, type: "po" },
+        { year: 2013, week: 14, home: "Wilson", homeScore: 93.74, away: "Kalen", awayScore: 147.82, type: "po" },
+        { year: 2013, week: 15, home: "Breeze", homeScore: 189.50, away: "Dom", awayScore: 111.34, type: "po" },
+        { year: 2013, week: 15, home: "Jackson", homeScore: 140.02, away: "Kalen", awayScore: 105.02, type: "po" },
+        { year: 2013, week: 16, home: "Jackson", homeScore: 107.34, away: "Breeze", awayScore: 136.18, type: "po" },
+        { year: 2014, week: 1, home: "Max", homeScore: 126.80, away: "Drew", awayScore: 153.12, type: "rs" },
+        { year: 2014, week: 1, home: "Wilson", homeScore: 82.36, away: "Jackson", awayScore: 99.44, type: "rs" },
+        { year: 2014, week: 1, home: "Dom", homeScore: 149.14, away: "Kalen", awayScore: 100.06, type: "rs" },
+        { year: 2014, week: 1, home: "Breeze", homeScore: 128.08, away: "Brad", awayScore: 160.14, type: "rs" },
+        { year: 2014, week: 1, home: "Aric", homeScore: 138.36, away: "Bryan", awayScore: 111.56, type: "rs" },
+        { year: 2014, week: 2, home: "Drew", homeScore: 119.58, away: "Jackson", awayScore: 80.14, type: "rs" },
+        { year: 2014, week: 2, home: "Kalen", homeScore: 167.54, away: "Max", awayScore: 112.98, type: "rs" },
+        { year: 2014, week: 2, home: "Brad", homeScore: 132.68, away: "Wilson", awayScore: 81.74, type: "rs" },
+        { year: 2014, week: 2, home: "Bryan", homeScore: 141.78, away: "Dom", awayScore: 100.64, type: "rs" },
+        { year: 2014, week: 2, home: "Aric", homeScore: 88.46, away: "Breeze", awayScore: 140.84, type: "rs" },
+        { year: 2014, week: 3, home: "Kalen", homeScore: 78.40, away: "Drew", awayScore: 93.72, type: "rs" },
+        { year: 2014, week: 3, home: "Jackson", homeScore: 108.28, away: "Brad", awayScore: 143.82, type: "rs" },
+        { year: 2014, week: 3, home: "Max", homeScore: 113.80, away: "Bryan", awayScore: 101.12, type: "rs" },
+        { year: 2014, week: 3, home: "Wilson", homeScore: 114.00, away: "Aric", awayScore: 122.46, type: "rs" },
+        { year: 2014, week: 3, home: "Dom", homeScore: 125.24, away: "Breeze", awayScore: 167.70, type: "rs" },
+        { year: 2014, week: 4, home: "Drew", homeScore: 82.40, away: "Brad", awayScore: 152.08, type: "rs" },
+        { year: 2014, week: 4, home: "Bryan", homeScore: 166.02, away: "Kalen", awayScore: 150.78, type: "rs" },
+        { year: 2014, week: 4, home: "Aric", homeScore: 105.36, away: "Jackson", awayScore: 109.06, type: "rs" },
+        { year: 2014, week: 4, home: "Breeze", homeScore: 87.50, away: "Max", awayScore: 183.12, type: "rs" },
+        { year: 2014, week: 4, home: "Dom", homeScore: 129.12, away: "Wilson", awayScore: 135.32, type: "rs" },
+        { year: 2014, week: 5, home: "Bryan", homeScore: 135.96, away: "Drew", awayScore: 118.14, type: "rs" },
+        { year: 2014, week: 5, home: "Brad", homeScore: 139.62, away: "Aric", awayScore: 170.62, type: "rs" },
+        { year: 2014, week: 5, home: "Kalen", homeScore: 113.14, away: "Breeze", awayScore: 127.24, type: "rs" },
+        { year: 2014, week: 5, home: "Jackson", homeScore: 118.76, away: "Dom", awayScore: 128.54, type: "rs" },
+        { year: 2014, week: 5, home: "Max", homeScore: 93.88, away: "Wilson", awayScore: 168.74, type: "rs" },
+        { year: 2014, week: 6, home: "Drew", homeScore: 124.74, away: "Aric", awayScore: 104.22, type: "rs" },
+        { year: 2014, week: 6, home: "Breeze", homeScore: 168.12, away: "Bryan", awayScore: 117.38, type: "rs" },
+        { year: 2014, week: 6, home: "Dom", homeScore: 96.50, away: "Brad", awayScore: 137.72, type: "rs" },
+        { year: 2014, week: 6, home: "Wilson", homeScore: 121.44, away: "Kalen", awayScore: 171.46, type: "rs" },
+        { year: 2014, week: 6, home: "Max", homeScore: 140.90, away: "Jackson", awayScore: 120.40, type: "rs" },
+        { year: 2014, week: 7, home: "Breeze", homeScore: 122.52, away: "Drew", awayScore: 95.72, type: "rs" },
+        { year: 2014, week: 7, home: "Aric", homeScore: 143.64, away: "Dom", awayScore: 119.06, type: "rs" },
+        { year: 2014, week: 7, home: "Bryan", homeScore: 117.32, away: "Wilson", awayScore: 109.40, type: "rs" },
+        { year: 2014, week: 7, home: "Brad", homeScore: 101.50, away: "Max", awayScore: 128.86, type: "rs" },
+        { year: 2014, week: 7, home: "Kalen", homeScore: 148.70, away: "Jackson", awayScore: 130.08, type: "rs" },
+        { year: 2014, week: 8, home: "Drew", homeScore: 106.64, away: "Dom", awayScore: 143.40, type: "rs" },
+        { year: 2014, week: 8, home: "Wilson", homeScore: 160.58, away: "Breeze", awayScore: 132.94, type: "rs" },
+        { year: 2014, week: 8, home: "Max", homeScore: 114.50, away: "Aric", awayScore: 222.76, type: "rs" },
+        { year: 2014, week: 8, home: "Jackson", homeScore: 160.56, away: "Bryan", awayScore: 129.14, type: "rs" },
+        { year: 2014, week: 8, home: "Kalen", homeScore: 138.22, away: "Brad", awayScore: 112.46, type: "rs" },
+        { year: 2014, week: 9, home: "Wilson", homeScore: 122.32, away: "Drew", awayScore: 125.38, type: "rs" },
+        { year: 2014, week: 9, home: "Dom", homeScore: 138.46, away: "Max", awayScore: 140.66, type: "rs" },
+        { year: 2014, week: 9, home: "Breeze", homeScore: 117.28, away: "Jackson", awayScore: 121.86, type: "rs" },
+        { year: 2014, week: 9, home: "Aric", homeScore: 165.92, away: "Kalen", awayScore: 104.74, type: "rs" },
+        { year: 2014, week: 9, home: "Bryan", homeScore: 121.82, away: "Brad", awayScore: 88.56, type: "rs" },
+        { year: 2014, week: 10, home: "Drew", homeScore: 147.08, away: "Max", awayScore: 135.88, type: "rs" },
+        { year: 2014, week: 10, home: "Jackson", homeScore: 97.84, away: "Wilson", awayScore: 171.46, type: "rs" },
+        { year: 2014, week: 10, home: "Kalen", homeScore: 133.10, away: "Dom", awayScore: 173.90, type: "rs" },
+        { year: 2014, week: 10, home: "Brad", homeScore: 144.08, away: "Breeze", awayScore: 133.60, type: "rs" },
+        { year: 2014, week: 10, home: "Bryan", homeScore: 139.40, away: "Aric", awayScore: 79.12, type: "rs" },
+        { year: 2014, week: 11, home: "Jackson", homeScore: 159.10, away: "Drew", awayScore: 95.20, type: "rs" },
+        { year: 2014, week: 11, home: "Max", homeScore: 105.22, away: "Kalen", awayScore: 88.04, type: "rs" },
+        { year: 2014, week: 11, home: "Wilson", homeScore: 132.62, away: "Brad", awayScore: 110.72, type: "rs" },
+        { year: 2014, week: 11, home: "Dom", homeScore: 96.98, away: "Bryan", awayScore: 93.06, type: "rs" },
+        { year: 2014, week: 11, home: "Breeze", homeScore: 97.62, away: "Aric", awayScore: 144.98, type: "rs" },
+        { year: 2014, week: 12, home: "Drew", homeScore: 136.00, away: "Kalen", awayScore: 93.26, type: "rs" },
+        { year: 2014, week: 12, home: "Brad", homeScore: 82.34, away: "Jackson", awayScore: 132.80, type: "rs" },
+        { year: 2014, week: 12, home: "Bryan", homeScore: 134.48, away: "Max", awayScore: 137.62, type: "rs" },
+        { year: 2014, week: 12, home: "Aric", homeScore: 133.86, away: "Wilson", awayScore: 173.90, type: "rs" },
+        { year: 2014, week: 12, home: "Breeze", homeScore: 145.64, away: "Dom", awayScore: 129.16, type: "rs" },
+        { year: 2014, week: 13, home: "Brad", homeScore: 163.62, away: "Drew", awayScore: 174.08, type: "rs" },
+        { year: 2014, week: 13, home: "Kalen", homeScore: 85.52, away: "Bryan", awayScore: 116.56, type: "rs" },
+        { year: 2014, week: 13, home: "Jackson", homeScore: 140.76, away: "Aric", awayScore: 117.00, type: "rs" },
+        { year: 2014, week: 13, home: "Max", homeScore: 142.60, away: "Breeze", awayScore: 136.02, type: "rs" },
+        { year: 2014, week: 13, home: "Wilson", homeScore: 154.80, away: "Dom", awayScore: 137.60, type: "rs" },
+        { year: 2014, week: 14, home: "Wilson", homeScore: 141.24, away: "Jackson", awayScore: 95.90, type: "po" },
+        { year: 2014, week: 14, home: "Aric", homeScore: 185.48, away: "Bryan", awayScore: 80.42, type: "po" },
+        { year: 2014, week: 15, home: "Drew", homeScore: 145.10, away: "Wilson", awayScore: 122.26, type: "po" },
+        { year: 2014, week: 15, home: "Max", homeScore: 156.18, away: "Aric", awayScore: 119.50, type: "po" },
+        { year: 2014, week: 16, home: "Drew", homeScore: 95.02, away: "Max", awayScore: 110.96, type: "po" },
+        { year: 2015, week: 1, home: "Max", homeScore: 101.72, away: "Drew", awayScore: 136.40, type: "rs" },
+        { year: 2015, week: 1, home: "Wilson", homeScore: 167.34, away: "Jackson", awayScore: 112.02, type: "rs" },
+        { year: 2015, week: 1, home: "Dom", homeScore: 100.24, away: "Kalen", awayScore: 142.36, type: "rs" },
+        { year: 2015, week: 1, home: "Breeze", homeScore: 107.02, away: "Brad", awayScore: 187.02, type: "rs" },
+        { year: 2015, week: 1, home: "Aric", homeScore: 123.34, away: "Bryan", awayScore: 113.90, type: "rs" },
+        { year: 2015, week: 2, home: "Drew", homeScore: 104.90, away: "Jackson", awayScore: 83.40, type: "rs" },
+        { year: 2015, week: 2, home: "Kalen", homeScore: 133.36, away: "Max", awayScore: 109.58, type: "rs" },
+        { year: 2015, week: 2, home: "Brad", homeScore: 127.72, away: "Wilson", awayScore: 141.50, type: "rs" },
+        { year: 2015, week: 2, home: "Bryan", homeScore: 118.04, away: "Dom", awayScore: 151.34, type: "rs" },
+        { year: 2015, week: 2, home: "Aric", homeScore: 92.94, away: "Breeze", awayScore: 105.14, type: "rs" },
+        { year: 2015, week: 3, home: "Kalen", homeScore: 162.32, away: "Drew", awayScore: 136.64, type: "rs" },
+        { year: 2015, week: 3, home: "Jackson", homeScore: 93.50, away: "Brad", awayScore: 158.60, type: "rs" },
+        { year: 2015, week: 3, home: "Max", homeScore: 92.58, away: "Bryan", awayScore: 162.16, type: "rs" },
+        { year: 2015, week: 3, home: "Wilson", homeScore: 126.44, away: "Aric", awayScore: 159.78, type: "rs" },
+        { year: 2015, week: 3, home: "Dom", homeScore: 175.20, away: "Breeze", awayScore: 185.62, type: "rs" },
+        { year: 2015, week: 4, home: "Drew", homeScore: 106.26, away: "Brad", awayScore: 125.54, type: "rs" },
+        { year: 2015, week: 4, home: "Bryan", homeScore: 86.52, away: "Kalen", awayScore: 132.56, type: "rs" },
+        { year: 2015, week: 4, home: "Aric", homeScore: 152.44, away: "Jackson", awayScore: 129.12, type: "rs" },
+        { year: 2015, week: 4, home: "Breeze", homeScore: 128.14, away: "Max", awayScore: 84.78, type: "rs" },
+        { year: 2015, week: 4, home: "Dom", homeScore: 70.98, away: "Wilson", awayScore: 122.16, type: "rs" },
+        { year: 2015, week: 5, home: "Bryan", homeScore: 111.14, away: "Drew", awayScore: 127.14, type: "rs" },
+        { year: 2015, week: 5, home: "Brad", homeScore: 73.26, away: "Aric", awayScore: 99.12, type: "rs" },
+        { year: 2015, week: 5, home: "Kalen", homeScore: 143.04, away: "Breeze", awayScore: 113.60, type: "rs" },
+        { year: 2015, week: 5, home: "Jackson", homeScore: 94.22, away: "Dom", awayScore: 118.22, type: "rs" },
+        { year: 2015, week: 5, home: "Max", homeScore: 171.54, away: "Wilson", awayScore: 138.60, type: "rs" },
+        { year: 2015, week: 6, home: "Drew", homeScore: 136.24, away: "Aric", awayScore: 133.02, type: "rs" },
+        { year: 2015, week: 6, home: "Breeze", homeScore: 129.88, away: "Bryan", awayScore: 123.80, type: "rs" },
+        { year: 2015, week: 6, home: "Dom", homeScore: 128.34, away: "Brad", awayScore: 126.10, type: "rs" },
+        { year: 2015, week: 6, home: "Wilson", homeScore: 159.72, away: "Kalen", awayScore: 175.20, type: "rs" },
+        { year: 2015, week: 6, home: "Max", homeScore: 96.36, away: "Jackson", awayScore: 130.58, type: "rs" },
+        { year: 2015, week: 7, home: "Breeze", homeScore: 113.80, away: "Drew", awayScore: 150.80, type: "rs" },
+        { year: 2015, week: 7, home: "Aric", homeScore: 125.74, away: "Dom", awayScore: 95.50, type: "rs" },
+        { year: 2015, week: 7, home: "Bryan", homeScore: 150.18, away: "Wilson", awayScore: 177.22, type: "rs" },
+        { year: 2015, week: 7, home: "Brad", homeScore: 141.54, away: "Max", awayScore: 102.50, type: "rs" },
+        { year: 2015, week: 7, home: "Kalen", homeScore: 125.22, away: "Jackson", awayScore: 74.18, type: "rs" },
+        { year: 2015, week: 8, home: "Drew", homeScore: 121.86, away: "Dom", awayScore: 90.90, type: "rs" },
+        { year: 2015, week: 8, home: "Wilson", homeScore: 150.84, away: "Breeze", awayScore: 148.34, type: "rs" },
+        { year: 2015, week: 8, home: "Max", homeScore: 127.68, away: "Aric", awayScore: 102.74, type: "rs" },
+        { year: 2015, week: 8, home: "Jackson", homeScore: 97.70, away: "Bryan", awayScore: 97.90, type: "rs" },
+        { year: 2015, week: 8, home: "Kalen", homeScore: 156.98, away: "Brad", awayScore: 139.98, type: "rs" },
+        { year: 2015, week: 9, home: "Wilson", homeScore: 147.70, away: "Drew", awayScore: 153.38, type: "rs" },
+        { year: 2015, week: 9, home: "Dom", homeScore: 141.14, away: "Max", awayScore: 129.56, type: "rs" },
+        { year: 2015, week: 9, home: "Breeze", homeScore: 98.96, away: "Jackson", awayScore: 145.34, type: "rs" },
+        { year: 2015, week: 9, home: "Aric", homeScore: 105.36, away: "Kalen", awayScore: 148.96, type: "rs" },
+        { year: 2015, week: 9, home: "Bryan", homeScore: 81.94, away: "Brad", awayScore: 189.18, type: "rs" },
+        { year: 2015, week: 10, home: "Drew", homeScore: 127.18, away: "Max", awayScore: 179.84, type: "rs" },
+        { year: 2015, week: 10, home: "Jackson", homeScore: 99.42, away: "Wilson", awayScore: 127.48, type: "rs" },
+        { year: 2015, week: 10, home: "Kalen", homeScore: 120.22, away: "Dom", awayScore: 95.90, type: "rs" },
+        { year: 2015, week: 10, home: "Brad", homeScore: 137.26, away: "Breeze", awayScore: 115.86, type: "rs" },
+        { year: 2015, week: 10, home: "Bryan", homeScore: 52.00, away: "Aric", awayScore: 102.18, type: "rs" },
+        { year: 2015, week: 11, home: "Jackson", homeScore: 102.08, away: "Drew", awayScore: 90.18, type: "rs" },
+        { year: 2015, week: 11, home: "Max", homeScore: 139.62, away: "Kalen", awayScore: 134.28, type: "rs" },
+        { year: 2015, week: 11, home: "Wilson", homeScore: 76.56, away: "Brad", awayScore: 124.00, type: "rs" },
+        { year: 2015, week: 11, home: "Dom", homeScore: 90.38, away: "Bryan", awayScore: 86.12, type: "rs" },
+        { year: 2015, week: 11, home: "Breeze", homeScore: 106.08, away: "Aric", awayScore: 109.40, type: "rs" },
+        { year: 2015, week: 12, home: "Drew", homeScore: 95.74, away: "Kalen", awayScore: 116.98, type: "rs" },
+        { year: 2015, week: 12, home: "Brad", homeScore: 120.10, away: "Jackson", awayScore: 146.16, type: "rs" },
+        { year: 2015, week: 12, home: "Bryan", homeScore: 133.34, away: "Max", awayScore: 138.94, type: "rs" },
+        { year: 2015, week: 12, home: "Aric", homeScore: 131.32, away: "Wilson", awayScore: 116.10, type: "rs" },
+        { year: 2015, week: 12, home: "Breeze", homeScore: 143.20, away: "Dom", awayScore: 148.90, type: "rs" },
+        { year: 2015, week: 13, home: "Brad", homeScore: 151.02, away: "Drew", awayScore: 159.64, type: "rs" },
+        { year: 2015, week: 13, home: "Kalen", homeScore: 148.92, away: "Bryan", awayScore: 103.34, type: "rs" },
+        { year: 2015, week: 13, home: "Jackson", homeScore: 121.58, away: "Aric", awayScore: 141.90, type: "rs" },
+        { year: 2015, week: 13, home: "Max", homeScore: 175.70, away: "Breeze", awayScore: 147.68, type: "rs" },
+        { year: 2015, week: 13, home: "Wilson", homeScore: 96.38, away: "Dom", awayScore: 114.50, type: "rs" },
+        { year: 2015, week: 14, home: "Dom", homeScore: 121.08, away: "Brad", awayScore: 128.78, type: "po" },
+        { year: 2015, week: 14, home: "Drew", homeScore: 124.10, away: "Max", awayScore: 141.98, type: "po" },
+        { year: 2015, week: 15, home: "Kalen", homeScore: 132.46, away: "Brad", awayScore: 195.24, type: "po" },
+        { year: 2015, week: 15, home: "Aric", homeScore: 84.66, away: "Max", awayScore: 139.50, type: "po" },
+        { year: 2015, week: 16, home: "Brad", homeScore: 169.20, away: "Max", awayScore: 141.40, type: "po" },
+        { year: 2016, week: 1, home: "Max", homeScore: 159.70, away: "Drew", awayScore: 126.06, type: "rs" },
+        { year: 2016, week: 1, home: "Wilson", homeScore: 140.86, away: "Jackson", awayScore: 136.82, type: "rs" },
+        { year: 2016, week: 1, home: "Dom", homeScore: 125.78, away: "Kalen", awayScore: 108.30, type: "rs" },
+        { year: 2016, week: 1, home: "Breeze", homeScore: 152.56, away: "Brad", awayScore: 146.74, type: "rs" },
+        { year: 2016, week: 1, home: "Aric", homeScore: 105.10, away: "Bryan", awayScore: 126.32, type: "rs" },
+        { year: 2016, week: 2, home: "Drew", homeScore: 159.52, away: "Jackson", awayScore: 124.46, type: "rs" },
+        { year: 2016, week: 2, home: "Kalen", homeScore: 120.36, away: "Max", awayScore: 130.48, type: "rs" },
+        { year: 2016, week: 2, home: "Brad", homeScore: 130.36, away: "Wilson", awayScore: 133.92, type: "rs" },
+        { year: 2016, week: 2, home: "Bryan", homeScore: 117.62, away: "Dom", awayScore: 116.52, type: "rs" },
+        { year: 2016, week: 2, home: "Aric", homeScore: 128.26, away: "Breeze", awayScore: 121.66, type: "rs" },
+        { year: 2016, week: 3, home: "Kalen", homeScore: 159.38, away: "Drew", awayScore: 116.88, type: "rs" },
+        { year: 2016, week: 3, home: "Jackson", homeScore: 134.00, away: "Brad", awayScore: 103.28, type: "rs" },
+        { year: 2016, week: 3, home: "Max", homeScore: 105.44, away: "Bryan", awayScore: 137.94, type: "rs" },
+        { year: 2016, week: 3, home: "Wilson", homeScore: 132.90, away: "Aric", awayScore: 118.16, type: "rs" },
+        { year: 2016, week: 3, home: "Dom", homeScore: 125.30, away: "Breeze", awayScore: 109.64, type: "rs" },
+        { year: 2016, week: 4, home: "Drew", homeScore: 114.20, away: "Brad", awayScore: 117.82, type: "rs" },
+        { year: 2016, week: 4, home: "Bryan", homeScore: 133.08, away: "Kalen", awayScore: 111.76, type: "rs" },
+        { year: 2016, week: 4, home: "Aric", homeScore: 152.08, away: "Jackson", awayScore: 144.72, type: "rs" },
+        { year: 2016, week: 4, home: "Breeze", homeScore: 164.84, away: "Max", awayScore: 140.16, type: "rs" },
+        { year: 2016, week: 4, home: "Dom", homeScore: 78.82, away: "Wilson", awayScore: 89.04, type: "rs" },
+        { year: 2016, week: 5, home: "Bryan", homeScore: 116.00, away: "Drew", awayScore: 125.52, type: "rs" },
+        { year: 2016, week: 5, home: "Brad", homeScore: 117.66, away: "Aric", awayScore: 184.22, type: "rs" },
+        { year: 2016, week: 5, home: "Kalen", homeScore: 162.00, away: "Breeze", awayScore: 120.46, type: "rs" },
+        { year: 2016, week: 5, home: "Jackson", homeScore: 131.48, away: "Dom", awayScore: 116.96, type: "rs" },
+        { year: 2016, week: 5, home: "Max", homeScore: 97.58, away: "Wilson", awayScore: 139.56, type: "rs" },
+        { year: 2016, week: 6, home: "Drew", homeScore: 102.68, away: "Aric", awayScore: 136.26, type: "rs" },
+        { year: 2016, week: 6, home: "Breeze", homeScore: 133.82, away: "Bryan", awayScore: 109.30, type: "rs" },
+        { year: 2016, week: 6, home: "Dom", homeScore: 122.90, away: "Brad", awayScore: 96.92, type: "rs" },
+        { year: 2016, week: 6, home: "Wilson", homeScore: 154.14, away: "Kalen", awayScore: 78.86, type: "rs" },
+        { year: 2016, week: 6, home: "Max", homeScore: 150.08, away: "Jackson", awayScore: 111.80, type: "rs" },
+        { year: 2016, week: 7, home: "Breeze", homeScore: 166.64, away: "Drew", awayScore: 151.12, type: "rs" },
+        { year: 2016, week: 7, home: "Aric", homeScore: 131.24, away: "Dom", awayScore: 104.34, type: "rs" },
+        { year: 2016, week: 7, home: "Bryan", homeScore: 110.98, away: "Wilson", awayScore: 112.48, type: "rs" },
+        { year: 2016, week: 7, home: "Brad", homeScore: 135.68, away: "Max", awayScore: 144.62, type: "rs" },
+        { year: 2016, week: 7, home: "Kalen", homeScore: 135.60, away: "Jackson", awayScore: 129.52, type: "rs" },
+        { year: 2016, week: 8, home: "Drew", homeScore: 115.28, away: "Dom", awayScore: 111.40, type: "rs" },
+        { year: 2016, week: 8, home: "Wilson", homeScore: 144.90, away: "Breeze", awayScore: 146.62, type: "rs" },
+        { year: 2016, week: 8, home: "Max", homeScore: 121.90, away: "Aric", awayScore: 141.20, type: "rs" },
+        { year: 2016, week: 8, home: "Jackson", homeScore: 136.72, away: "Bryan", awayScore: 95.20, type: "rs" },
+        { year: 2016, week: 8, home: "Kalen", homeScore: 134.92, away: "Brad", awayScore: 104.20, type: "rs" },
+        { year: 2016, week: 9, home: "Wilson", homeScore: 163.38, away: "Drew", awayScore: 115.10, type: "rs" },
+        { year: 2016, week: 9, home: "Dom", homeScore: 138.98, away: "Max", awayScore: 121.04, type: "rs" },
+        { year: 2016, week: 9, home: "Breeze", homeScore: 129.30, away: "Jackson", awayScore: 119.06, type: "rs" },
+        { year: 2016, week: 9, home: "Aric", homeScore: 120.12, away: "Kalen", awayScore: 112.76, type: "rs" },
+        { year: 2016, week: 9, home: "Bryan", homeScore: 80.22, away: "Brad", awayScore: 175.04, type: "rs" },
+        { year: 2016, week: 10, home: "Drew", homeScore: 156.14, away: "Max", awayScore: 126.20, type: "rs" },
+        { year: 2016, week: 10, home: "Jackson", homeScore: 135.38, away: "Wilson", awayScore: 117.04, type: "rs" },
+        { year: 2016, week: 10, home: "Kalen", homeScore: 119.92, away: "Dom", awayScore: 158.36, type: "rs" },
+        { year: 2016, week: 10, home: "Brad", homeScore: 98.48, away: "Breeze", awayScore: 130.84, type: "rs" },
+        { year: 2016, week: 10, home: "Bryan", homeScore: 107.22, away: "Aric", awayScore: 189.70, type: "rs" },
+        { year: 2016, week: 11, home: "Jackson", homeScore: 137.44, away: "Drew", awayScore: 120.14, type: "rs" },
+        { year: 2016, week: 11, home: "Max", homeScore: 97.28, away: "Kalen", awayScore: 99.98, type: "rs" },
+        { year: 2016, week: 11, home: "Wilson", homeScore: 125.40, away: "Brad", awayScore: 97.64, type: "rs" },
+        { year: 2016, week: 11, home: "Dom", homeScore: 128.32, away: "Bryan", awayScore: 80.10, type: "rs" },
+        { year: 2016, week: 11, home: "Breeze", homeScore: 130.60, away: "Aric", awayScore: 138.90, type: "rs" },
+        { year: 2016, week: 12, home: "Drew", homeScore: 79.92, away: "Kalen", awayScore: 145.24, type: "rs" },
+        { year: 2016, week: 12, home: "Brad", homeScore: 132.60, away: "Jackson", awayScore: 116.56, type: "rs" },
+        { year: 2016, week: 12, home: "Bryan", homeScore: 136.80, away: "Max", awayScore: 132.36, type: "rs" },
+        { year: 2016, week: 12, home: "Aric", homeScore: 153.34, away: "Wilson", awayScore: 110.74, type: "rs" },
+        { year: 2016, week: 12, home: "Breeze", homeScore: 129.64, away: "Dom", awayScore: 100.40, type: "rs" },
+        { year: 2016, week: 13, home: "Brad", homeScore: 122.90, away: "Drew", awayScore: 129.36, type: "rs" },
+        { year: 2016, week: 13, home: "Kalen", homeScore: 149.86, away: "Bryan", awayScore: 103.44, type: "rs" },
+        { year: 2016, week: 13, home: "Jackson", homeScore: 130.58, away: "Aric", awayScore: 120.00, type: "rs" },
+        { year: 2016, week: 13, home: "Max", homeScore: 122.02, away: "Breeze", awayScore: 153.18, type: "rs" },
+        { year: 2016, week: 13, home: "Wilson", homeScore: 151.66, away: "Dom", awayScore: 140.74, type: "rs" },
+        { year: 2016, week: 14, home: "Kalen", homeScore: 114.80, away: "Jackson", awayScore: 102.88, type: "po" },
+        { year: 2016, week: 14, home: "Breeze", homeScore: 109.64, away: "Dom", awayScore: 85.32, type: "po" },
+        { year: 2016, week: 15, home: "Aric", homeScore: 104.44, away: "Kalen", awayScore: 98.32, type: "po" },
+        { year: 2016, week: 15, home: "Wilson", homeScore: 152.80, away: "Breeze", awayScore: 127.34, type: "po" },
+        { year: 2016, week: 16, home: "Aric", homeScore: 105.16, away: "Wilson", awayScore: 114.46, type: "po" },
+        { year: 2017, week: 1, home: "Jackson", homeScore: 101.12, away: "Aric", awayScore: 102.54, type: "rs" },
+        { year: 2017, week: 1, home: "Dom", homeScore: 83.60, away: "Bryan", awayScore: 88.18, type: "rs" },
+        { year: 2017, week: 1, home: "Wilson", homeScore: 113.48, away: "Max", awayScore: 122.34, type: "rs" },
+        { year: 2017, week: 1, home: "Breeze", homeScore: 92.34, away: "Kalen", awayScore: 146.32, type: "rs" },
+        { year: 2017, week: 1, home: "Drew", homeScore: 94.94, away: "Brad", awayScore: 126.82, type: "rs" },
+        { year: 2017, week: 2, home: "Aric", homeScore: 146.12, away: "Bryan", awayScore: 152.78, type: "rs" },
+        { year: 2017, week: 2, home: "Max", homeScore: 116.48, away: "Jackson", awayScore: 129.08, type: "rs" },
+        { year: 2017, week: 2, home: "Kalen", homeScore: 105.12, away: "Dom", awayScore: 88.96, type: "rs" },
+        { year: 2017, week: 2, home: "Brad", homeScore: 132.72, away: "Wilson", awayScore: 114.70, type: "rs" },
+        { year: 2017, week: 2, home: "Drew", homeScore: 115.54, away: "Breeze", awayScore: 97.42, type: "rs" },
+        { year: 2017, week: 3, home: "Max", homeScore: 138.16, away: "Aric", awayScore: 119.92, type: "rs" },
+        { year: 2017, week: 3, home: "Bryan", homeScore: 149.82, away: "Kalen", awayScore: 86.54, type: "rs" },
+        { year: 2017, week: 3, home: "Jackson", homeScore: 76.38, away: "Brad", awayScore: 125.22, type: "rs" },
+        { year: 2017, week: 3, home: "Dom", homeScore: 144.10, away: "Drew", awayScore: 145.70, type: "rs" },
+        { year: 2017, week: 3, home: "Wilson", homeScore: 97.72, away: "Breeze", awayScore: 133.88, type: "rs" },
+        { year: 2017, week: 4, home: "Aric", homeScore: 130.06, away: "Kalen", awayScore: 129.40, type: "rs" },
+        { year: 2017, week: 4, home: "Brad", homeScore: 115.58, away: "Max", awayScore: 94.68, type: "rs" },
+        { year: 2017, week: 4, home: "Drew", homeScore: 125.92, away: "Bryan", awayScore: 143.28, type: "rs" },
+        { year: 2017, week: 4, home: "Breeze", homeScore: 133.74, away: "Jackson", awayScore: 117.78, type: "rs" },
+        { year: 2017, week: 4, home: "Wilson", homeScore: 96.82, away: "Dom", awayScore: 118.80, type: "rs" },
+        { year: 2017, week: 5, home: "Brad", homeScore: 167.14, away: "Aric", awayScore: 123.04, type: "rs" },
+        { year: 2017, week: 5, home: "Kalen", homeScore: 149.52, away: "Drew", awayScore: 89.46, type: "rs" },
+        { year: 2017, week: 5, home: "Max", homeScore: 66.90, away: "Breeze", awayScore: 113.76, type: "rs" },
+        { year: 2017, week: 5, home: "Bryan", homeScore: 122.52, away: "Wilson", awayScore: 78.16, type: "rs" },
+        { year: 2017, week: 5, home: "Jackson", homeScore: 134.72, away: "Dom", awayScore: 130.60, type: "rs" },
+        { year: 2017, week: 6, home: "Aric", homeScore: 102.72, away: "Drew", awayScore: 111.74, type: "rs" },
+        { year: 2017, week: 6, home: "Breeze", homeScore: 149.16, away: "Brad", awayScore: 109.98, type: "rs" },
+        { year: 2017, week: 6, home: "Wilson", homeScore: 111.78, away: "Kalen", awayScore: 146.80, type: "rs" },
+        { year: 2017, week: 6, home: "Dom", homeScore: 141.10, away: "Max", awayScore: 131.12, type: "rs" },
+        { year: 2017, week: 6, home: "Jackson", homeScore: 142.32, away: "Bryan", awayScore: 87.28, type: "rs" },
+        { year: 2017, week: 7, home: "Breeze", homeScore: 139.54, away: "Aric", awayScore: 94.48, type: "rs" },
+        { year: 2017, week: 7, home: "Drew", homeScore: 103.74, away: "Wilson", awayScore: 93.12, type: "rs" },
+        { year: 2017, week: 7, home: "Brad", homeScore: 168.86, away: "Dom", awayScore: 93.02, type: "rs" },
+        { year: 2017, week: 7, home: "Kalen", homeScore: 150.82, away: "Jackson", awayScore: 135.72, type: "rs" },
+        { year: 2017, week: 7, home: "Max", homeScore: 106.42, away: "Bryan", awayScore: 134.56, type: "rs" },
+        { year: 2017, week: 8, home: "Aric", homeScore: 103.78, away: "Wilson", awayScore: 96.02, type: "rs" },
+        { year: 2017, week: 8, home: "Dom", homeScore: 100.02, away: "Breeze", awayScore: 128.16, type: "rs" },
+        { year: 2017, week: 8, home: "Jackson", homeScore: 147.98, away: "Drew", awayScore: 114.46, type: "rs" },
+        { year: 2017, week: 8, home: "Bryan", homeScore: 100.42, away: "Brad", awayScore: 111.52, type: "rs" },
+        { year: 2017, week: 8, home: "Max", homeScore: 104.06, away: "Kalen", awayScore: 147.54, type: "rs" },
+        { year: 2017, week: 9, home: "Dom", homeScore: 127.98, away: "Aric", awayScore: 77.42, type: "rs" },
+        { year: 2017, week: 9, home: "Wilson", homeScore: 99.60, away: "Jackson", awayScore: 112.94, type: "rs" },
+        { year: 2017, week: 9, home: "Breeze", homeScore: 145.58, away: "Bryan", awayScore: 135.70, type: "rs" },
+        { year: 2017, week: 9, home: "Drew", homeScore: 126.22, away: "Max", awayScore: 141.26, type: "rs" },
+        { year: 2017, week: 9, home: "Brad", homeScore: 118.36, away: "Kalen", awayScore: 121.58, type: "rs" },
+        { year: 2017, week: 10, home: "Aric", homeScore: 101.48, away: "Jackson", awayScore: 155.90, type: "rs" },
+        { year: 2017, week: 10, home: "Bryan", homeScore: 138.64, away: "Dom", awayScore: 161.08, type: "rs" },
+        { year: 2017, week: 10, home: "Max", homeScore: 118.50, away: "Wilson", awayScore: 126.16, type: "rs" },
+        { year: 2017, week: 10, home: "Kalen", homeScore: 113.42, away: "Breeze", awayScore: 111.28, type: "rs" },
+        { year: 2017, week: 10, home: "Brad", homeScore: 105.84, away: "Drew", awayScore: 83.16, type: "rs" },
+        { year: 2017, week: 11, home: "Bryan", homeScore: 156.40, away: "Aric", awayScore: 117.60, type: "rs" },
+        { year: 2017, week: 11, home: "Jackson", homeScore: 126.00, away: "Max", awayScore: 152.92, type: "rs" },
+        { year: 2017, week: 11, home: "Dom", homeScore: 136.68, away: "Kalen", awayScore: 130.02, type: "rs" },
+        { year: 2017, week: 11, home: "Wilson", homeScore: 145.48, away: "Brad", awayScore: 112.50, type: "rs" },
+        { year: 2017, week: 11, home: "Breeze", homeScore: 97.80, away: "Drew", awayScore: 107.60, type: "rs" },
+        { year: 2017, week: 12, home: "Aric", homeScore: 102.16, away: "Max", awayScore: 157.18, type: "rs" },
+        { year: 2017, week: 12, home: "Kalen", homeScore: 118.52, away: "Bryan", awayScore: 156.08, type: "rs" },
+        { year: 2017, week: 12, home: "Brad", homeScore: 141.16, away: "Jackson", awayScore: 129.76, type: "rs" },
+        { year: 2017, week: 12, home: "Drew", homeScore: 125.54, away: "Dom", awayScore: 98.08, type: "rs" },
+        { year: 2017, week: 12, home: "Breeze", homeScore: 139.82, away: "Wilson", awayScore: 157.50, type: "rs" },
+        { year: 2017, week: 13, home: "Kalen", homeScore: 134.48, away: "Aric", awayScore: 155.14, type: "rs" },
+        { year: 2017, week: 13, home: "Max", homeScore: 67.02, away: "Brad", awayScore: 109.38, type: "rs" },
+        { year: 2017, week: 13, home: "Bryan", homeScore: 98.42, away: "Drew", awayScore: 102.66, type: "rs" },
+        { year: 2017, week: 13, home: "Jackson", homeScore: 140.86, away: "Breeze", awayScore: 136.02, type: "rs" },
+        { year: 2017, week: 13, home: "Dom", homeScore: 133.04, away: "Wilson", awayScore: 149.18, type: "rs" },
+        { year: 2017, week: 14, home: "Jackson", homeScore: 118.46, away: "Drew", awayScore: 103.44, type: "po" },
+        { year: 2017, week: 14, home: "Kalen", homeScore: 161.54, away: "Breeze", awayScore: 131.40, type: "po" },
+        { year: 2017, week: 15, home: "Brad", homeScore: 72.28, away: "Jackson", awayScore: 122.58, type: "po" },
+        { year: 2017, week: 15, home: "Bryan", homeScore: 136.62, away: "Kalen", awayScore: 185.68, type: "po" },
+        { year: 2017, week: 16, home: "Kalen", homeScore: 139.92, away: "Jackson", awayScore: 129.40, type: "po" },
+        { year: 2018, week: 1, home: "Kalen", homeScore: 90.34, away: "Dom", awayScore: 144.92, type: "rs" },
+        { year: 2018, week: 1, home: "Wilson", homeScore: 171.34, away: "Drew", awayScore: 138.46, type: "rs" },
+        { year: 2018, week: 1, home: "Aric", homeScore: 102.24, away: "Jackson", awayScore: 166.04, type: "rs" },
+        { year: 2018, week: 1, home: "Bryan", homeScore: 116.58, away: "Breeze", awayScore: 87.24, type: "rs" },
+        { year: 2018, week: 1, home: "Brad", homeScore: 174.46, away: "Max", awayScore: 150.26, type: "rs" },
+        { year: 2018, week: 2, home: "Dom", homeScore: 111.74, away: "Drew", awayScore: 190.60, type: "rs" },
+        { year: 2018, week: 2, home: "Jackson", homeScore: 158.20, away: "Kalen", awayScore: 142.78, type: "rs" },
+        { year: 2018, week: 2, home: "Breeze", homeScore: 104.44, away: "Wilson", awayScore: 134.24, type: "rs" },
+        { year: 2018, week: 2, home: "Max", homeScore: 158.94, away: "Aric", awayScore: 148.20, type: "rs" },
+        { year: 2018, week: 2, home: "Brad", homeScore: 127.02, away: "Bryan", awayScore: 88.58, type: "rs" },
+        { year: 2018, week: 3, home: "Jackson", homeScore: 172.30, away: "Dom", awayScore: 118.86, type: "rs" },
+        { year: 2018, week: 3, home: "Drew", homeScore: 99.64, away: "Breeze", awayScore: 145.94, type: "rs" },
+        { year: 2018, week: 3, home: "Kalen", homeScore: 162.70, away: "Max", awayScore: 112.80, type: "rs" },
+        { year: 2018, week: 3, home: "Wilson", homeScore: 105.90, away: "Brad", awayScore: 132.94, type: "rs" },
+        { year: 2018, week: 3, home: "Aric", homeScore: 154.80, away: "Bryan", awayScore: 87.92, type: "rs" },
+        { year: 2018, week: 4, home: "Dom", homeScore: 170.46, away: "Breeze", awayScore: 88.54, type: "rs" },
+        { year: 2018, week: 4, home: "Max", homeScore: 140.50, away: "Jackson", awayScore: 139.98, type: "rs" },
+        { year: 2018, week: 4, home: "Brad", homeScore: 107.68, away: "Drew", awayScore: 193.88, type: "rs" },
+        { year: 2018, week: 4, home: "Bryan", homeScore: 114.16, away: "Kalen", awayScore: 167.36, type: "rs" },
+        { year: 2018, week: 4, home: "Aric", homeScore: 150.70, away: "Wilson", awayScore: 156.92, type: "rs" },
+        { year: 2018, week: 5, home: "Max", homeScore: 160.14, away: "Dom", awayScore: 156.32, type: "rs" },
+        { year: 2018, week: 5, home: "Breeze", homeScore: 113.72, away: "Brad", awayScore: 150.82, type: "rs" },
+        { year: 2018, week: 5, home: "Jackson", homeScore: 142.08, away: "Bryan", awayScore: 125.24, type: "rs" },
+        { year: 2018, week: 5, home: "Drew", homeScore: 130.14, away: "Aric", awayScore: 118.90, type: "rs" },
+        { year: 2018, week: 5, home: "Kalen", homeScore: 121.30, away: "Wilson", awayScore: 133.98, type: "rs" },
+        { year: 2018, week: 6, home: "Dom", homeScore: 145.08, away: "Brad", awayScore: 120.46, type: "rs" },
+        { year: 2018, week: 6, home: "Bryan", homeScore: 159.30, away: "Max", awayScore: 136.68, type: "rs" },
+        { year: 2018, week: 6, home: "Aric", homeScore: 87.68, away: "Breeze", awayScore: 139.90, type: "rs" },
+        { year: 2018, week: 6, home: "Wilson", homeScore: 221.30, away: "Jackson", awayScore: 134.90, type: "rs" },
+        { year: 2018, week: 6, home: "Kalen", homeScore: 148.40, away: "Drew", awayScore: 116.92, type: "rs" },
+        { year: 2018, week: 7, home: "Bryan", homeScore: 99.78, away: "Dom", awayScore: 128.62, type: "rs" },
+        { year: 2018, week: 7, home: "Brad", homeScore: 159.80, away: "Aric", awayScore: 138.06, type: "rs" },
+        { year: 2018, week: 7, home: "Max", homeScore: 94.80, away: "Wilson", awayScore: 207.42, type: "rs" },
+        { year: 2018, week: 7, home: "Breeze", homeScore: 117.30, away: "Kalen", awayScore: 137.46, type: "rs" },
+        { year: 2018, week: 7, home: "Jackson", homeScore: 90.62, away: "Drew", awayScore: 129.98, type: "rs" },
+        { year: 2018, week: 8, home: "Dom", homeScore: 130.92, away: "Aric", awayScore: 129.98, type: "rs" },
+        { year: 2018, week: 8, home: "Wilson", homeScore: 124.80, away: "Bryan", awayScore: 115.06, type: "rs" },
+        { year: 2018, week: 8, home: "Kalen", homeScore: 139.80, away: "Brad", awayScore: 134.20, type: "rs" },
+        { year: 2018, week: 8, home: "Drew", homeScore: 124.46, away: "Max", awayScore: 132.04, type: "rs" },
+        { year: 2018, week: 8, home: "Jackson", homeScore: 195.16, away: "Breeze", awayScore: 134.04, type: "rs" },
+        { year: 2018, week: 9, home: "Wilson", homeScore: 148.76, away: "Dom", awayScore: 159.20, type: "rs" },
+        { year: 2018, week: 9, home: "Aric", homeScore: 139.32, away: "Kalen", awayScore: 123.80, type: "rs" },
+        { year: 2018, week: 9, home: "Bryan", homeScore: 102.26, away: "Drew", awayScore: 126.44, type: "rs" },
+        { year: 2018, week: 9, home: "Brad", homeScore: 142.04, away: "Jackson", awayScore: 169.66, type: "rs" },
+        { year: 2018, week: 9, home: "Max", homeScore: 96.02, away: "Breeze", awayScore: 114.52, type: "rs" },
+        { year: 2018, week: 10, home: "Dom", homeScore: 153.56, away: "Kalen", awayScore: 129.70, type: "rs" },
+        { year: 2018, week: 10, home: "Drew", homeScore: 146.12, away: "Wilson", awayScore: 198.86, type: "rs" },
+        { year: 2018, week: 10, home: "Jackson", homeScore: 155.96, away: "Aric", awayScore: 131.12, type: "rs" },
+        { year: 2018, week: 10, home: "Breeze", homeScore: 92.04, away: "Bryan", awayScore: 123.66, type: "rs" },
+        { year: 2018, week: 10, home: "Max", homeScore: 144.02, away: "Brad", awayScore: 155.00, type: "rs" },
+        { year: 2018, week: 11, home: "Drew", homeScore: 161.02, away: "Dom", awayScore: 168.92, type: "rs" },
+        { year: 2018, week: 11, home: "Kalen", homeScore: 149.34, away: "Jackson", awayScore: 148.58, type: "rs" },
+        { year: 2018, week: 11, home: "Wilson", homeScore: 139.78, away: "Breeze", awayScore: 113.88, type: "rs" },
+        { year: 2018, week: 11, home: "Aric", homeScore: 115.86, away: "Max", awayScore: 133.54, type: "rs" },
+        { year: 2018, week: 11, home: "Bryan", homeScore: 100.18, away: "Brad", awayScore: 111.72, type: "rs" },
+        { year: 2018, week: 12, home: "Dom", homeScore: 151.06, away: "Jackson", awayScore: 160.64, type: "rs" },
+        { year: 2018, week: 12, home: "Breeze", homeScore: 146.78, away: "Drew", awayScore: 121.18, type: "rs" },
+        { year: 2018, week: 12, home: "Max", homeScore: 157.66, away: "Kalen", awayScore: 179.98, type: "rs" },
+        { year: 2018, week: 12, home: "Brad", homeScore: 117.04, away: "Wilson", awayScore: 163.52, type: "rs" },
+        { year: 2018, week: 12, home: "Bryan", homeScore: 111.62, away: "Aric", awayScore: 76.18, type: "rs" },
+        { year: 2018, week: 13, home: "Breeze", homeScore: 138.26, away: "Dom", awayScore: 125.80, type: "rs" },
+        { year: 2018, week: 13, home: "Jackson", homeScore: 115.00, away: "Max", awayScore: 101.82, type: "rs" },
+        { year: 2018, week: 13, home: "Drew", homeScore: 125.28, away: "Brad", awayScore: 123.78, type: "rs" },
+        { year: 2018, week: 13, home: "Kalen", homeScore: 108.34, away: "Bryan", awayScore: 116.92, type: "rs" },
+        { year: 2018, week: 13, home: "Wilson", homeScore: 130.82, away: "Aric", awayScore: 156.14, type: "rs" },
+        { year: 2018, week: 14, home: "Kalen", homeScore: 154.88, away: "Brad", awayScore: 114.64, type: "po" },
+        { year: 2018, week: 14, home: "Dom", homeScore: 174.38, away: "Drew", awayScore: 117.70, type: "po" },
+        { year: 2018, week: 15, home: "Wilson", homeScore: 110.40, away: "Kalen", awayScore: 107.24, type: "po" },
+        { year: 2018, week: 15, home: "Jackson", homeScore: 142.04, away: "Dom", awayScore: 100.52, type: "po" },
+        { year: 2018, week: 16, home: "Wilson", homeScore: 145.24, away: "Jackson", awayScore: 147.74, type: "po" },
+        { year: 2019, week: 1, home: "Kalen", homeScore: 133.72, away: "Dom", awayScore: 92.90, type: "rs" },
+        { year: 2019, week: 1, home: "Wilson", homeScore: 162.92, away: "Drew", awayScore: 121.94, type: "rs" },
+        { year: 2019, week: 1, home: "Aric", homeScore: 165.62, away: "Jackson", awayScore: 104.70, type: "rs" },
+        { year: 2019, week: 1, home: "Bryan", homeScore: 151.46, away: "Breeze", awayScore: 148.02, type: "rs" },
+        { year: 2019, week: 1, home: "Brad", homeScore: 152.72, away: "Max", awayScore: 107.96, type: "rs" },
+        { year: 2019, week: 2, home: "Dom", homeScore: 142.18, away: "Drew", awayScore: 154.62, type: "rs" },
+        { year: 2019, week: 2, home: "Jackson", homeScore: 120.00, away: "Kalen", awayScore: 127.80, type: "rs" },
+        { year: 2019, week: 2, home: "Breeze", homeScore: 140.04, away: "Wilson", awayScore: 111.32, type: "rs" },
+        { year: 2019, week: 2, home: "Max", homeScore: 168.32, away: "Aric", awayScore: 115.46, type: "rs" },
+        { year: 2019, week: 2, home: "Brad", homeScore: 116.56, away: "Bryan", awayScore: 109.20, type: "rs" },
+        { year: 2019, week: 3, home: "Jackson", homeScore: 152.04, away: "Dom", awayScore: 136.28, type: "rs" },
+        { year: 2019, week: 3, home: "Drew", homeScore: 129.12, away: "Breeze", awayScore: 118.94, type: "rs" },
+        { year: 2019, week: 3, home: "Kalen", homeScore: 127.02, away: "Max", awayScore: 165.30, type: "rs" },
+        { year: 2019, week: 3, home: "Wilson", homeScore: 168.36, away: "Brad", awayScore: 128.14, type: "rs" },
+        { year: 2019, week: 3, home: "Aric", homeScore: 140.10, away: "Bryan", awayScore: 194.06, type: "rs" },
+        { year: 2019, week: 4, home: "Dom", homeScore: 126.28, away: "Breeze", awayScore: 157.22, type: "rs" },
+        { year: 2019, week: 4, home: "Max", homeScore: 149.64, away: "Jackson", awayScore: 103.90, type: "rs" },
+        { year: 2019, week: 4, home: "Brad", homeScore: 138.20, away: "Drew", awayScore: 144.00, type: "rs" },
+        { year: 2019, week: 4, home: "Bryan", homeScore: 95.78, away: "Kalen", awayScore: 78.00, type: "rs" },
+        { year: 2019, week: 4, home: "Aric", homeScore: 175.28, away: "Wilson", awayScore: 104.50, type: "rs" },
+        { year: 2019, week: 5, home: "Max", homeScore: 147.36, away: "Dom", awayScore: 101.44, type: "rs" },
+        { year: 2019, week: 5, home: "Breeze", homeScore: 194.26, away: "Brad", awayScore: 157.54, type: "rs" },
+        { year: 2019, week: 5, home: "Jackson", homeScore: 128.72, away: "Bryan", awayScore: 150.62, type: "rs" },
+        { year: 2019, week: 5, home: "Drew", homeScore: 125.04, away: "Aric", awayScore: 133.62, type: "rs" },
+        { year: 2019, week: 5, home: "Kalen", homeScore: 119.84, away: "Wilson", awayScore: 146.84, type: "rs" },
+        { year: 2019, week: 6, home: "Dom", homeScore: 127.14, away: "Brad", awayScore: 142.80, type: "rs" },
+        { year: 2019, week: 6, home: "Bryan", homeScore: 122.34, away: "Max", awayScore: 156.10, type: "rs" },
+        { year: 2019, week: 6, home: "Aric", homeScore: 130.32, away: "Breeze", awayScore: 148.72, type: "rs" },
+        { year: 2019, week: 6, home: "Wilson", homeScore: 89.82, away: "Jackson", awayScore: 132.80, type: "rs" },
+        { year: 2019, week: 6, home: "Kalen", homeScore: 102.70, away: "Drew", awayScore: 112.12, type: "rs" },
+        { year: 2019, week: 7, home: "Bryan", homeScore: 75.76, away: "Dom", awayScore: 97.72, type: "rs" },
+        { year: 2019, week: 7, home: "Brad", homeScore: 91.92, away: "Aric", awayScore: 152.56, type: "rs" },
+        { year: 2019, week: 7, home: "Max", homeScore: 127.08, away: "Wilson", awayScore: 126.04, type: "rs" },
+        { year: 2019, week: 7, home: "Breeze", homeScore: 137.36, away: "Kalen", awayScore: 113.22, type: "rs" },
+        { year: 2019, week: 7, home: "Jackson", homeScore: 72.64, away: "Drew", awayScore: 108.92, type: "rs" },
+        { year: 2019, week: 8, home: "Dom", homeScore: 145.40, away: "Aric", awayScore: 174.80, type: "rs" },
+        { year: 2019, week: 8, home: "Wilson", homeScore: 110.18, away: "Bryan", awayScore: 115.46, type: "rs" },
+        { year: 2019, week: 8, home: "Kalen", homeScore: 150.72, away: "Brad", awayScore: 153.06, type: "rs" },
+        { year: 2019, week: 8, home: "Drew", homeScore: 140.68, away: "Max", awayScore: 127.16, type: "rs" },
+        { year: 2019, week: 8, home: "Jackson", homeScore: 86.98, away: "Breeze", awayScore: 155.38, type: "rs" },
+        { year: 2019, week: 9, home: "Wilson", homeScore: 130.94, away: "Dom", awayScore: 123.22, type: "rs" },
+        { year: 2019, week: 9, home: "Aric", homeScore: 152.84, away: "Kalen", awayScore: 116.96, type: "rs" },
+        { year: 2019, week: 9, home: "Bryan", homeScore: 114.90, away: "Drew", awayScore: 87.66, type: "rs" },
+        { year: 2019, week: 9, home: "Brad", homeScore: 122.64, away: "Jackson", awayScore: 145.12, type: "rs" },
+        { year: 2019, week: 9, home: "Max", homeScore: 150.70, away: "Breeze", awayScore: 119.68, type: "rs" },
+        { year: 2019, week: 10, home: "Dom", homeScore: 162.72, away: "Kalen", awayScore: 92.08, type: "rs" },
+        { year: 2019, week: 10, home: "Drew", homeScore: 80.28, away: "Wilson", awayScore: 151.54, type: "rs" },
+        { year: 2019, week: 10, home: "Jackson", homeScore: 123.98, away: "Aric", awayScore: 119.72, type: "rs" },
+        { year: 2019, week: 10, home: "Breeze", homeScore: 176.88, away: "Bryan", awayScore: 122.38, type: "rs" },
+        { year: 2019, week: 10, home: "Max", homeScore: 140.82, away: "Brad", awayScore: 112.72, type: "rs" },
+        { year: 2019, week: 11, home: "Drew", homeScore: 112.02, away: "Dom", awayScore: 158.38, type: "rs" },
+        { year: 2019, week: 11, home: "Kalen", homeScore: 138.92, away: "Jackson", awayScore: 121.86, type: "rs" },
+        { year: 2019, week: 11, home: "Wilson", homeScore: 97.28, away: "Breeze", awayScore: 151.86, type: "rs" },
+        { year: 2019, week: 11, home: "Aric", homeScore: 141.92, away: "Max", awayScore: 95.72, type: "rs" },
+        { year: 2019, week: 11, home: "Bryan", homeScore: 120.44, away: "Brad", awayScore: 72.26, type: "rs" },
+        { year: 2019, week: 12, home: "Dom", homeScore: 165.96, away: "Jackson", awayScore: 109.80, type: "rs" },
+        { year: 2019, week: 12, home: "Breeze", homeScore: 135.98, away: "Drew", awayScore: 135.90, type: "rs" },
+        { year: 2019, week: 12, home: "Max", homeScore: 123.42, away: "Kalen", awayScore: 118.74, type: "rs" },
+        { year: 2019, week: 12, home: "Brad", homeScore: 113.92, away: "Wilson", awayScore: 82.48, type: "rs" },
+        { year: 2019, week: 12, home: "Bryan", homeScore: 91.34, away: "Aric", awayScore: 135.96, type: "rs" },
+        { year: 2019, week: 13, home: "Breeze", homeScore: 96.00, away: "Dom", awayScore: 85.36, type: "rs" },
+        { year: 2019, week: 13, home: "Jackson", homeScore: 142.90, away: "Max", awayScore: 89.92, type: "rs" },
+        { year: 2019, week: 13, home: "Drew", homeScore: 129.16, away: "Brad", awayScore: 139.94, type: "rs" },
+        { year: 2019, week: 13, home: "Kalen", homeScore: 110.36, away: "Bryan", awayScore: 144.84, type: "rs" },
+        { year: 2019, week: 13, home: "Wilson", homeScore: 112.00, away: "Aric", awayScore: 186.82, type: "rs" },
+        { year: 2019, week: 14, home: "Bryan", homeScore: 72.26, away: "Brad", awayScore: 131.78, type: "po" },
+        { year: 2019, week: 14, home: "Max", homeScore: 184.04, away: "Drew", awayScore: 111.48, type: "po" },
+        { year: 2019, week: 15, home: "Breeze", homeScore: 174.28, away: "Brad", awayScore: 128.52, type: "po" },
+        { year: 2019, week: 15, home: "Aric", homeScore: 131.92, away: "Max", awayScore: 182.92, type: "po" },
+        { year: 2019, week: 16, home: "Breeze", homeScore: 152.38, away: "Max", awayScore: 98.50, type: "po" },
+        { year: 2020, week: 1, home: "Aric", homeScore: 68.22, away: "Max", awayScore: 152.60, type: "rs" },
+        { year: 2020, week: 1, home: "Wilson", homeScore: 150.20, away: "Bryan", awayScore: 99.84, type: "rs" },
+        { year: 2020, week: 1, home: "Dom", homeScore: 157.98, away: "Kalen", awayScore: 168.88, type: "rs" },
+        { year: 2020, week: 1, home: "Brad", homeScore: 118.34, away: "Jackson", awayScore: 152.30, type: "rs" },
+        { year: 2020, week: 1, home: "Breeze", homeScore: 132.90, away: "Drew", awayScore: 129.60, type: "rs" },
+        { year: 2020, week: 2, home: "Max", homeScore: 125.36, away: "Bryan", awayScore: 138.50, type: "rs" },
+        { year: 2020, week: 2, home: "Kalen", homeScore: 139.82, away: "Aric", awayScore: 97.00, type: "rs" },
+        { year: 2020, week: 2, home: "Jackson", homeScore: 103.38, away: "Wilson", awayScore: 153.62, type: "rs" },
+        { year: 2020, week: 2, home: "Drew", homeScore: 150.44, away: "Dom", awayScore: 180.40, type: "rs" },
+        { year: 2020, week: 2, home: "Breeze", homeScore: 168.50, away: "Brad", awayScore: 146.48, type: "rs" },
+        { year: 2020, week: 3, home: "Kalen", homeScore: 164.50, away: "Max", awayScore: 88.38, type: "rs" },
+        { year: 2020, week: 3, home: "Bryan", homeScore: 168.68, away: "Jackson", awayScore: 146.90, type: "rs" },
+        { year: 2020, week: 3, home: "Aric", homeScore: 144.86, away: "Drew", awayScore: 157.50, type: "rs" },
+        { year: 2020, week: 3, home: "Wilson", homeScore: 173.52, away: "Breeze", awayScore: 120.12, type: "rs" },
+        { year: 2020, week: 3, home: "Dom", homeScore: 164.24, away: "Brad", awayScore: 164.10, type: "rs" },
+        { year: 2020, week: 4, home: "Max", homeScore: 172.72, away: "Jackson", awayScore: 143.64, type: "rs" },
+        { year: 2020, week: 4, home: "Drew", homeScore: 146.62, away: "Kalen", awayScore: 91.50, type: "rs" },
+        { year: 2020, week: 4, home: "Breeze", homeScore: 151.28, away: "Bryan", awayScore: 119.78, type: "rs" },
+        { year: 2020, week: 4, home: "Brad", homeScore: 124.14, away: "Aric", awayScore: 122.10, type: "rs" },
+        { year: 2020, week: 4, home: "Dom", homeScore: 135.92, away: "Wilson", awayScore: 156.50, type: "rs" },
+        { year: 2020, week: 5, home: "Drew", homeScore: 131.80, away: "Max", awayScore: 93.20, type: "rs" },
+        { year: 2020, week: 5, home: "Jackson", homeScore: 143.44, away: "Breeze", awayScore: 140.86, type: "rs" },
+        { year: 2020, week: 5, home: "Kalen", homeScore: 136.08, away: "Brad", awayScore: 146.90, type: "rs" },
+        { year: 2020, week: 5, home: "Bryan", homeScore: 108.34, away: "Dom", awayScore: 86.84, type: "rs" },
+        { year: 2020, week: 5, home: "Aric", homeScore: 110.76, away: "Wilson", awayScore: 151.04, type: "rs" },
+        { year: 2020, week: 6, home: "Max", homeScore: 120.54, away: "Breeze", awayScore: 130.98, type: "rs" },
+        { year: 2020, week: 6, home: "Brad", homeScore: 128.40, away: "Drew", awayScore: 131.32, type: "rs" },
+        { year: 2020, week: 6, home: "Dom", homeScore: 112.68, away: "Jackson", awayScore: 100.52, type: "rs" },
+        { year: 2020, week: 6, home: "Wilson", homeScore: 122.12, away: "Kalen", awayScore: 150.44, type: "rs" },
+        { year: 2020, week: 6, home: "Aric", homeScore: 136.10, away: "Bryan", awayScore: 80.84, type: "rs" },
+        { year: 2020, week: 7, home: "Brad", homeScore: 91.70, away: "Max", awayScore: 171.12, type: "rs" },
+        { year: 2020, week: 7, home: "Breeze", homeScore: 134.86, away: "Dom", awayScore: 128.58, type: "rs" },
+        { year: 2020, week: 7, home: "Drew", homeScore: 139.90, away: "Wilson", awayScore: 150.28, type: "rs" },
+        { year: 2020, week: 7, home: "Jackson", homeScore: 138.40, away: "Aric", awayScore: 99.76, type: "rs" },
+        { year: 2020, week: 7, home: "Kalen", homeScore: 106.22, away: "Bryan", awayScore: 164.06, type: "rs" },
+        { year: 2020, week: 8, home: "Max", homeScore: 105.02, away: "Dom", awayScore: 89.76, type: "rs" },
+        { year: 2020, week: 8, home: "Wilson", homeScore: 99.92, away: "Brad", awayScore: 141.24, type: "rs" },
+        { year: 2020, week: 8, home: "Aric", homeScore: 95.16, away: "Breeze", awayScore: 155.74, type: "rs" },
+        { year: 2020, week: 8, home: "Bryan", homeScore: 111.76, away: "Drew", awayScore: 88.28, type: "rs" },
+        { year: 2020, week: 8, home: "Kalen", homeScore: 103.04, away: "Jackson", awayScore: 140.12, type: "rs" },
+        { year: 2020, week: 9, home: "Wilson", homeScore: 102.04, away: "Max", awayScore: 142.10, type: "rs" },
+        { year: 2020, week: 9, home: "Dom", homeScore: 104.40, away: "Aric", awayScore: 114.84, type: "rs" },
+        { year: 2020, week: 9, home: "Brad", homeScore: 137.78, away: "Bryan", awayScore: 106.16, type: "rs" },
+        { year: 2020, week: 9, home: "Breeze", homeScore: 149.30, away: "Kalen", awayScore: 106.60, type: "rs" },
+        { year: 2020, week: 9, home: "Drew", homeScore: 166.12, away: "Jackson", awayScore: 99.16, type: "rs" },
+        { year: 2020, week: 10, home: "Max", homeScore: 110.46, away: "Aric", awayScore: 81.72, type: "rs" },
+        { year: 2020, week: 10, home: "Bryan", homeScore: 128.34, away: "Wilson", awayScore: 130.28, type: "rs" },
+        { year: 2020, week: 10, home: "Kalen", homeScore: 106.52, away: "Dom", awayScore: 135.36, type: "rs" },
+        { year: 2020, week: 10, home: "Jackson", homeScore: 121.52, away: "Brad", awayScore: 121.78, type: "rs" },
+        { year: 2020, week: 10, home: "Drew", homeScore: 110.70, away: "Breeze", awayScore: 116.20, type: "rs" },
+        { year: 2020, week: 11, home: "Bryan", homeScore: 102.34, away: "Max", awayScore: 159.44, type: "rs" },
+        { year: 2020, week: 11, home: "Aric", homeScore: 129.86, away: "Kalen", awayScore: 123.88, type: "rs" },
+        { year: 2020, week: 11, home: "Wilson", homeScore: 149.14, away: "Jackson", awayScore: 92.00, type: "rs" },
+        { year: 2020, week: 11, home: "Dom", homeScore: 90.12, away: "Drew", awayScore: 128.36, type: "rs" },
+        { year: 2020, week: 11, home: "Brad", homeScore: 125.52, away: "Breeze", awayScore: 165.00, type: "rs" },
+        { year: 2020, week: 12, home: "Max", homeScore: 169.58, away: "Kalen", awayScore: 112.70, type: "rs" },
+        { year: 2020, week: 12, home: "Jackson", homeScore: 121.50, away: "Bryan", awayScore: 196.70, type: "rs" },
+        { year: 2020, week: 12, home: "Drew", homeScore: 124.80, away: "Aric", awayScore: 191.82, type: "rs" },
+        { year: 2020, week: 12, home: "Breeze", homeScore: 139.34, away: "Wilson", awayScore: 100.24, type: "rs" },
+        { year: 2020, week: 12, home: "Brad", homeScore: 137.98, away: "Dom", awayScore: 92.80, type: "rs" },
+        { year: 2020, week: 13, home: "Jackson", homeScore: 153.60, away: "Max", awayScore: 176.38, type: "rs" },
+        { year: 2020, week: 13, home: "Kalen", homeScore: 112.22, away: "Drew", awayScore: 114.82, type: "rs" },
+        { year: 2020, week: 13, home: "Bryan", homeScore: 133.98, away: "Breeze", awayScore: 137.70, type: "rs" },
+        { year: 2020, week: 13, home: "Aric", homeScore: 140.04, away: "Brad", awayScore: 95.12, type: "rs" },
+        { year: 2020, week: 13, home: "Wilson", homeScore: 96.76, away: "Dom", awayScore: 138.20, type: "rs" },
+        { year: 2020, week: 14, home: "Drew", homeScore: 113.86, away: "Brad", awayScore: 158.52, type: "po" },
+        { year: 2020, week: 14, home: "Wilson", homeScore: 143.32, away: "Bryan", awayScore: 106.84, type: "po" },
+        { year: 2020, week: 15, home: "Breeze", homeScore: 128.22, away: "Brad", awayScore: 148.36, type: "po" },
+        { year: 2020, week: 15, home: "Max", homeScore: 166.12, away: "Wilson", awayScore: 146.52, type: "po" },
+        { year: 2020, week: 16, home: "Max", homeScore: 145.42, away: "Brad", awayScore: 131.52, type: "po" },
+        { year: 2021, week: 1, home: "Max", homeScore: 134.70, away: "Breeze", awayScore: 120.88, type: "rs" },
+        { year: 2021, week: 1, home: "Drew", homeScore: 125.66, away: "Bryan", awayScore: 154.36, type: "rs" },
+        { year: 2021, week: 1, home: "Dom", homeScore: 129.68, away: "Brad", awayScore: 154.56, type: "rs" },
+        { year: 2021, week: 1, home: "Wilson", homeScore: 154.20, away: "Kalen", awayScore: 56.72, type: "rs" },
+        { year: 2021, week: 1, home: "Aric", homeScore: 146.84, away: "Jackson", awayScore: 174.96, type: "rs" },
+        { year: 2021, week: 2, home: "Breeze", homeScore: 102.52, away: "Bryan", awayScore: 122.82, type: "rs" },
+        { year: 2021, week: 2, home: "Brad", homeScore: 159.34, away: "Max", awayScore: 161.26, type: "rs" },
+        { year: 2021, week: 2, home: "Kalen", homeScore: 155.50, away: "Drew", awayScore: 113.18, type: "rs" },
+        { year: 2021, week: 2, home: "Jackson", homeScore: 139.80, away: "Dom", awayScore: 165.72, type: "rs" },
+        { year: 2021, week: 2, home: "Aric", homeScore: 140.42, away: "Wilson", awayScore: 129.06, type: "rs" },
+        { year: 2021, week: 3, home: "Brad", homeScore: 134.08, away: "Breeze", awayScore: 153.74, type: "rs" },
+        { year: 2021, week: 3, home: "Bryan", homeScore: 139.02, away: "Kalen", awayScore: 106.14, type: "rs" },
+        { year: 2021, week: 3, home: "Max", homeScore: 81.48, away: "Jackson", awayScore: 119.94, type: "rs" },
+        { year: 2021, week: 3, home: "Drew", homeScore: 127.32, away: "Aric", awayScore: 139.52, type: "rs" },
+        { year: 2021, week: 3, home: "Dom", homeScore: 120.50, away: "Wilson", awayScore: 165.22, type: "rs" },
+        { year: 2021, week: 4, home: "Breeze", homeScore: 159.58, away: "Kalen", awayScore: 173.32, type: "rs" },
+        { year: 2021, week: 4, home: "Jackson", homeScore: 151.72, away: "Brad", awayScore: 96.86, type: "rs" },
+        { year: 2021, week: 4, home: "Aric", homeScore: 93.20, away: "Bryan", awayScore: 106.16, type: "rs" },
+        { year: 2021, week: 4, home: "Wilson", homeScore: 106.82, away: "Max", awayScore: 97.64, type: "rs" },
+        { year: 2021, week: 4, home: "Dom", homeScore: 168.32, away: "Drew", awayScore: 131.62, type: "rs" },
+        { year: 2021, week: 5, home: "Jackson", homeScore: 127.26, away: "Breeze", awayScore: 129.22, type: "rs" },
+        { year: 2021, week: 5, home: "Kalen", homeScore: 133.16, away: "Aric", awayScore: 155.80, type: "rs" },
+        { year: 2021, week: 5, home: "Brad", homeScore: 163.14, away: "Wilson", awayScore: 170.10, type: "rs" },
+        { year: 2021, week: 5, home: "Bryan", homeScore: 117.88, away: "Dom", awayScore: 166.48, type: "rs" },
+        { year: 2021, week: 5, home: "Max", homeScore: 144.48, away: "Drew", awayScore: 139.78, type: "rs" },
+        { year: 2021, week: 6, home: "Breeze", homeScore: 104.30, away: "Aric", awayScore: 131.54, type: "rs" },
+        { year: 2021, week: 6, home: "Wilson", homeScore: 165.12, away: "Jackson", awayScore: 161.66, type: "rs" },
+        { year: 2021, week: 6, home: "Dom", homeScore: 158.08, away: "Kalen", awayScore: 114.60, type: "rs" },
+        { year: 2021, week: 6, home: "Drew", homeScore: 142.20, away: "Brad", awayScore: 116.68, type: "rs" },
+        { year: 2021, week: 6, home: "Max", homeScore: 146.38, away: "Bryan", awayScore: 115.18, type: "rs" },
+        { year: 2021, week: 7, home: "Wilson", homeScore: 127.64, away: "Breeze", awayScore: 115.72, type: "rs" },
+        { year: 2021, week: 7, home: "Aric", homeScore: 143.06, away: "Dom", awayScore: 110.34, type: "rs" },
+        { year: 2021, week: 7, home: "Jackson", homeScore: 96.24, away: "Drew", awayScore: 135.94, type: "rs" },
+        { year: 2021, week: 7, home: "Kalen", homeScore: 147.76, away: "Max", awayScore: 150.98, type: "rs" },
+        { year: 2021, week: 7, home: "Brad", homeScore: 151.64, away: "Bryan", awayScore: 122.92, type: "rs" },
+        { year: 2021, week: 8, home: "Breeze", homeScore: 111.92, away: "Dom", awayScore: 122.10, type: "rs" },
+        { year: 2021, week: 8, home: "Drew", homeScore: 105.42, away: "Wilson", awayScore: 140.26, type: "rs" },
+        { year: 2021, week: 8, home: "Max", homeScore: 117.76, away: "Aric", awayScore: 95.70, type: "rs" },
+        { year: 2021, week: 8, home: "Bryan", homeScore: 79.90, away: "Jackson", awayScore: 108.96, type: "rs" },
+        { year: 2021, week: 8, home: "Brad", homeScore: 172.20, away: "Kalen", awayScore: 110.06, type: "rs" },
+        { year: 2021, week: 9, home: "Drew", homeScore: 113.28, away: "Breeze", awayScore: 116.24, type: "rs" },
+        { year: 2021, week: 9, home: "Dom", homeScore: 110.84, away: "Max", awayScore: 118.56, type: "rs" },
+        { year: 2021, week: 9, home: "Wilson", homeScore: 93.86, away: "Bryan", awayScore: 111.98, type: "rs" },
+        { year: 2021, week: 9, home: "Aric", homeScore: 113.66, away: "Brad", awayScore: 134.00, type: "rs" },
+        { year: 2021, week: 9, home: "Jackson", homeScore: 106.42, away: "Kalen", awayScore: 79.78, type: "rs" },
+        { year: 2021, week: 10, home: "Breeze", homeScore: 84.50, away: "Max", awayScore: 109.22, type: "rs" },
+        { year: 2021, week: 10, home: "Bryan", homeScore: 96.80, away: "Drew", awayScore: 126.94, type: "rs" },
+        { year: 2021, week: 10, home: "Brad", homeScore: 128.76, away: "Dom", awayScore: 157.54, type: "rs" },
+        { year: 2021, week: 10, home: "Kalen", homeScore: 129.68, away: "Wilson", awayScore: 109.24, type: "rs" },
+        { year: 2021, week: 10, home: "Jackson", homeScore: 169.94, away: "Aric", awayScore: 87.42, type: "rs" },
+        { year: 2021, week: 11, home: "Bryan", homeScore: 97.14, away: "Breeze", awayScore: 131.68, type: "rs" },
+        { year: 2021, week: 11, home: "Max", homeScore: 103.40, away: "Brad", awayScore: 140.48, type: "rs" },
+        { year: 2021, week: 11, home: "Drew", homeScore: 117.74, away: "Kalen", awayScore: 177.90, type: "rs" },
+        { year: 2021, week: 11, home: "Dom", homeScore: 132.20, away: "Jackson", awayScore: 99.52, type: "rs" },
+        { year: 2021, week: 11, home: "Wilson", homeScore: 150.36, away: "Aric", awayScore: 86.50, type: "rs" },
+        { year: 2021, week: 12, home: "Breeze", homeScore: 149.22, away: "Brad", awayScore: 133.44, type: "rs" },
+        { year: 2021, week: 12, home: "Kalen", homeScore: 136.48, away: "Bryan", awayScore: 141.84, type: "rs" },
+        { year: 2021, week: 12, home: "Jackson", homeScore: 120.12, away: "Max", awayScore: 83.00, type: "rs" },
+        { year: 2021, week: 12, home: "Aric", homeScore: 88.68, away: "Drew", awayScore: 115.26, type: "rs" },
+        { year: 2021, week: 12, home: "Wilson", homeScore: 149.00, away: "Dom", awayScore: 116.90, type: "rs" },
+        { year: 2021, week: 13, home: "Kalen", homeScore: 113.06, away: "Breeze", awayScore: 141.28, type: "rs" },
+        { year: 2021, week: 13, home: "Brad", homeScore: 135.92, away: "Jackson", awayScore: 135.22, type: "rs" },
+        { year: 2021, week: 13, home: "Bryan", homeScore: 127.12, away: "Aric", awayScore: 188.10, type: "rs" },
+        { year: 2021, week: 13, home: "Max", homeScore: 117.62, away: "Wilson", awayScore: 92.00, type: "rs" },
+        { year: 2021, week: 13, home: "Drew", homeScore: 138.92, away: "Dom", awayScore: 110.76, type: "rs" },
+        { year: 2021, week: 14, home: "Breeze", homeScore: 123.30, away: "Jackson", awayScore: 116.52, type: "rs" },
+        { year: 2021, week: 14, home: "Aric", homeScore: 167.88, away: "Kalen", awayScore: 143.74, type: "rs" },
+        { year: 2021, week: 14, home: "Wilson", homeScore: 151.92, away: "Brad", awayScore: 128.92, type: "rs" },
+        { year: 2021, week: 14, home: "Dom", homeScore: 139.22, away: "Bryan", awayScore: 117.42, type: "rs" },
+        { year: 2021, week: 14, home: "Drew", homeScore: 137.44, away: "Max", awayScore: 119.58, type: "rs" },
+        { year: 2021, week: 15, home: "Jackson", homeScore: 161.58, away: "Aric", awayScore: 103.36, type: "po" },
+        { year: 2021, week: 15, home: "Dom", homeScore: 157.50, away: "Breeze", awayScore: 119.44, type: "po" },
+        { year: 2021, week: 16, home: "Wilson", homeScore: 184.06, away: "Jackson", awayScore: 99.50, type: "po" },
+        { year: 2021, week: 16, home: "Max", homeScore: 135.10, away: "Dom", awayScore: 163.82, type: "po" },
+        { year: 2021, week: 17, home: "Wilson", homeScore: 200.20, away: "Dom", awayScore: 133.66, type: "po" },
+        { year: 2022, week: 1, home: "Max", homeScore: 114.72, away: "Breeze", awayScore: 121.46, type: "rs" },
+        { year: 2022, week: 1, home: "Drew", homeScore: 134.46, away: "Bryan", awayScore: 112.00, type: "rs" },
+        { year: 2022, week: 1, home: "Dom", homeScore: 86.58, away: "Brad", awayScore: 156.82, type: "rs" },
+        { year: 2022, week: 1, home: "Wilson", homeScore: 160.48, away: "Kalen", awayScore: 120.90, type: "rs" },
+        { year: 2022, week: 1, home: "Aric", homeScore: 133.22, away: "Jackson", awayScore: 102.30, type: "rs" },
+        { year: 2022, week: 2, home: "Breeze", homeScore: 151.88, away: "Bryan", awayScore: 101.26, type: "rs" },
+        { year: 2022, week: 2, home: "Brad", homeScore: 121.28, away: "Max", awayScore: 164.42, type: "rs" },
+        { year: 2022, week: 2, home: "Kalen", homeScore: 122.20, away: "Drew", awayScore: 114.46, type: "rs" },
+        { year: 2022, week: 2, home: "Jackson", homeScore: 107.36, away: "Dom", awayScore: 110.00, type: "rs" },
+        { year: 2022, week: 2, home: "Aric", homeScore: 136.86, away: "Wilson", awayScore: 189.28, type: "rs" },
+        { year: 2022, week: 3, home: "Brad", homeScore: 123.26, away: "Breeze", awayScore: 97.94, type: "rs" },
+        { year: 2022, week: 3, home: "Bryan", homeScore: 89.80, away: "Kalen", awayScore: 111.98, type: "rs" },
+        { year: 2022, week: 3, home: "Max", homeScore: 120.10, away: "Jackson", awayScore: 124.16, type: "rs" },
+        { year: 2022, week: 3, home: "Drew", homeScore: 120.34, away: "Aric", awayScore: 127.90, type: "rs" },
+        { year: 2022, week: 3, home: "Dom", homeScore: 105.04, away: "Wilson", awayScore: 140.60, type: "rs" },
+        { year: 2022, week: 4, home: "Breeze", homeScore: 164.10, away: "Kalen", awayScore: 177.46, type: "rs" },
+        { year: 2022, week: 4, home: "Jackson", homeScore: 146.88, away: "Brad", awayScore: 127.88, type: "rs" },
+        { year: 2022, week: 4, home: "Aric", homeScore: 115.88, away: "Bryan", awayScore: 86.74, type: "rs" },
+        { year: 2022, week: 4, home: "Wilson", homeScore: 134.62, away: "Max", awayScore: 128.26, type: "rs" },
+        { year: 2022, week: 4, home: "Dom", homeScore: 68.80, away: "Drew", awayScore: 134.20, type: "rs" },
+        { year: 2022, week: 5, home: "Jackson", homeScore: 169.66, away: "Breeze", awayScore: 107.36, type: "rs" },
+        { year: 2022, week: 5, home: "Kalen", homeScore: 164.78, away: "Aric", awayScore: 138.20, type: "rs" },
+        { year: 2022, week: 5, home: "Brad", homeScore: 109.70, away: "Wilson", awayScore: 142.56, type: "rs" },
+        { year: 2022, week: 5, home: "Bryan", homeScore: 100.68, away: "Dom", awayScore: 137.54, type: "rs" },
+        { year: 2022, week: 5, home: "Max", homeScore: 126.66, away: "Drew", awayScore: 128.92, type: "rs" },
+        { year: 2022, week: 6, home: "Breeze", homeScore: 70.28, away: "Aric", awayScore: 139.60, type: "rs" },
+        { year: 2022, week: 6, home: "Wilson", homeScore: 140.76, away: "Jackson", awayScore: 120.02, type: "rs" },
+        { year: 2022, week: 6, home: "Dom", homeScore: 134.22, away: "Kalen", awayScore: 103.82, type: "rs" },
+        { year: 2022, week: 6, home: "Drew", homeScore: 131.62, away: "Brad", awayScore: 95.68, type: "rs" },
+        { year: 2022, week: 6, home: "Max", homeScore: 106.60, away: "Bryan", awayScore: 120.74, type: "rs" },
+        { year: 2022, week: 7, home: "Wilson", homeScore: 83.82, away: "Breeze", awayScore: 89.38, type: "rs" },
+        { year: 2022, week: 7, home: "Aric", homeScore: 167.24, away: "Dom", awayScore: 87.50, type: "rs" },
+        { year: 2022, week: 7, home: "Jackson", homeScore: 145.70, away: "Drew", awayScore: 124.82, type: "rs" },
+        { year: 2022, week: 7, home: "Kalen", homeScore: 134.82, away: "Max", awayScore: 137.70, type: "rs" },
+        { year: 2022, week: 7, home: "Brad", homeScore: 113.56, away: "Bryan", awayScore: 107.96, type: "rs" },
+        { year: 2022, week: 8, home: "Breeze", homeScore: 108.88, away: "Dom", awayScore: 128.56, type: "rs" },
+        { year: 2022, week: 8, home: "Drew", homeScore: 164.64, away: "Wilson", awayScore: 182.92, type: "rs" },
+        { year: 2022, week: 8, home: "Max", homeScore: 97.50, away: "Aric", awayScore: 166.28, type: "rs" },
+        { year: 2022, week: 8, home: "Bryan", homeScore: 129.92, away: "Jackson", awayScore: 149.14, type: "rs" },
+        { year: 2022, week: 8, home: "Brad", homeScore: 163.74, away: "Kalen", awayScore: 104.74, type: "rs" },
+        { year: 2022, week: 9, home: "Drew", homeScore: 130.50, away: "Breeze", awayScore: 115.30, type: "rs" },
+        { year: 2022, week: 9, home: "Dom", homeScore: 128.50, away: "Max", awayScore: 119.92, type: "rs" },
+        { year: 2022, week: 9, home: "Wilson", homeScore: 162.10, away: "Bryan", awayScore: 102.54, type: "rs" },
+        { year: 2022, week: 9, home: "Aric", homeScore: 116.84, away: "Brad", awayScore: 131.60, type: "rs" },
+        { year: 2022, week: 9, home: "Jackson", homeScore: 152.82, away: "Kalen", awayScore: 146.24, type: "rs" },
+        { year: 2022, week: 10, home: "Breeze", homeScore: 106.80, away: "Max", awayScore: 159.90, type: "rs" },
+        { year: 2022, week: 10, home: "Bryan", homeScore: 94.56, away: "Drew", awayScore: 126.90, type: "rs" },
+        { year: 2022, week: 10, home: "Brad", homeScore: 79.30, away: "Dom", awayScore: 94.12, type: "rs" },
+        { year: 2022, week: 10, home: "Kalen", homeScore: 105.54, away: "Wilson", awayScore: 120.30, type: "rs" },
+        { year: 2022, week: 10, home: "Jackson", homeScore: 177.08, away: "Aric", awayScore: 121.46, type: "rs" },
+        { year: 2022, week: 11, home: "Bryan", homeScore: 154.88, away: "Breeze", awayScore: 127.74, type: "rs" },
+        { year: 2022, week: 11, home: "Max", homeScore: 147.86, away: "Brad", awayScore: 89.24, type: "rs" },
+        { year: 2022, week: 11, home: "Drew", homeScore: 133.40, away: "Kalen", awayScore: 152.52, type: "rs" },
+        { year: 2022, week: 11, home: "Dom", homeScore: 109.10, away: "Jackson", awayScore: 113.32, type: "rs" },
+        { year: 2022, week: 11, home: "Wilson", homeScore: 100.58, away: "Aric", awayScore: 145.50, type: "rs" },
+        { year: 2022, week: 12, home: "Breeze", homeScore: 133.52, away: "Brad", awayScore: 125.84, type: "rs" },
+        { year: 2022, week: 12, home: "Kalen", homeScore: 107.20, away: "Bryan", awayScore: 114.80, type: "rs" },
+        { year: 2022, week: 12, home: "Jackson", homeScore: 167.98, away: "Max", awayScore: 152.32, type: "rs" },
+        { year: 2022, week: 12, home: "Aric", homeScore: 112.64, away: "Drew", awayScore: 116.76, type: "rs" },
+        { year: 2022, week: 12, home: "Wilson", homeScore: 139.62, away: "Dom", awayScore: 100.24, type: "rs" },
+        { year: 2022, week: 13, home: "Kalen", homeScore: 120.92, away: "Breeze", awayScore: 166.78, type: "rs" },
+        { year: 2022, week: 13, home: "Brad", homeScore: 94.54, away: "Jackson", awayScore: 137.86, type: "rs" },
+        { year: 2022, week: 13, home: "Bryan", homeScore: 112.68, away: "Aric", awayScore: 107.64, type: "rs" },
+        { year: 2022, week: 13, home: "Max", homeScore: 150.20, away: "Wilson", awayScore: 123.92, type: "rs" },
+        { year: 2022, week: 13, home: "Drew", homeScore: 126.50, away: "Dom", awayScore: 95.04, type: "rs" },
+        { year: 2022, week: 14, home: "Breeze", homeScore: 108.46, away: "Jackson", awayScore: 144.94, type: "rs" },
+        { year: 2022, week: 14, home: "Aric", homeScore: 118.86, away: "Kalen", awayScore: 122.78, type: "rs" },
+        { year: 2022, week: 14, home: "Wilson", homeScore: 158.38, away: "Brad", awayScore: 62.96, type: "rs" },
+        { year: 2022, week: 14, home: "Dom", homeScore: 103.10, away: "Bryan", awayScore: 117.40, type: "rs" },
+        { year: 2022, week: 14, home: "Drew", homeScore: 113.18, away: "Max", awayScore: 128.98, type: "rs" },
+        { year: 2022, week: 15, home: "Aric", homeScore: 167.70, away: "Dom", awayScore: 140.30, type: "po" },
+        { year: 2022, week: 15, home: "Drew", homeScore: 102.62, away: "Max", awayScore: 135.60, type: "po" },
+        { year: 2022, week: 16, home: "Wilson", homeScore: 92.68, away: "Aric", awayScore: 220.60, type: "po" },
+        { year: 2022, week: 16, home: "Jackson", homeScore: 132.76, away: "Max", awayScore: 81.40, type: "po" },
+        { year: 2022, week: 17, home: "Jackson", homeScore: 150.40, away: "Aric", awayScore: 84.10, type: "po" },
+        { year: 2023, week: 1, home: "Jackson", homeScore: 151.62, away: "Drew", awayScore: 127.46, type: "rs" },
+        { year: 2023, week: 1, home: "Breeze", homeScore: 104.16, away: "Max", awayScore: 128.70, type: "rs" },
+        { year: 2023, week: 1, home: "Dom", homeScore: 80.18, away: "Wilson", awayScore: 91.54, type: "rs" },
+        { year: 2023, week: 1, home: "Aric", homeScore: 97.56, away: "Brad", awayScore: 106.84, type: "rs" },
+        { year: 2023, week: 1, home: "Bryan", homeScore: 135.84, away: "Kalen", awayScore: 119.54, type: "rs" },
+        { year: 2023, week: 2, home: "Drew", homeScore: 89.70, away: "Max", awayScore: 166.02, type: "rs" },
+        { year: 2023, week: 2, home: "Wilson", homeScore: 141.00, away: "Jackson", awayScore: 139.56, type: "rs" },
+        { year: 2023, week: 2, home: "Brad", homeScore: 160.06, away: "Breeze", awayScore: 158.18, type: "rs" },
+        { year: 2023, week: 2, home: "Kalen", homeScore: 112.94, away: "Dom", awayScore: 119.78, type: "rs" },
+        { year: 2023, week: 2, home: "Bryan", homeScore: 91.64, away: "Aric", awayScore: 149.10, type: "rs" },
+        { year: 2023, week: 3, home: "Wilson", homeScore: 123.58, away: "Drew", awayScore: 152.06, type: "rs" },
+        { year: 2023, week: 3, home: "Max", homeScore: 109.58, away: "Brad", awayScore: 143.28, type: "rs" },
+        { year: 2023, week: 3, home: "Jackson", homeScore: 151.66, away: "Kalen", awayScore: 138.06, type: "rs" },
+        { year: 2023, week: 3, home: "Breeze", homeScore: 129.28, away: "Bryan", awayScore: 134.46, type: "rs" },
+        { year: 2023, week: 3, home: "Dom", homeScore: 171.48, away: "Aric", awayScore: 131.40, type: "rs" },
+        { year: 2023, week: 4, home: "Drew", homeScore: 118.02, away: "Brad", awayScore: 184.60, type: "rs" },
+        { year: 2023, week: 4, home: "Kalen", homeScore: 74.50, away: "Wilson", awayScore: 96.90, type: "rs" },
+        { year: 2023, week: 4, home: "Bryan", homeScore: 132.40, away: "Max", awayScore: 146.26, type: "rs" },
+        { year: 2023, week: 4, home: "Aric", homeScore: 142.88, away: "Jackson", awayScore: 156.58, type: "rs" },
+        { year: 2023, week: 4, home: "Dom", homeScore: 104.40, away: "Breeze", awayScore: 112.44, type: "rs" },
+        { year: 2023, week: 5, home: "Kalen", homeScore: 121.30, away: "Drew", awayScore: 169.48, type: "rs" },
+        { year: 2023, week: 5, home: "Brad", homeScore: 112.46, away: "Bryan", awayScore: 212.38, type: "rs" },
+        { year: 2023, week: 5, home: "Wilson", homeScore: 93.14, away: "Aric", awayScore: 109.62, type: "rs" },
+        { year: 2023, week: 5, home: "Max", homeScore: 102.52, away: "Dom", awayScore: 154.96, type: "rs" },
+        { year: 2023, week: 5, home: "Jackson", homeScore: 93.82, away: "Breeze", awayScore: 132.24, type: "rs" },
+        { year: 2023, week: 6, home: "Drew", homeScore: 130.24, away: "Bryan", awayScore: 99.42, type: "rs" },
+        { year: 2023, week: 6, home: "Aric", homeScore: 112.88, away: "Kalen", awayScore: 91.94, type: "rs" },
+        { year: 2023, week: 6, home: "Dom", homeScore: 99.70, away: "Brad", awayScore: 108.46, type: "rs" },
+        { year: 2023, week: 6, home: "Breeze", homeScore: 151.62, away: "Wilson", awayScore: 112.04, type: "rs" },
+        { year: 2023, week: 6, home: "Jackson", homeScore: 150.08, away: "Max", awayScore: 132.00, type: "rs" },
+        { year: 2023, week: 7, home: "Aric", homeScore: 128.46, away: "Drew", awayScore: 94.18, type: "rs" },
+        { year: 2023, week: 7, home: "Bryan", homeScore: 98.80, away: "Dom", awayScore: 115.22, type: "rs" },
+        { year: 2023, week: 7, home: "Kalen", homeScore: 100.26, away: "Breeze", awayScore: 148.48, type: "rs" },
+        { year: 2023, week: 7, home: "Brad", homeScore: 109.40, away: "Jackson", awayScore: 116.84, type: "rs" },
+        { year: 2023, week: 7, home: "Wilson", homeScore: 174.76, away: "Max", awayScore: 128.16, type: "rs" },
+        { year: 2023, week: 8, home: "Drew", homeScore: 103.40, away: "Dom", awayScore: 123.26, type: "rs" },
+        { year: 2023, week: 8, home: "Breeze", homeScore: 174.98, away: "Aric", awayScore: 136.02, type: "rs" },
+        { year: 2023, week: 8, home: "Jackson", homeScore: 162.46, away: "Bryan", awayScore: 132.50, type: "rs" },
+        { year: 2023, week: 8, home: "Max", homeScore: 120.66, away: "Kalen", awayScore: 117.18, type: "rs" },
+        { year: 2023, week: 8, home: "Wilson", homeScore: 90.30, away: "Brad", awayScore: 140.56, type: "rs" },
+        { year: 2023, week: 9, home: "Breeze", homeScore: 142.88, away: "Drew", awayScore: 95.60, type: "rs" },
+        { year: 2023, week: 9, home: "Dom", homeScore: 109.84, away: "Jackson", awayScore: 107.12, type: "rs" },
+        { year: 2023, week: 9, home: "Aric", homeScore: 95.44, away: "Max", awayScore: 113.48, type: "rs" },
+        { year: 2023, week: 9, home: "Bryan", homeScore: 158.90, away: "Wilson", awayScore: 132.50, type: "rs" },
+        { year: 2023, week: 9, home: "Kalen", homeScore: 76.18, away: "Brad", awayScore: 157.62, type: "rs" },
+        { year: 2023, week: 10, home: "Drew", homeScore: 81.38, away: "Jackson", awayScore: 158.22, type: "rs" },
+        { year: 2023, week: 10, home: "Max", homeScore: 150.40, away: "Breeze", awayScore: 147.32, type: "rs" },
+        { year: 2023, week: 10, home: "Wilson", homeScore: 128.16, away: "Dom", awayScore: 101.48, type: "rs" },
+        { year: 2023, week: 10, home: "Brad", homeScore: 118.68, away: "Aric", awayScore: 149.12, type: "rs" },
+        { year: 2023, week: 10, home: "Kalen", homeScore: 132.76, away: "Bryan", awayScore: 103.74, type: "rs" },
+        { year: 2023, week: 11, home: "Max", homeScore: 92.00, away: "Drew", awayScore: 130.34, type: "rs" },
+        { year: 2023, week: 11, home: "Jackson", homeScore: 149.80, away: "Wilson", awayScore: 113.48, type: "rs" },
+        { year: 2023, week: 11, home: "Breeze", homeScore: 157.66, away: "Brad", awayScore: 118.00, type: "rs" },
+        { year: 2023, week: 11, home: "Dom", homeScore: 112.74, away: "Kalen", awayScore: 101.84, type: "rs" },
+        { year: 2023, week: 11, home: "Aric", homeScore: 106.30, away: "Bryan", awayScore: 84.84, type: "rs" },
+        { year: 2023, week: 12, home: "Drew", homeScore: 121.56, away: "Wilson", awayScore: 132.14, type: "rs" },
+        { year: 2023, week: 12, home: "Brad", homeScore: 152.86, away: "Max", awayScore: 205.10, type: "rs" },
+        { year: 2023, week: 12, home: "Kalen", homeScore: 84.60, away: "Jackson", awayScore: 144.38, type: "rs" },
+        { year: 2023, week: 12, home: "Bryan", homeScore: 141.96, away: "Breeze", awayScore: 120.68, type: "rs" },
+        { year: 2023, week: 12, home: "Aric", homeScore: 117.38, away: "Dom", awayScore: 110.48, type: "rs" },
+        { year: 2023, week: 13, home: "Brad", homeScore: 151.92, away: "Drew", awayScore: 125.36, type: "rs" },
+        { year: 2023, week: 13, home: "Wilson", homeScore: 170.96, away: "Kalen", awayScore: 178.42, type: "rs" },
+        { year: 2023, week: 13, home: "Max", homeScore: 113.02, away: "Bryan", awayScore: 101.98, type: "rs" },
+        { year: 2023, week: 13, home: "Jackson", homeScore: 146.40, away: "Aric", awayScore: 85.48, type: "rs" },
+        { year: 2023, week: 13, home: "Breeze", homeScore: 173.64, away: "Dom", awayScore: 100.08, type: "rs" },
+        { year: 2023, week: 14, home: "Drew", homeScore: 111.12, away: "Kalen", awayScore: 180.70, type: "rs" },
+        { year: 2023, week: 14, home: "Bryan", homeScore: 86.04, away: "Brad", awayScore: 101.02, type: "rs" },
+        { year: 2023, week: 14, home: "Aric", homeScore: 99.54, away: "Wilson", awayScore: 140.64, type: "rs" },
+        { year: 2023, week: 14, home: "Dom", homeScore: 89.82, away: "Max", awayScore: 97.28, type: "rs" },
+        { year: 2023, week: 14, home: "Breeze", homeScore: 172.94, away: "Jackson", awayScore: 101.10, type: "rs" },
+        { year: 2023, week: 15, home: "Brad", homeScore: 133.76, away: "Wilson", awayScore: 148.86, type: "po" },
+        { year: 2023, week: 15, home: "Breeze", homeScore: 114.94, away: "Aric", awayScore: 109.82, type: "po" },
+        { year: 2023, week: 16, home: "Jackson", homeScore: 165.80, away: "Wilson", awayScore: 110.80, type: "po" },
+        { year: 2023, week: 16, home: "Max", homeScore: 153.34, away: "Breeze", awayScore: 171.78, type: "po" },
+        { year: 2023, week: 17, home: "Jackson", homeScore: 106.92, away: "Breeze", awayScore: 190.34, type: "po" },
+        { year: 2024, week: 1, home: "Jackson", homeScore: 141.38, away: "Drew", awayScore: 116.14, type: "rs" },
+        { year: 2024, week: 1, home: "Breeze", homeScore: 122.42, away: "Max", awayScore: 145.98, type: "rs" },
+        { year: 2024, week: 1, home: "Dom", homeScore: 148.66, away: "Wilson", awayScore: 112.28, type: "rs" },
+        { year: 2024, week: 1, home: "Aric", homeScore: 94.56, away: "Brad", awayScore: 124.46, type: "rs" },
+        { year: 2024, week: 1, home: "Bryan", homeScore: 97.66, away: "Kalen", awayScore: 107.52, type: "rs" },
+        { year: 2024, week: 2, home: "Drew", homeScore: 140.44, away: "Max", awayScore: 160.34, type: "rs" },
+        { year: 2024, week: 2, home: "Wilson", homeScore: 155.06, away: "Jackson", awayScore: 132.26, type: "rs" },
+        { year: 2024, week: 2, home: "Brad", homeScore: 123.94, away: "Breeze", awayScore: 138.72, type: "rs" },
+        { year: 2024, week: 2, home: "Kalen", homeScore: 115.58, away: "Dom", awayScore: 132.70, type: "rs" },
+        { year: 2024, week: 2, home: "Bryan", homeScore: 99.32, away: "Aric", awayScore: 138.30, type: "rs" },
+        { year: 2024, week: 3, home: "Wilson", homeScore: 91.82, away: "Drew", awayScore: 110.88, type: "rs" },
+        { year: 2024, week: 3, home: "Max", homeScore: 128.88, away: "Brad", awayScore: 127.36, type: "rs" },
+        { year: 2024, week: 3, home: "Jackson", homeScore: 84.92, away: "Kalen", awayScore: 151.18, type: "rs" },
+        { year: 2024, week: 3, home: "Breeze", homeScore: 142.94, away: "Bryan", awayScore: 87.66, type: "rs" },
+        { year: 2024, week: 3, home: "Dom", homeScore: 161.02, away: "Aric", awayScore: 77.50, type: "rs" },
+        { year: 2024, week: 4, home: "Drew", homeScore: 116.10, away: "Brad", awayScore: 116.72, type: "rs" },
+        { year: 2024, week: 4, home: "Kalen", homeScore: 128.74, away: "Wilson", awayScore: 132.98, type: "rs" },
+        { year: 2024, week: 4, home: "Bryan", homeScore: 95.88, away: "Max", awayScore: 134.88, type: "rs" },
+        { year: 2024, week: 4, home: "Aric", homeScore: 101.88, away: "Jackson", awayScore: 101.40, type: "rs" },
+        { year: 2024, week: 4, home: "Dom", homeScore: 141.90, away: "Breeze", awayScore: 156.52, type: "rs" },
+        { year: 2024, week: 5, home: "Kalen", homeScore: 155.52, away: "Drew", awayScore: 111.24, type: "rs" },
+        { year: 2024, week: 5, home: "Brad", homeScore: 147.22, away: "Bryan", awayScore: 141.98, type: "rs" },
+        { year: 2024, week: 5, home: "Wilson", homeScore: 123.90, away: "Aric", awayScore: 111.96, type: "rs" },
+        { year: 2024, week: 5, home: "Max", homeScore: 110.50, away: "Dom", awayScore: 154.04, type: "rs" },
+        { year: 2024, week: 5, home: "Jackson", homeScore: 105.64, away: "Breeze", awayScore: 116.56, type: "rs" },
+        { year: 2024, week: 6, home: "Drew", homeScore: 141.30, away: "Bryan", awayScore: 117.32, type: "rs" },
+        { year: 2024, week: 6, home: "Aric", homeScore: 103.36, away: "Kalen", awayScore: 137.02, type: "rs" },
+        { year: 2024, week: 6, home: "Dom", homeScore: 133.58, away: "Brad", awayScore: 128.36, type: "rs" },
+        { year: 2024, week: 6, home: "Breeze", homeScore: 113.32, away: "Wilson", awayScore: 158.60, type: "rs" },
+        { year: 2024, week: 6, home: "Jackson", homeScore: 105.10, away: "Max", awayScore: 90.72, type: "rs" },
+        { year: 2024, week: 7, home: "Aric", homeScore: 99.64, away: "Drew", awayScore: 113.18, type: "rs" },
+        { year: 2024, week: 7, home: "Bryan", homeScore: 109.84, away: "Dom", awayScore: 99.04, type: "rs" },
+        { year: 2024, week: 7, home: "Kalen", homeScore: 113.94, away: "Breeze", awayScore: 136.66, type: "rs" },
+        { year: 2024, week: 7, home: "Brad", homeScore: 147.64, away: "Jackson", awayScore: 119.32, type: "rs" },
+        { year: 2024, week: 7, home: "Wilson", homeScore: 163.00, away: "Max", awayScore: 145.50, type: "rs" },
+        { year: 2024, week: 8, home: "Drew", homeScore: 158.50, away: "Dom", awayScore: 146.72, type: "rs" },
+        { year: 2024, week: 8, home: "Breeze", homeScore: 107.04, away: "Aric", awayScore: 143.22, type: "rs" },
+        { year: 2024, week: 8, home: "Jackson", homeScore: 142.82, away: "Bryan", awayScore: 140.56, type: "rs" },
+        { year: 2024, week: 8, home: "Max", homeScore: 141.28, away: "Kalen", awayScore: 109.96, type: "rs" },
+        { year: 2024, week: 8, home: "Wilson", homeScore: 157.00, away: "Brad", awayScore: 104.26, type: "rs" },
+        { year: 2024, week: 9, home: "Breeze", homeScore: 125.50, away: "Drew", awayScore: 114.64, type: "rs" },
+        { year: 2024, week: 9, home: "Dom", homeScore: 150.02, away: "Jackson", awayScore: 148.20, type: "rs" },
+        { year: 2024, week: 9, home: "Aric", homeScore: 120.78, away: "Max", awayScore: 124.64, type: "rs" },
+        { year: 2024, week: 9, home: "Bryan", homeScore: 141.14, away: "Wilson", awayScore: 138.48, type: "rs" },
+        { year: 2024, week: 9, home: "Kalen", homeScore: 135.80, away: "Brad", awayScore: 96.96, type: "rs" },
+        { year: 2024, week: 10, home: "Drew", homeScore: 129.02, away: "Jackson", awayScore: 124.50, type: "rs" },
+        { year: 2024, week: 10, home: "Max", homeScore: 109.10, away: "Breeze", awayScore: 132.38, type: "rs" },
+        { year: 2024, week: 10, home: "Wilson", homeScore: 105.94, away: "Dom", awayScore: 145.74, type: "rs" },
+        { year: 2024, week: 10, home: "Brad", homeScore: 98.08, away: "Aric", awayScore: 124.06, type: "rs" },
+        { year: 2024, week: 10, home: "Kalen", homeScore: 127.10, away: "Bryan", awayScore: 113.32, type: "rs" },
+        { year: 2024, week: 11, home: "Max", homeScore: 136.08, away: "Drew", awayScore: 138.48, type: "rs" },
+        { year: 2024, week: 11, home: "Jackson", homeScore: 112.58, away: "Wilson", awayScore: 139.38, type: "rs" },
+        { year: 2024, week: 11, home: "Breeze", homeScore: 126.74, away: "Brad", awayScore: 154.84, type: "rs" },
+        { year: 2024, week: 11, home: "Dom", homeScore: 139.20, away: "Kalen", awayScore: 96.38, type: "rs" },
+        { year: 2024, week: 11, home: "Aric", homeScore: 142.38, away: "Bryan", awayScore: 120.54, type: "rs" },
+        { year: 2024, week: 12, home: "Drew", homeScore: 151.96, away: "Wilson", awayScore: 94.26, type: "rs" },
+        { year: 2024, week: 12, home: "Brad", homeScore: 100.40, away: "Max", awayScore: 130.02, type: "rs" },
+        { year: 2024, week: 12, home: "Kalen", homeScore: 105.28, away: "Jackson", awayScore: 149.56, type: "rs" },
+        { year: 2024, week: 12, home: "Bryan", homeScore: 130.20, away: "Breeze", awayScore: 90.16, type: "rs" },
+        { year: 2024, week: 12, home: "Aric", homeScore: 111.32, away: "Dom", awayScore: 134.46, type: "rs" },
+        { year: 2024, week: 13, home: "Brad", homeScore: 133.14, away: "Drew", awayScore: 154.24, type: "rs" },
+        { year: 2024, week: 13, home: "Wilson", homeScore: 130.60, away: "Kalen", awayScore: 133.78, type: "rs" },
+        { year: 2024, week: 13, home: "Max", homeScore: 162.56, away: "Bryan", awayScore: 118.36, type: "rs" },
+        { year: 2024, week: 13, home: "Jackson", homeScore: 108.22, away: "Aric", awayScore: 88.18, type: "rs" },
+        { year: 2024, week: 13, home: "Breeze", homeScore: 140.22, away: "Dom", awayScore: 126.38, type: "rs" },
+        { year: 2024, week: 14, home: "Drew", homeScore: 108.70, away: "Kalen", awayScore: 132.16, type: "rs" },
+        { year: 2024, week: 14, home: "Bryan", homeScore: 115.56, away: "Brad", awayScore: 98.04, type: "rs" },
+        { year: 2024, week: 14, home: "Aric", homeScore: 114.32, away: "Wilson", awayScore: 117.20, type: "rs" },
+        { year: 2024, week: 14, home: "Dom", homeScore: 147.72, away: "Max", awayScore: 188.96, type: "rs" },
+        { year: 2024, week: 14, home: "Breeze", homeScore: 151.82, away: "Jackson", awayScore: 168.38, type: "rs" },
+        { year: 2024, week: 15, home: "Drew", homeScore: 157.58, away: "Breeze", awayScore: 124.20, type: "po" },
+        { year: 2024, week: 15, home: "Wilson", homeScore: 112.52, away: "Kalen", awayScore: 143.10, type: "po" },
+        { year: 2024, week: 16, home: "Dom", homeScore: 141.84, away: "Drew", awayScore: 174.14, type: "po" },
+        { year: 2024, week: 16, home: "Max", homeScore: 158.48, away: "Kalen", awayScore: 159.38, type: "po" },
+        { year: 2024, week: 17, home: "Drew", homeScore: 158.22, away: "Kalen", awayScore: 127.42, type: "po" },
+        { year: 2025, week: 1, home: "Jackson", homeScore: 132.86, away: "Drew", awayScore: 109.52, type: "rs" },
+        { year: 2025, week: 1, home: "Breeze", homeScore: 142.16, away: "Max", awayScore: 122.98, type: "rs" },
+        { year: 2025, week: 1, home: "Dom", homeScore: 122.08, away: "Molidor & Volgi", awayScore: 78.42, type: "rs" },
+        { year: 2025, week: 1, home: "Aric", homeScore: 125.72, away: "Brad", awayScore: 110.22, type: "rs" },
+        { year: 2025, week: 1, home: "Bryan", homeScore: 161.32, away: "Kalen", awayScore: 106.04, type: "rs" },
+        { year: 2025, week: 2, home: "Drew", homeScore: 134.40, away: "Max", awayScore: 89.94, type: "rs" },
+        { year: 2025, week: 2, home: "Molidor & Volgi", homeScore: 125.64, away: "Jackson", awayScore: 157.80, type: "rs" },
+        { year: 2025, week: 2, home: "Brad", homeScore: 139.38, away: "Breeze", awayScore: 78.52, type: "rs" },
+        { year: 2025, week: 2, home: "Kalen", homeScore: 146.28, away: "Dom", awayScore: 110.60, type: "rs" },
+        { year: 2025, week: 2, home: "Bryan", homeScore: 148.38, away: "Aric", awayScore: 115.60, type: "rs" },
+        { year: 2025, week: 3, home: "Molidor & Volgi", homeScore: 147.04, away: "Drew", awayScore: 153.18, type: "rs" },
+        { year: 2025, week: 3, home: "Max", homeScore: 108.04, away: "Brad", awayScore: 128.86, type: "rs" },
+        { year: 2025, week: 3, home: "Jackson", homeScore: 139.72, away: "Kalen", awayScore: 113.32, type: "rs" },
+        { year: 2025, week: 3, home: "Breeze", homeScore: 114.52, away: "Bryan", awayScore: 119.70, type: "rs" },
+        { year: 2025, week: 3, home: "Dom", homeScore: 104.82, away: "Aric", awayScore: 93.56, type: "rs" },
+        { year: 2025, week: 4, home: "Drew", homeScore: 136.12, away: "Brad", awayScore: 133.00, type: "rs" },
+        { year: 2025, week: 4, home: "Kalen", homeScore: 155.88, away: "Molidor & Volgi", awayScore: 106.68, type: "rs" },
+        { year: 2025, week: 4, home: "Bryan", homeScore: 174.42, away: "Max", awayScore: 138.20, type: "rs" },
+        { year: 2025, week: 4, home: "Aric", homeScore: 137.60, away: "Jackson", awayScore: 100.48, type: "rs" },
+        { year: 2025, week: 4, home: "Dom", homeScore: 127.46, away: "Breeze", awayScore: 140.76, type: "rs" },
+        { year: 2025, week: 5, home: "Kalen", homeScore: 149.28, away: "Drew", awayScore: 152.44, type: "rs" },
+        { year: 2025, week: 5, home: "Brad", homeScore: 127.52, away: "Bryan", awayScore: 112.64, type: "rs" },
+        { year: 2025, week: 5, home: "Molidor & Volgi", homeScore: 128.32, away: "Aric", awayScore: 121.50, type: "rs" },
+        { year: 2025, week: 5, home: "Max", homeScore: 117.70, away: "Dom", awayScore: 107.76, type: "rs" },
+        { year: 2025, week: 5, home: "Jackson", homeScore: 126.90, away: "Breeze", awayScore: 110.42, type: "rs" },
+        { year: 2025, week: 6, home: "Drew", homeScore: 151.84, away: "Bryan", awayScore: 117.26, type: "rs" },
+        { year: 2025, week: 6, home: "Aric", homeScore: 105.42, away: "Kalen", awayScore: 131.48, type: "rs" },
+        { year: 2025, week: 6, home: "Dom", homeScore: 116.74, away: "Brad", awayScore: 130.98, type: "rs" },
+        { year: 2025, week: 6, home: "Breeze", homeScore: 108.30, away: "Molidor & Volgi", awayScore: 83.76, type: "rs" },
+        { year: 2025, week: 6, home: "Jackson", homeScore: 148.94, away: "Max", awayScore: 112.56, type: "rs" },
+        { year: 2025, week: 7, home: "Aric", homeScore: 129.64, away: "Drew", awayScore: 150.74, type: "rs" },
+        { year: 2025, week: 7, home: "Bryan", homeScore: 123.50, away: "Dom", awayScore: 80.82, type: "rs" },
+        { year: 2025, week: 7, home: "Kalen", homeScore: 132.28, away: "Breeze", awayScore: 95.52, type: "rs" },
+        { year: 2025, week: 7, home: "Brad", homeScore: 135.84, away: "Jackson", awayScore: 151.66, type: "rs" },
+        { year: 2025, week: 7, home: "Molidor & Volgi", homeScore: 114.86, away: "Max", awayScore: 120.08, type: "rs" },
+        { year: 2025, week: 8, home: "Drew", homeScore: 141.02, away: "Dom", awayScore: 89.38, type: "rs" },
+        { year: 2025, week: 8, home: "Breeze", homeScore: 119.58, away: "Aric", awayScore: 107.72, type: "rs" },
+        { year: 2025, week: 8, home: "Jackson", homeScore: 112.22, away: "Bryan", awayScore: 148.78, type: "rs" },
+        { year: 2025, week: 8, home: "Max", homeScore: 108.76, away: "Kalen", awayScore: 183.74, type: "rs" },
+        { year: 2025, week: 8, home: "Molidor & Volgi", homeScore: 158.40, away: "Brad", awayScore: 117.96, type: "rs" },
+        { year: 2025, week: 9, home: "Breeze", homeScore: 88.48, away: "Drew", awayScore: 109.04, type: "rs" },
+        { year: 2025, week: 9, home: "Dom", homeScore: 140.94, away: "Jackson", awayScore: 135.06, type: "rs" },
+        { year: 2025, week: 9, home: "Aric", homeScore: 119.76, away: "Max", awayScore: 126.96, type: "rs" },
+        { year: 2025, week: 9, home: "Bryan", homeScore: 148.50, away: "Molidor & Volgi", awayScore: 88.52, type: "rs" },
+        { year: 2025, week: 9, home: "Kalen", homeScore: 157.88, away: "Brad", awayScore: 149.80, type: "rs" },
+        { year: 2025, week: 10, home: "Drew", homeScore: 204.70, away: "Jackson", awayScore: 137.14, type: "rs" },
+        { year: 2025, week: 10, home: "Max", homeScore: 116.72, away: "Breeze", awayScore: 93.00, type: "rs" },
+        { year: 2025, week: 10, home: "Molidor & Volgi", homeScore: 111.04, away: "Dom", awayScore: 123.88, type: "rs" },
+        { year: 2025, week: 10, home: "Brad", homeScore: 110.72, away: "Aric", awayScore: 95.82, type: "rs" },
+        { year: 2025, week: 10, home: "Kalen", homeScore: 141.00, away: "Bryan", awayScore: 116.00, type: "rs" },
+        { year: 2025, week: 11, home: "Max", homeScore: 106.74, away: "Drew", awayScore: 140.90, type: "rs" },
+        { year: 2025, week: 11, home: "Jackson", homeScore: 102.42, away: "Molidor & Volgi", awayScore: 116.66, type: "rs" },
+        { year: 2025, week: 11, home: "Breeze", homeScore: 108.78, away: "Brad", awayScore: 173.04, type: "rs" },
+        { year: 2025, week: 11, home: "Dom", homeScore: 107.82, away: "Kalen", awayScore: 90.62, type: "rs" },
+        { year: 2025, week: 11, home: "Aric", homeScore: 101.04, away: "Bryan", awayScore: 90.54, type: "rs" },
+        { year: 2025, week: 12, home: "Drew", homeScore: 169.82, away: "Molidor & Volgi", awayScore: 130.26, type: "rs" },
+        { year: 2025, week: 12, home: "Brad", homeScore: 133.58, away: "Max", awayScore: 120.26, type: "rs" },
+        { year: 2025, week: 12, home: "Kalen", homeScore: 151.36, away: "Jackson", awayScore: 107.02, type: "rs" },
+        { year: 2025, week: 12, home: "Bryan", homeScore: 134.78, away: "Breeze", awayScore: 87.22, type: "rs" },
+        { year: 2025, week: 12, home: "Aric", homeScore: 95.52, away: "Dom", awayScore: 134.06, type: "rs" },
+        { year: 2025, week: 13, home: "Brad", homeScore: 151.64, away: "Drew", awayScore: 112.82, type: "rs" },
+        { year: 2025, week: 13, home: "Molidor & Volgi", homeScore: 150.14, away: "Kalen", awayScore: 98.34, type: "rs" },
+        { year: 2025, week: 13, home: "Max", homeScore: 132.18, away: "Bryan", awayScore: 137.44, type: "rs" },
+        { year: 2025, week: 13, home: "Jackson", homeScore: 71.34, away: "Aric", awayScore: 116.62, type: "rs" },
+        { year: 2025, week: 13, home: "Breeze", homeScore: 85.62, away: "Dom", awayScore: 81.26, type: "rs" },
+        { year: 2025, week: 14, home: "Drew", homeScore: 131.96, away: "Kalen", awayScore: 74.18, type: "rs" },
+        { year: 2025, week: 14, home: "Bryan", homeScore: 144.54, away: "Brad", awayScore: 121.90, type: "rs" },
+        { year: 2025, week: 14, home: "Aric", homeScore: 79.32, away: "Molidor & Volgi", awayScore: 94.46, type: "rs" },
+        { year: 2025, week: 14, home: "Dom", homeScore: 124.28, away: "Max", awayScore: 103.80, type: "rs" },
+        { year: 2025, week: 14, home: "Breeze", homeScore: 141.74, away: "Jackson", awayScore: 120.44, type: "rs" },
+        { year: 2025, week: 15, home: "Brad", homeScore: 164.76, away: "Dom", awayScore: 120.84, type: "po" },
+        { year: 2025, week: 15, home: "Kalen", homeScore: 186.20, away: "Jackson", awayScore: 143.60, type: "po" },
+        { year: 2025, week: 16, home: "Drew", homeScore: 132.36, away: "Brad", awayScore: 139.02, type: "po" },
+        { year: 2025, week: 16, home: "Bryan", homeScore: 190.60, away: "Kalen", awayScore: 116.20, type: "po" },
+        { year: 2025, week: 17, home: "Bryan", homeScore: 93.38, away: "Brad", awayScore: 99.38, type: "po" },
+        { year: 2026, week: 1, home: "Jackson", homeScore: 172.36, away: "Drew", awayScore: 103.36, type: "rs" },
+        { year: 2026, week: 1, home: "Breeze", homeScore: 187.66, away: "Max", awayScore: 151.32, type: "rs" },
+        { year: 2026, week: 1, home: "Dom", homeScore: 154.96, away: "Molidor & Volgi", awayScore: 108.20, type: "rs" },
+        { year: 2026, week: 1, home: "Aric", homeScore: 130.26, away: "Brad", awayScore: 92.62, type: "rs" },
+        { year: 2026, week: 1, home: "Bryan", homeScore: 131.30, away: "Kalen", awayScore: 140.06, type: "rs" },
+        { year: 2026, week: 2, home: "Drew", homeScore: 107.18, away: "Max", awayScore: 146.76, type: "rs" },
+        { year: 2026, week: 2, home: "Molidor & Volgi", homeScore: 134.76, away: "Jackson", awayScore: 140.62, type: "rs" },
+        { year: 2026, week: 2, home: "Brad", homeScore: 90.62, away: "Breeze", awayScore: 90.40, type: "rs" },
+        { year: 2026, week: 2, home: "Kalen", homeScore: 136.22, away: "Dom", awayScore: 137.74, type: "rs" },
+        { year: 2026, week: 2, home: "Bryan", homeScore: 108.36, away: "Aric", awayScore: 114.18, type: "rs" },
+        { year: 2026, week: 3, home: "Molidor & Volgi", homeScore: 172.54, away: "Drew", awayScore: 102.68, type: "rs" },
+        { year: 2026, week: 3, home: "Max", homeScore: 127.62, away: "Brad", awayScore: 133.14, type: "rs" },
+        { year: 2026, week: 3, home: "Jackson", homeScore: 80.66, away: "Kalen", awayScore: 110.56, type: "rs" },
+        { year: 2026, week: 3, home: "Breeze", homeScore: 112.74, away: "Bryan", awayScore: 152.88, type: "rs" },
+        { year: 2026, week: 3, home: "Dom", homeScore: 122.70, away: "Aric", awayScore: 117.44, type: "rs" },
+        { year: 2026, week: 4, home: "Drew", homeScore: 100.12, away: "Brad", awayScore: 91.60, type: "rs" },
+        { year: 2026, week: 4, home: "Kalen", homeScore: 208.68, away: "Molidor & Volgi", awayScore: 124.70, type: "rs" },
+        { year: 2026, week: 4, home: "Bryan", homeScore: 111.98, away: "Max", awayScore: 139.12, type: "rs" },
+        { year: 2026, week: 4, home: "Aric", homeScore: 147.42, away: "Jackson", awayScore: 124.62, type: "rs" },
+        { year: 2026, week: 4, home: "Dom", homeScore: 91.26, away: "Breeze", awayScore: 170.78, type: "rs" },
+        { year: 2026, week: 5, home: "Kalen", homeScore: 124.44, away: "Drew", awayScore: 143.90, type: "rs" },
+        { year: 2026, week: 5, home: "Brad", homeScore: 177.46, away: "Bryan", awayScore: 114.14, type: "rs" },
+        { year: 2026, week: 5, home: "Molidor & Volgi", homeScore: 136.74, away: "Aric", awayScore: 121.40, type: "rs" },
+        { year: 2026, week: 5, home: "Max", homeScore: 147.08, away: "Dom", awayScore: 222.66, type: "rs" },
+        { year: 2026, week: 5, home: "Jackson", homeScore: 144.20, away: "Breeze", awayScore: 83.42, type: "rs" },
+        { year: 2026, week: 6, home: "Drew", homeScore: 113.88, away: "Bryan", awayScore: 119.44, type: "rs" },
+        { year: 2026, week: 6, home: "Aric", homeScore: 93.32, away: "Kalen", awayScore: 129.02, type: "rs" },
+        { year: 2026, week: 6, home: "Dom", homeScore: 123.80, away: "Brad", awayScore: 125.30, type: "rs" },
+        { year: 2026, week: 6, home: "Breeze", homeScore: 92.62, away: "Molidor & Volgi", awayScore: 98.22, type: "rs" },
+        { year: 2026, week: 6, home: "Jackson", homeScore: 87.60, away: "Max", awayScore: 155.64, type: "rs" },
+        { year: 2026, week: 7, home: "Aric", homeScore: 102.58, away: "Drew", awayScore: 153.38, type: "rs" },
+        { year: 2026, week: 7, home: "Bryan", homeScore: 104.28, away: "Dom", awayScore: 145.32, type: "rs" },
+        { year: 2026, week: 7, home: "Kalen", homeScore: 118.02, away: "Breeze", awayScore: 113.88, type: "rs" },
+        { year: 2026, week: 7, home: "Brad", homeScore: 151.94, away: "Jackson", awayScore: 119.62, type: "rs" },
+        { year: 2026, week: 7, home: "Molidor & Volgi", homeScore: 158.22, away: "Max", awayScore: 99.86, type: "rs" },
+        { year: 2026, week: 8, home: "Drew", homeScore: 139.68, away: "Dom", awayScore: 155.18, type: "rs" },
+        { year: 2026, week: 8, home: "Breeze", homeScore: 89.60, away: "Aric", awayScore: 113.72, type: "rs" },
+        { year: 2026, week: 8, home: "Jackson", homeScore: 128.06, away: "Bryan", awayScore: 137.00, type: "rs" },
+        { year: 2026, week: 8, home: "Max", homeScore: 108.32, away: "Kalen", awayScore: 119.78, type: "rs" },
+        { year: 2026, week: 8, home: "Molidor & Volgi", homeScore: 165.80, away: "Brad", awayScore: 120.26, type: "rs" },
+        { year: 2026, week: 9, home: "Breeze", homeScore: 137.26, away: "Drew", awayScore: 105.24, type: "rs" },
+        { year: 2026, week: 9, home: "Dom", homeScore: 133.56, away: "Jackson", awayScore: 95.68, type: "rs" },
+        { year: 2026, week: 9, home: "Aric", homeScore: 131.66, away: "Max", awayScore: 174.28, type: "rs" },
+        { year: 2026, week: 9, home: "Bryan", homeScore: 146.08, away: "Molidor & Volgi", awayScore: 107.60, type: "rs" },
+        { year: 2026, week: 9, home: "Kalen", homeScore: 127.06, away: "Brad", awayScore: 124.66, type: "rs" },
+        { year: 2026, week: 10, home: "Drew", homeScore: 115.46, away: "Jackson", awayScore: 122.14, type: "rs" },
+        { year: 2026, week: 10, home: "Max", homeScore: 131.30, away: "Breeze", awayScore: 133.34, type: "rs" },
+        { year: 2026, week: 10, home: "Molidor & Volgi", homeScore: 167.22, away: "Dom", awayScore: 122.96, type: "rs" },
+        { year: 2026, week: 10, home: "Brad", homeScore: 148.72, away: "Aric", awayScore: 78.70, type: "rs" },
+        { year: 2026, week: 10, home: "Kalen", homeScore: 132.46, away: "Bryan", awayScore: 160.28, type: "rs" },
+        { year: 2026, week: 11, home: "Max", homeScore: 106.56, away: "Drew", awayScore: 111.10, type: "rs" },
+        { year: 2026, week: 11, home: "Jackson", homeScore: 100.26, away: "Molidor & Volgi", awayScore: 136.10, type: "rs" },
+        { year: 2026, week: 11, home: "Breeze", homeScore: 114.66, away: "Brad", awayScore: 117.86, type: "rs" },
+        { year: 2026, week: 11, home: "Dom", homeScore: 156.96, away: "Kalen", awayScore: 136.74, type: "rs" },
+        { year: 2026, week: 11, home: "Aric", homeScore: 115.20, away: "Bryan", awayScore: 98.24, type: "rs" },
+        { year: 2026, week: 12, home: "Drew", homeScore: 130.04, away: "Molidor & Volgi", awayScore: 166.14, type: "rs" },
+        { year: 2026, week: 12, home: "Brad", homeScore: 128.66, away: "Max", awayScore: 149.60, type: "rs" },
+        { year: 2026, week: 12, home: "Kalen", homeScore: 167.60, away: "Jackson", awayScore: 99.44, type: "rs" },
+        { year: 2026, week: 12, home: "Bryan", homeScore: 115.52, away: "Breeze", awayScore: 144.84, type: "rs" },
+        { year: 2026, week: 12, home: "Aric", homeScore: 126.54, away: "Dom", awayScore: 147.50, type: "rs" },
+        { year: 2026, week: 13, home: "Brad", homeScore: 93.48, away: "Drew", awayScore: 60.24, type: "rs" },
+        { year: 2026, week: 13, home: "Molidor & Volgi", homeScore: 133.72, away: "Kalen", awayScore: 107.66, type: "rs" },
+        { year: 2026, week: 13, home: "Max", homeScore: 140.76, away: "Bryan", awayScore: 125.66, type: "rs" },
+        { year: 2026, week: 13, home: "Jackson", homeScore: 129.68, away: "Aric", awayScore: 99.88, type: "rs" },
+        { year: 2026, week: 13, home: "Breeze", homeScore: 92.52, away: "Dom", awayScore: 98.60, type: "rs" },
+        { year: 2026, week: 14, home: "Drew", homeScore: 157.98, away: "Kalen", awayScore: 106.78, type: "rs" },
+        { year: 2026, week: 14, home: "Bryan", homeScore: 124.90, away: "Brad", awayScore: 100.32, type: "rs" },
+        { year: 2026, week: 14, home: "Aric", homeScore: 116.74, away: "Molidor & Volgi", awayScore: 133.34, type: "rs" },
+        { year: 2026, week: 14, home: "Dom", homeScore: 158.18, away: "Max", awayScore: 135.78, type: "rs" },
+        { year: 2026, week: 14, home: "Breeze", homeScore: 106.26, away: "Jackson", awayScore: 126.28, type: "rs" },
+        { year: 2026, week: 15, home: "Brad", homeScore: 135.10, away: "Max", awayScore: 121.80, type: "po" },
+        { year: 2026, week: 15, home: "Kalen", homeScore: 141.64, away: "Bryan", awayScore: 153.78, type: "po" },
+        { year: 2026, week: 16, home: "Dom", homeScore: 99.34, away: "Brad", awayScore: 116.28, type: "po" },
+        { year: 2026, week: 16, home: "Molidor & Volgi", homeScore: 148.18, away: "Bryan", awayScore: 134.64, type: "po" },
+    ],
 };
 
 // League data comes only from DEFAULT_DATA above. To update the site, edit that
@@ -510,18 +1556,35 @@ function initNav() {
     });
 }
 
-const PAGES = ['home', 'records', 'finishes'];
+const PAGES = ['home', 'records', 'finishes', 'h2h'];
 
-// Each page has its own link (e.g. #records, #2024), so pages can be shared directly.
+// Each page has its own link (e.g. #records, #2024, #h2h/Drew/Max), so pages can be shared directly.
 function pageFromHash() {
     const h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (PAGES.includes(h)) return h;
+    if (PAGES.includes(h) || h.startsWith('h2h/')) return h.startsWith('h2h') ? 'h2h' : h;
     if (data.seasons[h]) return 'year-' + h;
     return 'home';
 }
 
 function hashForPage(page) {
+    if (page === 'h2h') {
+        const pair = h2hFromHash();
+        return pair.a && pair.b ? `h2h/${encodeURIComponent(pair.a)}/${encodeURIComponent(pair.b)}` : 'h2h';
+    }
     return page.startsWith('year-') ? page.replace('year-', '') : page;
+}
+
+function h2hFromHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const parts = h.split('/');
+    if (parts[0] !== 'h2h') return { a: '', b: '' };
+    return { a: parts[1] || '', b: parts[2] || '' };
+}
+
+function setH2HPair(a, b) {
+    const hash = a && b ? `#h2h/${encodeURIComponent(a)}/${encodeURIComponent(b)}` : '#h2h';
+    if (location.hash !== hash) location.hash = hash;
+    else showPage('h2h');
 }
 
 function navigateTo(page) {
@@ -542,6 +1605,7 @@ function showPage(page) {
         el.classList.remove('active');
         if (el.dataset.page === page) el.classList.add('active');
         if (page.startsWith('year-') && el.textContent.includes('Seasons')) el.classList.add('active');
+        if (page === 'h2h' && el.dataset.page === 'h2h') el.classList.add('active');
     });
 
     render();
@@ -576,6 +1640,9 @@ function render() {
         content.innerHTML = renderRecords();
     } else if (currentPage === 'finishes') {
         content.innerHTML = renderFinishes();
+    } else if (currentPage === 'h2h') {
+        content.innerHTML = renderH2H();
+        bindH2HControls();
     } else if (currentPage.startsWith('year-')) {
         const year = currentPage.replace('year-', '');
         content.innerHTML = renderSeason(year);
@@ -841,6 +1908,263 @@ function renderSeasonTable(standings) {
             </tbody>
         </table>
     `;
+}
+
+function managerNames() {
+    return data.overallStats.map(row => row.name);
+}
+
+function careerFor(name) {
+    const stats = data.overallStats.find(row => row.name === name) || {};
+    const finishes = data.overallFinishes.find(row => row.name === name) || {};
+    return {
+        w: stats.w || 0,
+        l: stats.l || 0,
+        tpf: stats.tpf || 0,
+        titles: finishes.first || 0
+    };
+}
+
+function gamesBetween(a, b) {
+    return (data.matchups || [])
+        .filter(game => (game.home === a && game.away === b) || (game.home === b && game.away === a))
+        .sort((left, right) => left.year - right.year || left.week - right.week);
+}
+
+function scoreFor(game, name) {
+    return game.home === name ? game.homeScore : game.awayScore;
+}
+
+function seriesStats(games, a, b) {
+    const stats = {
+        games: games.length,
+        aWins: 0,
+        bWins: 0,
+        ties: 0,
+        aPf: 0,
+        bPf: 0,
+        aHigh: null,
+        bHigh: null,
+        aLow: null,
+        bLow: null
+    };
+    games.forEach(game => {
+        const aScore = scoreFor(game, a);
+        const bScore = scoreFor(game, b);
+        stats.aPf += aScore;
+        stats.bPf += bScore;
+        stats.aHigh = stats.aHigh === null ? aScore : Math.max(stats.aHigh, aScore);
+        stats.bHigh = stats.bHigh === null ? bScore : Math.max(stats.bHigh, bScore);
+        stats.aLow = stats.aLow === null ? aScore : Math.min(stats.aLow, aScore);
+        stats.bLow = stats.bLow === null ? bScore : Math.min(stats.bLow, bScore);
+        if (aScore > bScore) stats.aWins += 1;
+        else if (bScore > aScore) stats.bWins += 1;
+        else stats.ties += 1;
+    });
+    stats.aAvg = stats.games ? stats.aPf / stats.games : 0;
+    stats.bAvg = stats.games ? stats.bPf / stats.games : 0;
+    stats.diff = stats.aPf - stats.bPf;
+    return stats;
+}
+
+function currentStreak(games, a, b) {
+    if (!games.length) return 'No games yet';
+    const newestFirst = [...games].reverse();
+    const first = newestFirst[0];
+    const aScore = scoreFor(first, a);
+    const bScore = scoreFor(first, b);
+    if (aScore === bScore) return 'Last game tied';
+    const leader = aScore > bScore ? a : b;
+    let count = 0;
+    for (const game of newestFirst) {
+        const leaderScore = scoreFor(game, leader);
+        const otherScore = scoreFor(game, leader === a ? b : a);
+        if (leaderScore > otherScore) count += 1;
+        else break;
+    }
+    return `${leader} ${count}`;
+}
+
+function extremeGame(games, mode) {
+    if (!games.length) return null;
+    return games.reduce((best, game) => {
+        const diff = Math.abs(game.homeScore - game.awayScore);
+        const bestDiff = Math.abs(best.homeScore - best.awayScore);
+        if (mode === 'close') return diff < bestDiff ? game : best;
+        return diff > bestDiff ? game : best;
+    });
+}
+
+function formatScore(value) {
+    return Number(value).toFixed(2);
+}
+
+function gameWinner(game) {
+    if (game.homeScore > game.awayScore) return game.home;
+    if (game.awayScore > game.homeScore) return game.away;
+    return 'Tie';
+}
+
+function renderH2HPicker(id, selected) {
+    const options = ['<option value="">Select manager</option>']
+        .concat(managerNames().map(name => {
+            const label = name === 'Wilson' ? 'Wilson (former)' : name;
+            return `<option value="${name}" ${name === selected ? 'selected' : ''}>${label}</option>`;
+        }));
+    return `<select id="${id}">${options.join('')}</select>`;
+}
+
+function renderSplitCard(title, stats, a, b) {
+    if (!stats.games) {
+        return `<div class="h2h-split-card"><h3>${title}</h3><div class="h2h-empty">No games</div></div>`;
+    }
+    return `
+        <div class="h2h-split-card">
+            <h3>${title}</h3>
+            <div class="h2h-stat-row"><span>Games</span><strong>${stats.games}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(a)} wins</span><strong>${stats.aWins}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(b)} wins</span><strong>${stats.bWins}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(a)} points</span><strong>${formatScore(stats.aPf)}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(b)} points</span><strong>${formatScore(stats.bPf)}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(a)} avg</span><strong>${formatScore(stats.aAvg)}</strong></div>
+            <div class="h2h-stat-row"><span>${formatManagerName(b)} avg</span><strong>${formatScore(stats.bAvg)}</strong></div>
+        </div>
+    `;
+}
+
+function renderH2H() {
+    const pair = h2hFromHash();
+    const a = pair.a;
+    const b = pair.b;
+    const ready = a && b && a !== b && managerNames().includes(a) && managerNames().includes(b);
+    let body = `<div class="h2h-empty">Choose two managers to compare their regular-season and championship-bracket history.</div>`;
+
+    if (a && b && a === b) {
+        body = `<div class="h2h-empty">Pick two different managers.</div>`;
+    } else if (ready) {
+        const games = gamesBetween(a, b);
+        if (!games.length) {
+            body = `<div class="h2h-empty">${formatManagerName(a)} and ${formatManagerName(b)} have never played a regular-season or championship-bracket game.</div>`;
+        } else {
+            const overall = seriesStats(games, a, b);
+            const regular = seriesStats(games.filter(game => game.type === 'rs'), a, b);
+            const playoffs = seriesStats(games.filter(game => game.type === 'po'), a, b);
+            const close = extremeGame(games, 'close');
+            const blowout = extremeGame(games, 'blowout');
+            const careerA = careerFor(a);
+            const careerB = careerFor(b);
+            const newestFirst = [...games].reverse();
+            body = `
+                <div class="h2h-scoreboard">
+                    <div>
+                        <div class="h2h-manager-name">${formatManagerName(a)}</div>
+                        <div class="h2h-series">${overall.aWins}${overall.ties ? '-' + overall.ties : ''}</div>
+                        <div class="h2h-career">${careerA.titles} title${careerA.titles === 1 ? '' : 's'} · ${careerA.w}-${careerA.l} · ${careerA.tpf.toLocaleString(undefined, { minimumFractionDigits: 2 })} TPF</div>
+                    </div>
+                    <div>
+                        <div class="h2h-series-label">Series</div>
+                        <div class="h2h-series">${overall.aWins}-${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
+                    </div>
+                    <div>
+                        <div class="h2h-manager-name">${formatManagerName(b)}</div>
+                        <div class="h2h-series">${overall.bWins}${overall.ties ? '-' + overall.ties : ''}</div>
+                        <div class="h2h-career">${careerB.titles} title${careerB.titles === 1 ? '' : 's'} · ${careerB.w}-${careerB.l} · ${careerB.tpf.toLocaleString(undefined, { minimumFractionDigits: 2 })} TPF</div>
+                    </div>
+                </div>
+                <div class="h2h-split" style="margin-top: 1.5rem;">
+                    ${renderSplitCard('Overall', overall, a, b)}
+                    ${renderSplitCard('Regular Season', regular, a, b)}
+                    ${renderSplitCard('Championship Bracket', playoffs, a, b)}
+                </div>
+                <div class="h2h-highlights" style="margin-top: 1.5rem;">
+                    <div class="h2h-highlight">
+                        <div class="h2h-highlight-label">Current Streak</div>
+                        <div class="h2h-highlight-value">${currentStreak(games, a, b)}</div>
+                        <div class="h2h-highlight-detail">Most recent consecutive wins</div>
+                    </div>
+                    <div class="h2h-highlight">
+                        <div class="h2h-highlight-label">Closest Game</div>
+                        <div class="h2h-highlight-value">${formatScore(close.homeScore)} - ${formatScore(close.awayScore)}</div>
+                        <div class="h2h-highlight-detail">${close.year} Week ${close.week} · ${close.home} vs ${close.away} · ${close.type === 'po' ? 'Playoffs' : 'Regular Season'}</div>
+                    </div>
+                    <div class="h2h-highlight">
+                        <div class="h2h-highlight-label">Biggest Blowout</div>
+                        <div class="h2h-highlight-value">${formatScore(Math.max(blowout.homeScore, blowout.awayScore))} - ${formatScore(Math.min(blowout.homeScore, blowout.awayScore))}</div>
+                        <div class="h2h-highlight-detail">${blowout.year} Week ${blowout.week} · ${gameWinner(blowout)} won · ${blowout.type === 'po' ? 'Playoffs' : 'Regular Season'}</div>
+                    </div>
+                </div>
+            `;
+            body += `
+                <div class="table-wrapper" style="margin-top: 1.5rem;">
+                    <table class="h2h-table">
+                        <thead>
+                            <tr>
+                                <th>YEAR</th>
+                                <th>WEEK</th>
+                                <th>TYPE</th>
+                                <th>${a.toUpperCase()}</th>
+                                <th>${b.toUpperCase()}</th>
+                                <th>WINNER</th>
+                                <th>MARGIN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${newestFirst.map(game => {
+                                const aScore = scoreFor(game, a);
+                                const bScore = scoreFor(game, b);
+                                return `
+                                    <tr>
+                                        <td>${game.year}</td>
+                                        <td>${game.week}</td>
+                                        <td><span class="h2h-type ${game.type}">${game.type === 'po' ? 'Playoffs' : 'Regular Season'}</span></td>
+                                        <td>${formatScore(aScore)}</td>
+                                        <td>${formatScore(bScore)}</td>
+                                        <td>${gameWinner(game)}</td>
+                                        <td>${formatScore(Math.abs(aScore - bScore))}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+    }
+
+    return `
+        <div class="card">
+            <div class="card-header"><span>⚔️</span><h2>Head 2 Head</h2></div>
+            <div class="card-body">
+                <div class="h2h-pickers">
+                    <div class="h2h-field">
+                        <label for="h2hManagerA">Manager</label>
+                        ${renderH2HPicker('h2hManagerA', a)}
+                    </div>
+                    <button class="h2h-swap" id="h2hSwap" type="button">Swap</button>
+                    <div class="h2h-field">
+                        <label for="h2hManagerB">Opponent</label>
+                        ${renderH2HPicker('h2hManagerB', b)}
+                    </div>
+                </div>
+                <p class="h2h-note">Includes regular-season games and championship-bracket playoff games only. Consolation games and byes are excluded. 2026 championship games appear as they finish.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>📊</span><h2>${ready ? `${a} vs ${b}` : 'Matchup History'}</h2></div>
+            <div class="card-body">${body}</div>
+        </div>
+    `;
+}
+
+function bindH2HControls() {
+    const aSelect = document.getElementById('h2hManagerA');
+    const bSelect = document.getElementById('h2hManagerB');
+    const swap = document.getElementById('h2hSwap');
+    if (!aSelect || !bSelect || !swap) return;
+    const sync = () => setH2HPair(aSelect.value, bSelect.value);
+    aSelect.addEventListener('change', sync);
+    bSelect.addEventListener('change', sync);
+    swap.addEventListener('click', () => setH2HPair(bSelect.value, aSelect.value));
 }
 
 // ============================================
